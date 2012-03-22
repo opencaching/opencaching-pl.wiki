@@ -19,5 +19,5 @@ directory mode = 0777</code>
     * # `smbpasswd -a user`
     * # `service smbd restart`
     * # `service nmbd restart`
-
+  * Przenieść skrypt "shrink_and_update.sh" do repozytorium (wtedy user zawsze będzie miał jego najnowszą wersję, obojętnie od wersji swojej maszyny).
 ----
