@@ -14,7 +14,7 @@ need is:
 
 == Instalacja ==
 
-*Ten dokument jest przeznaczony dla programistów.* Zakładamy, że znasz podstawy obsługi Linuksa, konfiguracji Apache oraz język PHP itp.
+*Ten dokument jest przeznaczony dla programistów!* Zakładamy, że znasz podstawy Linuksa, Apache i PHP.
 
 === Krok 1. ===
 
