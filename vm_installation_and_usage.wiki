@@ -1,0 +1,70 @@
+#summary How to install and use our VM.
+
+= Jak uruchomiæ serwer OC na w³asnym komputerze? =
+
+== Brief instruction in English ==
+
+If you're reading this in English then I assume you know what to do. All you
+need is the credentials:
+
+  * Username: user, Password: ubuntu
+  * MySQL password for user 'user' is 'ubuntu'.
+  * MySQL password for user 'root' is 'toor'.
+
+== Instalacja ==
+
+=== Krok 1. ===
+
+Przygotuj wymagane rzeczy:
+
+  * Œci¹gnij i zainstaluj [http://www.vmware.com/products/player/ VMware Player] (lub inny podobny program),
+  * Pobierz przygotowany przez nas obraz serwera OC: ocpl-devel-r2 (link bêdzie nied³ugo).
+
+=== Krok 2. ===
+
+Otwórz pobran¹ maszynê w VMware Playerze. Zaloguj siê jako `user`, has³o `ubuntu`.
+Odpal komendê `ifconfig` i zwróæ uwagê na adres przy `inet addr`. U mnie pojawia siê
+tam `192.168.163.130`. Jeœli Player przydzieli³ Twojej maszynie inny adres, to musisz
+zmieniæ konfiguracjê zainstalowanego na maszynie serwera OC.
+
+W pliku `/srv/ocpl/lib/settings.inc.php` nale¿y zmieniæ wszystkie wyst¹pienia
+`192.168.163.130` na `<adres-ip-twojej-maszyny>`.
+
+=== Krok 3. ===
+
+Otwórz w swojej przegl¹darce (na komputerze hoœcie) stronê `http://<adres-ip-twojej-maszyny>/`.
+Powinieneœ zobaczyæ dzia³aj¹cy serwer OC.
+
+=== Krok 4. ===
+
+Wersja OC, któr¹ widzisz, mo¿e byæ stara - mniej wiêcej tak stara jak wirtualna maszyna, któr¹
+pobra³eœ. ¯eby j¹ zaktualizowaæ do najnowszej wersji:
+
+  * WejdŸ z konsoli do katalogu `/srv/ocpl`.
+  * Uruchom komendê `svn up`.
+  * WejdŸ w przegl¹darce na stronê `http://<adres-ip-twojej-maszyny>/okapi/update`.
+  * Jeœli chcesz mieæ zawsze aktualn¹ wersjê, to powy¿sze kroki powinieneœ co jakiœ czas powtarzaæ.
+    Pamiêtaj jednak, ¿e krok `svn up` mo¿e byæ dla Ciebie trudny, jeœli wprowadzi³eœ ju¿
+    jakieœ lokalne zmiany, a nie znasz SVN.
+
+W razie problemów, napisz do nas (rt@opencaching.pl).
+
+== Jak u¿ywaæ ==
+
+Dane, których potrzebujesz:
+
+  * Twój login: `user`, has³o: `ubuntu`.
+  * Has³o u¿ytkownika `root` na MySQL to `toor`.
+  * Has³o u¿ytkownika `user` na MySQL to `ubuntu`.
+
+Maszyna posiada zainstalowane phpmyadmin (http://<adres-ip-twojej-maszyny>/phpmyadmin/).
+Logowanie jak wy¿ej (`user`/`ubuntu`).
+
+Kod OC le¿y w `/srv/ocpl`. Mo¿esz go edytowaæ przez konsolê lub z poziomu hosta poprzez
+narzêdzia typu [http://winscp.net/ WinSCP]. Istnieje wiele innych sposobów edytowania i
+commitowania kodu.
+
+Informacje o tym jak przesy³aæ (lub commitowaæ) poprawki znajdziesz równie¿ [devel_sending_changes tutaj].
+
+Jeœli czegoœ Ci brakuje na naszej wirtualnej maszynie, napisz nam o tym.
+Byæ mo¿e w nastêpnej wersji bêdzie.

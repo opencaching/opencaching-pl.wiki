@@ -1,0 +1,61 @@
+#summary How to commit changes to our repository.
+
+= Jak wprowadzaæ zmiany w OpenCaching.PL? =
+
+== Prolog: Czy znasz SVN? ==
+
+Nie musisz znaæ SVN, ¿eby pracowaæ z OC, ale jeœli znasz, to bêdzie to dla Ciebie ³atwiejsze. Jeœli jesteœ dobrym programist¹, i poœwiêcisz na to trochê czasu, to zakochasz siê w SVN.
+
+Wielu osobom SVN wydaje siê proste i g³upie, podczas gdy korzystaj¹ z niego w sposób bardzo odbiegaj¹cy od poprawnego. W Internecie kr¹¿y mnóstwo tutoriali, które ucz¹ podstaw SVN, lecz równie¿ robi¹ to niekoniecznie poprawnie. Jeœli korzystasz z takich tutoriali (szczególnie w jêzyku polskim), miej otwarty umys³. Najlepiej uczyæ siê przez samodzielne próby i b³êdy.
+
+Zacznij naukê od œci¹gniêcia TortoiseSVN i stworzenia w³asnego, testowego repozytorium. Potem wyci¹gnij dwie kopie robocze tego samego repozytorium. Zmieniaj je na zmianê, commit-uj, update-uj. Jak bêdziesz ju¿ potrafi³: dodawaæ, usuwaæ pliki, przenosiæ katalogi, rozwi¹zywaæ konflikty i mergowaæ branche - to mo¿esz uznaæ, ¿e ju¿ co nieco rozumiesz. :)
+
+== Jak wprowadzaæ zmiany w kodzie OC (nie dot. OKAPI) ==
+
+Jeœli chcesz, ¿eby jakaœ zmiana pojawi³a siê na serwerze produkcyjnym, to wystarczy j¹ commitowaæ do wersji "trunk" (*nie dotyczy katalogu `okapi`*, patrz ni¿ej). Google automatycznie powinien odpaliæ skrypt `post-commit.php` na serwerze produkcyjnym, który z kolei wykona "svn update".
+
+Jeœli masz dostêp do shella OCPL, to zauwa¿ysz, ¿e teraz katalog `/var/www/ocpl` jest dostêpny tylko dla roota - *nie chcemy* ¿eby ktokolwiek coœ w nim bezpoœrednio zmienia³, nawet jeœli ma uprawnienia roota. Wszystkie zmiany powinny najpierw przechodziæ przez repozytorium, nastêpnie dopiero trafiaæ na produkcjê.
+
+=== Wersja 1a: Poprawna, bez u¿ycia SVN ===
+
+  * Zainstaluj i uruchom nasz¹ [vm_installation_and_usage wirtualn¹ maszynê dla deweloperów].
+  * Zmieniaj pliki do woli, testuj dok³adnie jak wp³ywa to na zachowanie serwera OC.
+  * Przeœlij nam (rt@opencaching.pl) gotow¹ przetestowan¹ poprawkê w postaci plików, które zmieni³eœ.
+
+=== Wersja 1b: Poprawna, z u¿yciem SVN ===
+
+  * Zainstaluj i uruchom nasz¹ [vm_installation_and_usage wirtualn¹ maszynê dla deweloperów].
+  * Jeœli chcesz, ¿ebyœmy przejrzeli Twoje zmiany przed wyci¹gniêciem na produkcjê, to stwórz
+    w³asnego brancha z aktualnym kodem OC (`svn branch`...), nastêpnie prze³¹cz kopiê robocz¹
+	na maszynie wirtualnej na swojego brancha (`svn switch`...). Jeœli wiesz co robisz, to
+	mo¿esz pracowaæ na trunku.
+  * Zmieniaj pliki do woli, testuj dok³adnie jak wp³ywa to na zachowanie serwera OC.
+  * Jeœli u¿ywasz brancha, to mo¿esz commitowaæ co jakiœ czas swoje zmiany. Jeœli pracujesz
+    bezpoœrednio na trunku, to commituj dopiero wtedy, gdy dok³adnie przetestujesz.
+  * Zmerguj swojego brancha z trunkiem lub poproœ o to kogoœ z nas.
+
+=== Wersja 2: Trochê mniej poprawna, z dostêpem do shella ===
+
+Jeœli chcesz zrobiæ *szybk¹* poprawkê (nie masz w³asnego workspace i nie masz czasu go tworzyæ, ale masz dostêp do naszego shella), to:
+
+  * Zrób j¹ najpierw w katalogu `/var/www/ocpl-workspace`. Ten katalog jest dok³adn¹ kopi¹ katalogu produkcyjnego. Ka¿dy u¿ytkownik maj¹cy dostêp do shella, ma równie¿ dostêp do tego katalogu (wszystkie uprawnienia s¹ 777).
+  * Commituj j¹ poleceniem `svn commit --username twój_login@gmail.com -m "szybka poprawka" plik1 plik2 plik3`.
+    * W miejscu "szybka poprawka" wpisz co zmieniasz, lub zostaw puste ("").
+    * SVN zapyta siê Ciê o Twoje has³o (znajdziesz je tutaj: https://code.google.com/hosting/settings).
+  * Twoja zmiana powinna znaleŸæ siê na produkcji kilka sekund po jej commitowaniu. Jeœli tak siê nie dzieje, to odwiedŸ stronê http://opencaching.pl/post-commit.php.
+  * Upewnij siê, ¿e commitowa³eœ (ewentualnie revertowa³eœ) wszystkie swoje zmiany. Nie chcemy, ¿eby w katalogu `ocpl-workspace` powsta³ kolejny œmietnik. Listê niecommitowanych plików mo¿esz obejrzeæ poleceniem `svn st /var/www/ocpl-workspace`.
+
+=== Wersja 3: Niepoprawna, z dostepem do roota ===
+
+Jeœli masz dostêp do naszego shella i do konta root, i naprawdê potrzebujesz zrobiæ poprawkê jako root, to pamiêtaj, ¿eby *od razu po zakoñczeniu pracy* commitowaæ j¹ (komend¹ choæby tak¹ jak w przyk³adzie wy¿ej). Jeœli tego nie zrobisz, lub (co gorsza) zrobisz na innej kopii roboczej, to przy kolejnym odpaleniu "svn up" SVN mo¿e znaleŸæ konflikty, a kod mo¿e, z grubsza, rozsypaæ siê (pamiêtaj, ¿e ktoœ inny mo¿e commitowaæ coœ w trakcie gdy Ty tam pracujesz, wtedy "svn up" odpali siê automatycznie).
+
+== Jak wprowadzaæ zmiany w OKAPI? ==
+
+OKAPI jest oddzielnym projektem (http://code.google.com/p/opencaching-api/) i ma *swoje w³asne repozytorium*. Katalog `okapi` w naszym repozytorium jest *jedynie kopi¹* oryginalnego projektu.
+
+  * *Jeœli chcesz wprowadziæ jakiekolwiek zmiany w OKAPI*, to nale¿y wprowadzaæ je w oryginalnym repozytorium OKAPI, a nie w katalogu `okapi` w naszym repozytorium.
+  * Wszelkie zmiany w repozytorium OKAPI s¹ automatycznie zgrywane do naszego repozytorium oraz instalowane na serwerze. Oko³o 30 sekund po commitowaniu zmiana powinna byæ ju¿ widoczna.
+  * W przypadku nie przestrzegania powy¿szego (tzn. commitowania jakiœ zmian do katalogu `okapi`), zmiany te zostan¹ wycofane przy najbli¿szej aktualizacji OKAPI. Aktualny skrypt aktualizuj¹cy nie wykrywa takich sytuacji, zatem nikt nie dostanie ¿adnego maila z ostrze¿eniem - zmiany po prostu zostan¹ zast¹pione najnowsz¹ paczk¹ OKAPI.
+
+Jednym z za³o¿eñ projektu OKAPI jest to, ¿e jego kod jest *dok³adnie* taki sam na *wszystkich* serwerach OpenCaching. Dlatego przed commitowaniem poprawki nale¿y upewniæ siê, ¿e bêdzie ona dzia³aæ na wszystkich instalacjach, pamiêtaj¹c o tym, ¿e ka¿da instalacja jest inna (w szczególnoœci te bazuj¹ce na branchu OpenCaching.DE). Podobnie jak w przypadku g³ównego repozytorium OCPL, pierwsz¹ pracê nad OKAPI zalecamy wykonywaæ w branchu i daæ potem do przejrzenia komuœ z nas.
+
