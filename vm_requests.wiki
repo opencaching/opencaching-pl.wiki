@@ -3,3 +3,18 @@
 = Lista rzeczy do dodania w następnej wersji VM =
 
   * Ustawić czas na nasz (`sudo dpkg-reconfigure tzdata` i ustawić Europe/Warsaw).
+  * Dodać sambę:
+    * # `apt-get install samba`.
+    * W pliku `/etc/samba/smb.conf` 
+      * odkomentować linię `security = user` (około linii 103)
+      * oraz dodać na końcu: 
+      <code>[ocpl]
+comment = OCPL-devel
+path = /srv/ocpl
+browseable = yes
+writable = yes
+create mode = 0777
+directory mode = 0777</code>
+    * # `smbpasswd -a user`
+    * # `service smbd restart`
+    * # `service nmbd restart`
