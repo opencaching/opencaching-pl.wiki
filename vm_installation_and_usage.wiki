@@ -2,7 +2,7 @@
 
 = Jak uruchomić serwer OC na własnym komputerze? =
 
-== Brief instruction in English ==
+== Brief instructions in English ==
 
 If you're reading this in English then I assume you know what to do. All you
 need is:
