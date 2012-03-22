@@ -21,7 +21,8 @@ need is:
 Przygotuj wymagane rzeczy:
 
   * Ściągnij i zainstaluj [http://www.vmware.com/products/player/ VMware Player] (lub inny podobny program),
-  * Pobierz przygotowany przez nas obraz serwera OC: [ocpl-devel-r2] (link będzie niedługo).
+  * Pobierz przygotowany przez nas obraz serwera OC: http://opencaching.pl/download/ocpl-devel-r2.7z,
+  * Jeśli masz problem z rozpakowaniem formatu 7z, pobierz program [http://www.7-zip.org/ 7-Zip].
 
 Jeśli nie chcesz naszej wirtualnej maszyny i BARDZO chcesz postawić serwer OC na własnej maszynie,
 to [vm_making_of ten dokument] może być przydatny.
@@ -62,12 +63,13 @@ Nazwy i hasła:
   * Twój login: `user`, hasło: `ubuntu`.
   * Hasło użytkownika `root` na MySQL to `toor`.
   * Hasło użytkownika `user` na MySQL to `ubuntu`.
-  * Aby zalogować się na stronie jako dowolny użytkownik, wpis jego login i hasło `haslo` (bez Ł).
+  * Aby zalogować się na stronie jako dowolny użytkownik (np. jako Ty), wpisz jego login i hasło `haslo` (bez Ł). Listę użytkowników możesz przeglądać w tabeli `user` przez phpmyadmin.
 
 Baza danych:
 
-  * Z bazy zostały usunięte wszystkie prywatne dane użytkowników. Możesz się zalogować jako dowolny użytkownik, ale masz dostęp tylko do jego publicznych danych. Poniważ baza była wzorowana na dumpie z przed roku, więc nazwy użytkowników (oraz wszelkie inne pozostałe dane) nie będą do końca aktualne. Nie dziw się więc, że w bazie nie ma któregoś Twojego kesza itp. Aktualnych danych nie ma i nie będzie.
-  * Z bazy zostało usuniętych wiele innych danych, w celu ograniczenia jej wielkości. Pierwszą rzeczą, którą zauważysz to braki w znalezionych skrzynkach (lub, inaczej mówiąc, wpisach do logów). Jedynie co trzydziesty wpis do logu znajduje się w bazie. Jeśli do rozwinięcia swojej funkcjonalności potrzebujesz dodatkowych danych, skontaktuj się z nami, damy Ci odpowiedniego dumpa.
+  * Z bazy zostały usunięte wszystkie prywatne dane użytkowników. Możesz się zalogować jako dowolny użytkownik, ale masz dostęp tylko do jego publicznych danych.
+  * Baza była (celowo - żeby nie było złych przyzwyczajeń) wzorowana na dumpie z przed roku, więc nazwy użytkowników (oraz wszelkie inne pozostałe dane) nie będą aktualne. Nie dziw się więc, że w bazie nie ma któregoś Twojego kesza itp. Aktualnych danych nie ma i nie będzie. To są dane tylko i wyłącznie testowe.
+  * Z bazy zostało usuniętych wiele danych, w celu ograniczenia jej wielkości. Pierwszą rzeczą, którą zauważysz to braki w znalezionych skrzynkach (lub, inaczej mówiąc, wpisach do logów). Jedynie co trzydziesty wpis do logu znajduje się w bazie. Jeśli do rozwinięcia swojej funkcjonalności potrzebujesz dodatkowych danych, skontaktuj się z nami, damy Ci odpowiedniego dumpa.
   * Maszyna posiada zainstalowane *phpmyadmin* (`http://<adres-ip-twojej-maszyny>/phpmyadmin/`). Logowanie jak wyżej (`user`/`ubuntu`).
 
 Praca z kodem PHP:
