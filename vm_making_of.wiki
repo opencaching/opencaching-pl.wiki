@@ -18,7 +18,7 @@ end of this chapter OR remove this chapter.
 
 == Steps ==
 
-=== Version r1 ===
+=== Version 1 ===
 
 {{{
 # First, I downloaded VMware Ubuntu image from:
@@ -117,7 +117,7 @@ grant all on ocpl.* to user@localhost identified by 'ubuntu';
 # Noticed that some pages require GD.
 sudo apt-get install php5-gd
 
-# (published r1 at this point)
+# (published version 1 at this point - 814 MB, md5: 01e4ef90dd6cf5d7e2a7400390163e1a)
 }}}
 
 === Version 2 ===
@@ -159,4 +159,6 @@ sudo apt-get autoremove # it removed a lot of things, but I guess it was all pea
 
 # Added a script called "shrink-and-prepare.sh" to the user's home directory. Use it
 # when you want to publish a new version of this VM.
+
+# (published version 2 at this point - 349 MB, md5: 89d432fffb584df02705ac6027e3771f)
 }}}
