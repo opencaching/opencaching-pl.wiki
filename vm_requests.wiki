@@ -5,7 +5,7 @@
 == wersja 4: ==
   * Ustawić czas na nasz (`sudo dpkg-reconfigure tzdata` i ustawić Europe/Warsaw).
   * Dodać sambę:
-    * # `sudo apt-get install samba`.
+    * # `apt-get install samba`.
     * W pliku `/etc/samba/smb.conf` 
       * odkomentować linię `security = user` (około linii 103)
       * oraz dodać na końcu: 
@@ -16,8 +16,8 @@ browseable = yes
 writable = yes
 create mode = 0777
 directory mode = 0777</code>
-    * # `sudo smbpasswd -a user`
-    * # `sudo service smbd restart`
-    * # `sudo service nmbd restart`
+    * # `smbpasswd -a user`
+    * # `service smbd restart`
+    * # `service nmbd restart`
 
 ----
