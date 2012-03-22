@@ -7,14 +7,14 @@
 If you're reading this in English then I assume you know what to do. All you
 need is:
 
-  * Our VM: [ocpl-devel-r2].
+  * Our VM: See the link below (in "Krok 1" chapter).
   * Username: `user`, Password: `ubuntu`.
   * MySQL password for user `user` is `ubuntu`.
   * MySQL password for user `root` is `toor`.
 
 == Instalacja ==
 
-*Ten dokument jest przeznaczony dla programistów!* Zakładamy, że znasz podstawy Linuksa, Apache i PHP.
+*Ten dokument jest przeznaczony dla programistów.* Zakładamy, że znasz podstawy Linuksa, Apache i PHP.
 
 === Krok 1. ===
 
@@ -57,17 +57,27 @@ W razie problemów, napisz do nas (rt@opencaching.pl).
 
 Dane, których potrzebujesz:
 
+Nazwy i hasła:
+
   * Twój login: `user`, hasło: `ubuntu`.
   * Hasło użytkownika `root` na MySQL to `toor`.
   * Hasło użytkownika `user` na MySQL to `ubuntu`.
+  * Aby zalogować się na stronie jako dowolny użytkownik, wpis jego login i hasło `haslo` (bez Ł).
 
-Maszyna posiada zainstalowane phpmyadmin (`http://<adres-ip-twojej-maszyny>/phpmyadmin/`).
-Logowanie jak wyżej (`user`/`ubuntu`).
+Baza danych:
 
-Kod OC leży w `/srv/ocpl`. Możesz go edytować przez konsolę lub z poziomu hosta poprzez
-narzędzia typu [http://winscp.net/ WinSCP]. Istnieje wiele innych sposobów edytowania i
-commitowania kodu. Więcej informacji o tym jak przesyłać (lub commitować) poprawki
-znajdziesz [devel_sending_changes tutaj].
+  * Z bazy zostały usunięte wszystkie prywatne dane użytkowników. Możesz się zalogować jako dowolny użytkownik, ale masz dostęp tylko do jego publicznych danych. Poniważ baza była wzorowana na dumpie z przed roku, więc nazwy użytkowników (oraz wszelkie inne pozostałe dane) nie będą do końca aktualne. Nie dziw się więc, że w bazie nie ma któregoś Twojego kesza itp. Aktualnych danych nie ma i nie będzie.
+  * Z bazy zostało usuniętych wiele innych danych, w celu ograniczenia jej wielkości. Pierwszą rzeczą, którą zauważysz to braki w znalezionych skrzynkach (lub, inaczej mówiąc, wpisach do logów). Jedynie co trzydziesty wpis do logu znajduje się w bazie. Jeśli do rozwinięcia swojej funkcjonalności potrzebujesz dodatkowych danych, skontaktuj się z nami, damy Ci odpowiedniego dumpa.
+  * Maszyna posiada zainstalowane *phpmyadmin* (`http://<adres-ip-twojej-maszyny>/phpmyadmin/`). Logowanie jak wyżej (`user`/`ubuntu`).
 
-Jeśli czegoś Ci brakuje na naszej wirtualnej maszynie, napisz nam o tym.
-Być może w następnej wersji dodamy.
+Praca z kodem PHP:
+
+  * Kod OC leży w `/srv/ocpl`.
+  * Możesz go edytować przez konsolę lub z poziomu hosta poprzez narzędzia typu [http://winscp.net/ WinSCP]. Istnieje wiele innych sposobów edytowania i commitowania kodu.
+  * Jeśli dostajesz "Error 500", to zajrzyj do logów Apache (np. komendą `tail /var/log/apache2/error.log`). Ostatnia linia w tym logu powie Ci co źle robisz.
+
+Przesyłanie zmian do OC:
+
+  * Więcej informacji o tym jak przesyłać (lub commitować) poprawki znajdziesz [devel_sending_changes tutaj].
+
+Jeśli czegoś Ci brakuje na naszej wirtualnej maszynie, napisz nam o tym. Być może w następnej wersji dodamy.
