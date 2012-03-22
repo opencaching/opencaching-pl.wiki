@@ -2,13 +2,13 @@
 
 = Jak wprowadzać zmiany w OpenCaching.PL? =
 
-== Prolog: Czy znasz SVN? ==
+== Prolog ;) Czy znasz SVN? ==
 
-Nie musisz znać SVN, żeby pracować z OC, ale jeśli znasz, to będzie to dla Ciebie łatwiejsze. Jeśli jesteś dobrym programistą, i poświęcisz na to trochę czasu, to zakochasz się w SVN.
+*Nie musisz znać SVN, żeby pracować z OC* (większość deweloperów OC nie zna), ale jeśli poznasz dobrze SVN, to praca będzie dla Ciebie dużo łatwiejsza. Jeśli poświęcisz na to trochę czasu, to zakochasz się w SVN.
 
-Wielu osobom SVN wydaje się proste i głupie, podczas gdy korzystają z niego w sposób bardzo odbiegający od poprawnego. W Internecie krąży mnóstwo tutoriali, które uczą podstaw SVN, lecz również robią to niekoniecznie poprawnie. Jeśli korzystasz z takich tutoriali (szczególnie w języku polskim), miej otwarty umysł. Najlepiej uczyć się przez samodzielne próby i błędy.
+Zacznij naukę od ściągnięcia [http://tortoisesvn.tigris.org/ TortoiseSVN] i *stworzenia własnego, testowego repozytorium*. Potem wyciągnij dwie kopie robocze tego samego repozytorium. Zmieniaj je na zmianę, commit-uj, update-uj. Jak będziesz już potrafił: dodawać, usuwać pliki, przenosić katalogi, rozwiązywać konflikty i mergować branche - to możesz uznać, że już rozumiesz. :)
 
-Zacznij naukę od ściągnięcia TortoiseSVN i stworzenia własnego, testowego repozytorium. Potem wyciągnij dwie kopie robocze tego samego repozytorium. Zmieniaj je na zmianę, commit-uj, update-uj. Jak będziesz już potrafił: dodawać, usuwać pliki, przenosić katalogi, rozwiązywać konflikty i mergować branche - to możesz uznać, że już co nieco rozumiesz. :)
+_PS. Wielu osobom SVN wydaje się proste, głupie i mało przydatne, podczas gdy korzystają z niego w sposób bardzo odbiegający od poprawnego. W Internecie krąży mnóstwo tutoriali, które uczą podstaw SVN, lecz również robią to niekoniecznie poprawnie. Jeśli korzystasz z takich tutoriali (szczególnie w języku polskim), miej otwarty umysł. Najlepiej uczyć się przez samodzielne próby i błędy._
 
 == Jak wprowadzać zmiany w kodzie OC (nie dot. OKAPI) ==
 
@@ -25,13 +25,9 @@ Jeśli masz dostęp do shella OCPL, to zauważysz, że teraz katalog `/var/www/o
 === Wersja 1b: Poprawna, z użyciem SVN ===
 
   * Zainstaluj i uruchom naszą [vm_installation_and_usage wirtualną maszynę dla deweloperów].
-  * Jeśli chcesz, żebyśmy przejrzeli Twoje zmiany przed wyciągnięciem na produkcję, to stwórz
-    własnego brancha z aktualnym kodem OC (`svn branch`...), następnie przełącz kopię roboczą
-	na maszynie wirtualnej na swojego brancha (`svn switch`...). Jeśli wiesz co robisz, to
-	możesz pracować na trunku.
+  * Jeśli chcesz, żebyśmy przejrzeli Twoje zmiany przed wyciągnięciem na produkcję, to stwórz własnego brancha z aktualnym kodem OC (`svn branch`...), następnie przełącz kopię roboczą na maszynie wirtualnej na swojego brancha (`svn switch`...). Jeśli wiesz co robisz, to możesz pracować na trunku.
   * Zmieniaj pliki do woli, testuj dokładnie jak wpływa to na zachowanie serwera OC.
-  * Jeśli używasz brancha, to możesz commitować co jakiś czas swoje zmiany. Jeśli pracujesz
-    bezpośrednio na trunku, to commituj dopiero wtedy, gdy dokładnie przetestujesz.
+  * Jeśli używasz brancha, to możesz commitować co jakiś czas swoje zmiany. Jeśli pracujesz bezpośrednio na trunku, to commituj dopiero wtedy, gdy dokładnie przetestujesz.
   * Zmerguj swojego brancha z trunkiem lub poproś o to kogoś z nas.
 
 === Wersja 2: Trochę mniej poprawna, z dostępem do shella ===
@@ -56,6 +52,7 @@ OKAPI jest oddzielnym projektem (http://code.google.com/p/opencaching-api/) i ma
   * *Jeśli chcesz wprowadzić jakiekolwiek zmiany w OKAPI*, to należy wprowadzać je w oryginalnym repozytorium OKAPI, a nie w katalogu `okapi` w naszym repozytorium.
   * Wszelkie zmiany w repozytorium OKAPI są automatycznie zgrywane do naszego repozytorium oraz instalowane na serwerze. Około 30 sekund po commitowaniu zmiana powinna być już widoczna.
   * W przypadku nie przestrzegania powyższego (tzn. commitowania jakiś zmian do katalogu `okapi`), zmiany te zostaną wycofane przy najbliższej aktualizacji OKAPI. Aktualny skrypt aktualizujący nie wykrywa takich sytuacji, zatem nikt nie dostanie żadnego maila z ostrzeżeniem - zmiany po prostu zostaną zastąpione najnowszą paczką OKAPI.
+  * Zwróć uwagę, że nasza wirtualna maszyna w swojej domyślnej konfiguracji nie pozwala na łatwe commitowanie czegoś do OKAPI. Jeśli nie wiesz jak to ograniczenie obejść, to lepiej wyślij nam po prostu zmienione pliki. Sprawdzimy je i commitujemy do OKAPI.
 
 Jednym z założeń projektu OKAPI jest to, że jego kod jest *dokładnie* taki sam na *wszystkich* serwerach OpenCaching. Dlatego przed commitowaniem poprawki należy upewnić się, że będzie ona działać na wszystkich instalacjach, pamiętając o tym, że każda instalacja jest inna (w szczególności te bazujące na branchu OpenCaching.DE). Podobnie jak w przypadku głównego repozytorium OCPL, pierwszą pracę nad OKAPI zalecamy wykonywać w branchu i dać potem do przejrzenia komuś z nas.
 

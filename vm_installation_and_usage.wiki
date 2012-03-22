@@ -5,11 +5,12 @@
 == Brief instruction in English ==
 
 If you're reading this in English then I assume you know what to do. All you
-need is the credentials:
+need is:
 
-  * Username: user, Password: ubuntu
-  * MySQL password for user 'user' is 'ubuntu'.
-  * MySQL password for user 'root' is 'toor'.
+  * Our VM: [ocpl-devel-r2].
+  * Username: `user`, Password: `ubuntu`.
+  * MySQL password for user `user` is `ubuntu`.
+  * MySQL password for user `root` is `toor`.
 
 == Instalacja ==
 
@@ -18,8 +19,11 @@ need is the credentials:
 Przygotuj wymagane rzeczy:
 
   * Ściągnij i zainstaluj [http://www.vmware.com/products/player/ VMware Player] (lub inny podobny program),
-  * Pobierz przygotowany przez nas obraz serwera OC: ocpl-devel-r2 (link będzie niedługo).
+  * Pobierz przygotowany przez nas obraz serwera OC: [ocpl-devel-r2] (link będzie niedługo).
 
+Jeśli nie chcesz naszej wirtualnej maszyny i BARDZO chcesz postawić serwer OC na własnej maszynie,
+to [vm_making_of ten dokument] może być przydatny.
+  
 === Krok 2. ===
 
 Otwórz pobraną maszynę w VMware Playerze. Zaloguj się jako `user`, hasło `ubuntu`.
@@ -43,9 +47,7 @@ pobrałeś. Żeby ją zaktualizować do najnowszej wersji:
   * Wejdź z konsoli do katalogu `/srv/ocpl`.
   * Uruchom komendę `svn up`.
   * Wejdź w przeglądarce na stronę `http://<adres-ip-twojej-maszyny>/okapi/update`.
-  * Jeśli chcesz mieć zawsze aktualną wersję, to powyższe kroki powinieneś co jakiś czas powtarzać.
-    Pamiętaj jednak, że krok `svn up` może być dla Ciebie trudny, jeśli wprowadziłeś już
-    jakieś lokalne zmiany, a nie znasz SVN.
+  * Jeśli chcesz mieć zawsze aktualną wersję, to powyższe kroki powinieneś co jakiś czas powtarzać. Pamiętaj jednak, że krok `svn up` może być dla Ciebie trudny, jeśli nie znasz dobrze SVN, a wprowadziłeś już jakieś lokalne zmiany. (W skrócie: chodzi o to, że ktoś inny mógł wprowadzić inne zmiany w tych samych plikach, które ty zmieniłeś.)
 
 W razie problemów, napisz do nas (rt@opencaching.pl).
 
@@ -57,14 +59,13 @@ Dane, których potrzebujesz:
   * Hasło użytkownika `root` na MySQL to `toor`.
   * Hasło użytkownika `user` na MySQL to `ubuntu`.
 
-Maszyna posiada zainstalowane phpmyadmin (http://<adres-ip-twojej-maszyny>/phpmyadmin/).
+Maszyna posiada zainstalowane phpmyadmin (`http://<adres-ip-twojej-maszyny>/phpmyadmin/`).
 Logowanie jak wyżej (`user`/`ubuntu`).
 
 Kod OC leży w `/srv/ocpl`. Możesz go edytować przez konsolę lub z poziomu hosta poprzez
 narzędzia typu [http://winscp.net/ WinSCP]. Istnieje wiele innych sposobów edytowania i
-commitowania kodu.
-
-Informacje o tym jak przesyłać (lub commitować) poprawki znajdziesz również [devel_sending_changes tutaj].
+commitowania kodu. Więcej informacji o tym jak przesyłać (lub commitować) poprawki
+znajdziesz [devel_sending_changes tutaj].
 
 Jeśli czegoś Ci brakuje na naszej wirtualnej maszynie, napisz nam o tym.
-Być może w następnej wersji będzie.
+Być może w następnej wersji dodamy.
