@@ -40,7 +40,7 @@ W pliku `/srv/ocpl/lib/settings.inc.php` należy zmienić wszystkie wystąpienia
 === Krok 3. ===
 
 Otwórz w swojej przeglądarce (na komputerze hoście) stronę `http://<adres-ip-twojej-maszyny>/`.
-Powinieneś zobaczyć działający serwer OC.
+Powinieneś zobaczyć jako tako działający serwer OC.
 
 === Krok 4. ===
 
@@ -77,6 +77,7 @@ Praca z kodem PHP:
   * Kod OC leży w `/srv/ocpl`.
   * Możesz go edytować przez konsolę lub z poziomu hosta poprzez narzędzia typu [http://winscp.net/ WinSCP]. Istnieje wiele innych sposobów edytowania i commitowania kodu.
   * Jeśli dostajesz "Error 500", to zajrzyj do logów Apache (np. komendą `tail /var/log/apache2/error.log`). Ostatnia linia w tym logu powie Ci co źle robisz.
+  * Wiele funkcjonalności nie działa. Wynika to głównie z tego, że jest to jedna z pierwszych wersji maszyny. Jeśli potrzebujesz, żeby coś co nei działa, działało, skontaktuj się z nami - postaramy się pomóc. Prawdopodobnie trzeba doinstalować dodatkowe biblioteki lub dodać parę rzeczy do crontaba.
 
 Przesyłanie zmian do OC:
 
