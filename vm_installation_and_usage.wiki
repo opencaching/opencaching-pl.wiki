@@ -1,6 +1,6 @@
-#summary How to install and use our VM.
+ï»¿#summary How to install and use our VM.
 
-= Jak uruchomiæ serwer OC na w³asnym komputerze? =
+= Jak uruchomiÄ‡ serwer OC na wÅ‚asnym komputerze? =
 
 == Brief instruction in English ==
 
@@ -17,54 +17,54 @@ need is the credentials:
 
 Przygotuj wymagane rzeczy:
 
-  * Œci¹gnij i zainstaluj [http://www.vmware.com/products/player/ VMware Player] (lub inny podobny program),
-  * Pobierz przygotowany przez nas obraz serwera OC: ocpl-devel-r2 (link bêdzie nied³ugo).
+  * ÅšciÄ…gnij i zainstaluj [http://www.vmware.com/products/player/ VMware Player] (lub inny podobny program),
+  * Pobierz przygotowany przez nas obraz serwera OC: ocpl-devel-r2 (link bÄ™dzie niedÅ‚ugo).
 
 === Krok 2. ===
 
-Otwórz pobran¹ maszynê w VMware Playerze. Zaloguj siê jako `user`, has³o `ubuntu`.
-Odpal komendê `ifconfig` i zwróæ uwagê na adres przy `inet addr`. U mnie pojawia siê
-tam `192.168.163.130`. Jeœli Player przydzieli³ Twojej maszynie inny adres, to musisz
-zmieniæ konfiguracjê zainstalowanego na maszynie serwera OC.
+OtwÃ³rz pobranÄ… maszynÄ™ w VMware Playerze. Zaloguj siÄ™ jako `user`, hasÅ‚o `ubuntu`.
+Odpal komendÄ™ `ifconfig` i zwrÃ³Ä‡ uwagÄ™ na adres przy `inet addr`. U mnie pojawia siÄ™
+tam `192.168.163.130`. JeÅ›li Player przydzieliÅ‚ Twojej maszynie inny adres, to musisz
+zmieniÄ‡ konfiguracjÄ™ zainstalowanego na maszynie serwera OC.
 
-W pliku `/srv/ocpl/lib/settings.inc.php` nale¿y zmieniæ wszystkie wyst¹pienia
+W pliku `/srv/ocpl/lib/settings.inc.php` naleÅ¼y zmieniÄ‡ wszystkie wystÄ…pienia
 `192.168.163.130` na `<adres-ip-twojej-maszyny>`.
 
 === Krok 3. ===
 
-Otwórz w swojej przegl¹darce (na komputerze hoœcie) stronê `http://<adres-ip-twojej-maszyny>/`.
-Powinieneœ zobaczyæ dzia³aj¹cy serwer OC.
+OtwÃ³rz w swojej przeglÄ…darce (na komputerze hoÅ›cie) stronÄ™ `http://<adres-ip-twojej-maszyny>/`.
+PowinieneÅ› zobaczyÄ‡ dziaÅ‚ajÄ…cy serwer OC.
 
 === Krok 4. ===
 
-Wersja OC, któr¹ widzisz, mo¿e byæ stara - mniej wiêcej tak stara jak wirtualna maszyna, któr¹
-pobra³eœ. ¯eby j¹ zaktualizowaæ do najnowszej wersji:
+Wersja OC, ktÃ³rÄ… widzisz, moÅ¼e byÄ‡ stara - mniej wiÄ™cej tak stara jak wirtualna maszyna, ktÃ³rÄ…
+pobraÅ‚eÅ›. Å»eby jÄ… zaktualizowaÄ‡ do najnowszej wersji:
 
-  * WejdŸ z konsoli do katalogu `/srv/ocpl`.
-  * Uruchom komendê `svn up`.
-  * WejdŸ w przegl¹darce na stronê `http://<adres-ip-twojej-maszyny>/okapi/update`.
-  * Jeœli chcesz mieæ zawsze aktualn¹ wersjê, to powy¿sze kroki powinieneœ co jakiœ czas powtarzaæ.
-    Pamiêtaj jednak, ¿e krok `svn up` mo¿e byæ dla Ciebie trudny, jeœli wprowadzi³eœ ju¿
-    jakieœ lokalne zmiany, a nie znasz SVN.
+  * WejdÅº z konsoli do katalogu `/srv/ocpl`.
+  * Uruchom komendÄ™ `svn up`.
+  * WejdÅº w przeglÄ…darce na stronÄ™ `http://<adres-ip-twojej-maszyny>/okapi/update`.
+  * JeÅ›li chcesz mieÄ‡ zawsze aktualnÄ… wersjÄ™, to powyÅ¼sze kroki powinieneÅ› co jakiÅ› czas powtarzaÄ‡.
+    PamiÄ™taj jednak, Å¼e krok `svn up` moÅ¼e byÄ‡ dla Ciebie trudny, jeÅ›li wprowadziÅ‚eÅ› juÅ¼
+    jakieÅ› lokalne zmiany, a nie znasz SVN.
 
-W razie problemów, napisz do nas (rt@opencaching.pl).
+W razie problemÃ³w, napisz do nas (rt@opencaching.pl).
 
-== Jak u¿ywaæ ==
+== Jak uÅ¼ywaÄ‡ ==
 
-Dane, których potrzebujesz:
+Dane, ktÃ³rych potrzebujesz:
 
-  * Twój login: `user`, has³o: `ubuntu`.
-  * Has³o u¿ytkownika `root` na MySQL to `toor`.
-  * Has³o u¿ytkownika `user` na MySQL to `ubuntu`.
+  * TwÃ³j login: `user`, hasÅ‚o: `ubuntu`.
+  * HasÅ‚o uÅ¼ytkownika `root` na MySQL to `toor`.
+  * HasÅ‚o uÅ¼ytkownika `user` na MySQL to `ubuntu`.
 
 Maszyna posiada zainstalowane phpmyadmin (http://<adres-ip-twojej-maszyny>/phpmyadmin/).
-Logowanie jak wy¿ej (`user`/`ubuntu`).
+Logowanie jak wyÅ¼ej (`user`/`ubuntu`).
 
-Kod OC le¿y w `/srv/ocpl`. Mo¿esz go edytowaæ przez konsolê lub z poziomu hosta poprzez
-narzêdzia typu [http://winscp.net/ WinSCP]. Istnieje wiele innych sposobów edytowania i
+Kod OC leÅ¼y w `/srv/ocpl`. MoÅ¼esz go edytowaÄ‡ przez konsolÄ™ lub z poziomu hosta poprzez
+narzÄ™dzia typu [http://winscp.net/ WinSCP]. Istnieje wiele innych sposobÃ³w edytowania i
 commitowania kodu.
 
-Informacje o tym jak przesy³aæ (lub commitowaæ) poprawki znajdziesz równie¿ [devel_sending_changes tutaj].
+Informacje o tym jak przesyÅ‚aÄ‡ (lub commitowaÄ‡) poprawki znajdziesz rÃ³wnieÅ¼ [devel_sending_changes tutaj].
 
-Jeœli czegoœ Ci brakuje na naszej wirtualnej maszynie, napisz nam o tym.
-Byæ mo¿e w nastêpnej wersji bêdzie.
+JeÅ›li czegoÅ› Ci brakuje na naszej wirtualnej maszynie, napisz nam o tym.
+ByÄ‡ moÅ¼e w nastÄ™pnej wersji bÄ™dzie.

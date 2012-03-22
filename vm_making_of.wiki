@@ -1,13 +1,13 @@
-#summary Detailed description of how to VM was made (from scratch).
+ï»¿#summary Detailed description of how to VM was made (from scratch).
 
 = Our Virtual Machine - the "Making of" =
 
 == Introduction in Polish ==
 
-To s¹ wszystkie kroki jakie wykona³em podczas tworzenia wirutalnej maszyny
-udostêpnionej na stronie projektu OC. Raczej nie potrzebujesz tutaj zagl¹daæ,
-chyba ¿e zamierzasz wypuœciæ now¹ wersjê maszyny - wtedy ten dokument nale¿y
-uzupe³niæ. Mo¿e te¿ byæ przydatny dla kogoœ, kto woli zainstalowaæ OC na w³asnej
+To sÄ… wszystkie kroki jakie wykonaÅ‚em podczas tworzenia wirutalnej maszyny
+udostÄ™pnionej na stronie projektu OC. Raczej nie potrzebujesz tutaj zaglÄ…daÄ‡,
+chyba Å¼e zamierzasz wypuÅ›ciÄ‡ nowÄ… wersjÄ™ maszyny - wtedy ten dokument naleÅ¼y
+uzupeÅ‚niÄ‡. MoÅ¼e teÅ¼ byÄ‡ przydatny dla kogoÅ›, kto woli zainstalowaÄ‡ OC na wÅ‚asnej
 maszynie.
 
 == Introduction in English ==
