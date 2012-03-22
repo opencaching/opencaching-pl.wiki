@@ -1,7 +1,8 @@
 ﻿#summary What should we add in the next version of OCPL-DEVEL VM?
 
 = Lista rzeczy do dodania w następnej wersji VM =
-
+----
+== wersja 4: ==
   * Ustawić czas na nasz (`sudo dpkg-reconfigure tzdata` i ustawić Europe/Warsaw).
   * Dodać sambę:
     * # `apt-get install samba`.
@@ -18,3 +19,5 @@ directory mode = 0777</code>
     * # `smbpasswd -a user`
     * # `service smbd restart`
     * # `service nmbd restart`
+
+----
