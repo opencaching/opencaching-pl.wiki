@@ -21,7 +21,7 @@ need is:
 Przygotuj wymagane rzeczy:
 
   * Ściągnij i zainstaluj [http://www.vmware.com/products/player/ VMware Player] (lub inny podobny program),
-  * Pobierz przygotowany przez nas obraz serwera OC: http://opencaching.pl/download/ocpl-devel-r2.7z,
+  * Pobierz [http://goo.gl/6fWaZ przygotowany przez nas obraz serwera OC] (350MB),
   * Jeśli masz problem z rozpakowaniem formatu 7z, pobierz program [http://www.7-zip.org/ 7-Zip].
 
 Jeśli nie chcesz naszej wirtualnej maszyny i BARDZO chcesz postawić serwer OC na własnej maszynie,
