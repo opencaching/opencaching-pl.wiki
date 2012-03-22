@@ -122,6 +122,10 @@ sudo apt-get install php5-gd
 
 === Version 2 ===
 
+Version 2 (349 MB, md5: 89d432fffb584df02705ac6027e3771f) was *reverted*. Version 3 is based on version 1 instead.
+
+=== Version 3 ===
+
 {{{
 # Added an email client for reading oc-admin mailing delivered for the user "user".
 sudo apt-get install alpine
@@ -132,7 +136,7 @@ sudo apt-get install alpine
 # in the docs directory).
 
 crontab -e    # as user 'user'
-# I added the following line (along with some description):
+# I added the following line:
 */5  *  *   *   *   wget -O - -q -t 1 http://localhost/okapi/cron5
 
 # Some developers said they need this. I set the password to 'phpmyadmin'
@@ -146,26 +150,43 @@ sudo apt-get install pv
 # Some other packages.
 sudo apt-get install php5-tidy
 
-# Installed PEAR (because it was on the production server), but then uninstalled
-# again (because it wasn't really used). The last command might be important, that's
-# why I write about it. You may skip it.
-sudo apt-get install php-pear
-sudo apt-get remove php-pear
-sudo apt-get autoremove # it removed a lot of things, but I guess it was all pear dependencies
-
 # Updated the database structure. Now it is the same as it was in OC.PL on 2012-03-22.
 # OC.PL still doesn't have versioning. You can use http://opencaching.pl/okapi/devel/dbstruct
-# to compare the current database structure with yours.
+# to compare the current database structure with yours. Currently there is one difference,
+# triggers at OC.PL are installed on root, on the devel machine as 'user'.
 
 # Added a script called "shrink-and-prepare.sh" to the user's home directory. Use it
 # when you want to publish a new version of this VM.
 
-# (published version 2 at this point - 349 MB, md5: 89d432fffb584df02705ac6027e3771f)
+cat - > ~/shrink-and-prepare.sh # This means that commands below will be put there!
+echo "Removing history and preferences..."
+rm -f ~/.*_history ~/.selected_editor ~/.lesshst
+rm -fR ~/.subversion/auth
+sudo rm -f ~/.viminfo
+sudo rm -f /root/.*_history /root/.selected_editor /root/.lesshst
+sudo rm -fR /root/.subversion/auth
+echo "Removing unimportant data..."
+echo "delete from okapi_cache where \`key\` != 'cron_schedule'" | mysql -pubuntu ocpl
+sudo rm -fR /srv/ocpl-dynamic-files/okapi-dump*
+sudo rm -f /srv/ocpl-dynamic-files/statpics/*
+echo "Removing old packages..."
+sudo apt-get clean
+echo "Compressing MySQL tables..."
+mysqladmin -uroot -ptoor flush-tables
+mysqlcheck -uroot -ptoor -o ocpl
+mysqladmin -uroot -ptoor flush-tables
+echo "Preparing for shrink (filling unused space with zeroes)..."
+cat /dev/zero | pv -s 50g > zero.fill; sync; sleep 1; sync; rm -f zero.fill
+echo
+echo "Done. Now you should:"
+echo "1. Shutdown VM (sudo shutdown -P 0)."
+echo "2. Run the following command on the HOST machine:"
+echo "   C:/.../VMware Workstation/vmware-vdiskmanager.exe -k ocpl-devel.vmdk"
+echo "3. Clean the ocpl-devel directory (only *.vm* files should be there)."
+echo "4. Compress the directory with 7-Zip."
+# ^D (Ctrl + D)
+
+# (published version 3 at this point - XXX MB, md5: XXXXX)
 }}}
 
-<wiki:comment>
-
-TODO:
-Add "mysqlcheck -o ocpl" to "shrink-and-prepare.sh" script.
-
-</wiki:comment>
+[vm_requests Requests for the next VM version]

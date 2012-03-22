@@ -21,7 +21,8 @@ need is:
 Przygotuj wymagane rzeczy:
 
   * Ściągnij i zainstaluj [http://www.vmware.com/products/player/ VMware Player] (lub inny podobny program),
-  * Pobierz [http://goo.gl/6fWaZ przygotowany przez nas obraz serwera OC] (VMware, compressed with 7z, 350MB),
+  * Pobierz przygotowany przez nas obraz serwera:
+    * [http://goo.gl/6fWaZ OCPL-DEVEL Virtual Machine, version 2] (VMware, compressed with 7z, 350MB),
   * Jeśli masz problem z rozpakowaniem formatu 7z, pobierz program [http://www.7-zip.org/ 7-Zip].
 
 Jeśli nie chcesz naszej wirtualnej maszyny i BARDZO chcesz postawić serwer OC na własnej maszynie,
@@ -77,10 +78,11 @@ Praca z kodem PHP:
   * Kod OC leży w `/srv/ocpl`.
   * Możesz go edytować przez konsolę lub z poziomu hosta poprzez narzędzia typu [http://winscp.net/ WinSCP]. Istnieje wiele innych sposobów edytowania i commitowania kodu.
   * Jeśli dostajesz "Error 500", to zajrzyj do logów Apache (np. komendą `tail /var/log/apache2/error.log`). Ostatnia linia w tym logu powie Ci co źle robisz.
-  * Wiele funkcjonalności nie działa. Wynika to głównie z tego, że jest to jedna z pierwszych wersji maszyny. Jeśli potrzebujesz, żeby coś co nei działa, działało, skontaktuj się z nami - postaramy się pomóc. Prawdopodobnie trzeba doinstalować dodatkowe biblioteki lub dodać parę rzeczy do crontaba.
+  * Wiele funkcjonalności nie działa. Wynika to z tego, że to jedna z pierwszych wersji maszyny. Tzn. dopiero gdy ktoś zechce zmienić funkcjonalność X, okaże się, że funkcjonalność X na maszynie deweloperskiej nie do końca działa. To normalne - nie mamy przecież w tym przypadku tysiące testerów, którzy znalezienie błędu zgłaszają nam na maila. ;) Jeśli potrzebujesz, żeby coś co NIE działa - działało, skontaktuj się z nami - postaramy się pomóc. Prawdopodobnie trzeba doinstalować dodatkowe biblioteki lub dodać parę rzeczy do crontaba.
 
 Przesyłanie zmian do OC:
 
   * Więcej informacji o tym jak przesyłać (lub commitować) poprawki znajdziesz [devel_sending_changes tutaj].
 
 Jeśli czegoś Ci brakuje na naszej wirtualnej maszynie, napisz nam o tym. Być może w następnej wersji dodamy.
+[vm_requests Aktualna lista rzeczy do dodania].
