@@ -1,4 +1,4 @@
-﻿#summary Detailed description of how to VM was made (from scratch).
+﻿#summary Detailed description of how our VM was made (from scratch).
 
 = Our Virtual Machine - the "Making of" =
 
@@ -12,9 +12,9 @@ maszynie.
 
 == Introduction in English ==
 
-These are the steps I did to setup this virtual machine. If you decide to upgrade
-this machine (and publish a new version), please add all the steps you did to the
-end of this chapter OR remove this chapter.
+These are the steps I did to setup [vm_installation_and_usage our virtual machine].
+If you decide to upgrade this machine (and publish a new version), please add all
+the steps you did to the end of this chapter OR remove this chapter.
 
 == Steps ==
 
@@ -162,3 +162,10 @@ sudo apt-get autoremove # it removed a lot of things, but I guess it was all pea
 
 # (published version 2 at this point - 349 MB, md5: 89d432fffb584df02705ac6027e3771f)
 }}}
+
+<wiki:comment>
+
+TODO:
+Add "mysqlcheck -o ocpl" to "shrink-and-prepare.sh" script.
+
+</wiki:comment>
