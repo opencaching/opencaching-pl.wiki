@@ -1,5 +1,9 @@
 ﻿#summary How to commit changes to our repository.
 
+*Spis treści*
+
+<wiki:toc max_depth="3" />
+
 = Jak wprowadzać zmiany w OpenCaching.PL? =
 
 == Prolog ;) Czy znasz SVN? ==
