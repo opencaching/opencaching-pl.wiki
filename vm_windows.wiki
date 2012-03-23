@@ -6,7 +6,7 @@
 
 = Sposoby edycji zdalnej z Windowsa =
 
-Wszystkie mają swoje plusy i minusy, uporządkowaliśmy pod względem łatwości instalacji.
+Wszystkie mają swoje plusy i minusy. Wybierz swój ulubiony ;)
 
 == Metoda 1 - kod leży na linuksie ==
 
