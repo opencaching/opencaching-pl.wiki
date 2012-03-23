@@ -1,5 +1,5 @@
 ﻿  * [http://code.google.com/p/opencaching-pl/ Strona startowa]
-  * Nasza maszyna wirtualna (OCPL-DEVEL)
+  * Maszyna wirtualna (OCPL-DEVEL)
     * [vm_installation_and_usage Instalacja i używanie]
     * [vm_windows Sposoby edycji zdalnej z Windowsa]
     * [vm_requests Co dodać w kolejnej wersji]
