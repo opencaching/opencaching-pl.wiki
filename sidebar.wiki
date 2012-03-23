@@ -1,7 +1,7 @@
-  * [http://code.google.com/p/opencaching-pl/ Strona startowa]
+ï»¿  * [http://code.google.com/p/opencaching-pl/ Strona startowa]
   * Nasza maszyna wirtualna (OCPL-DEVEL)
-    * [vm_installation_and_usage Instalacja i u¿ywanie]
-    * [vm_requests Co dodaæ w kolejnej wersji]
+    * [vm_installation_and_usage Instalacja i uÅ¼ywanie]
+    * [vm_requests Co dodaÄ‡ w kolejnej wersji]
     * [vm_making_of Changelog]
-  * Wskazówki dla deweloperów
-    * [devel_sending_changes Jak wysy³aæ nam swoje zmiany]
+  * WskazÃ³wki dla deweloperÃ³w
+    * [devel_sending_changes Jak wysyÅ‚aÄ‡ nam swoje zmiany]
