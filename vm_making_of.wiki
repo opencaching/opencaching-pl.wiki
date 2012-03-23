@@ -186,7 +186,7 @@ echo "3. Clean the ocpl-devel directory (only *.vm* files should be there)."
 echo "4. Compress the directory with 7-Zip."
 # ^D (Ctrl + D)
 
-# (published version 3 at this point - XXX MB, md5: XXXXX)
+# (published version 3 at this point - 428 MB, md5: 5d2dcf49826f11cf434ed40b53c0fbce)
 }}}
 
 [vm_requests Requests for the next VM version]

@@ -1,7 +1,11 @@
 ﻿#summary What should we add in the next version of OCPL-DEVEL VM?
 
 = Lista rzeczy do dodania w następnej wersji VM =
+
 ----
+
+Listę rzeczy dodanych w poprzednich wersjach znajdziesz w [vm_making_of tutaj].
+
 == wersja 4: ==
   * Ustawić czas na nasz (`sudo dpkg-reconfigure tzdata` i ustawić Europe/Warsaw).
   * Dodać sambę:

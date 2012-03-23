@@ -12,7 +12,7 @@ Wszystkie mają swoje plusy i minusy, uporządkowaliśmy pod względem łatwośc
 
 W wersji 4 Samba będzie już zainstalowana. W poprzednich musisz doinstalować (zobacz [vm_requests tutaj]).
 
-{{{
+<pre>
 To ja jeszcze dorzucę, że może warto by było sambe zainstalować? Bo to
 druga rzecz (po apt-get install phpmyadmin) jaką zrobiłem na maszynie - w
 obecnej konfiguracji, nieco kłopotliwe jest modyfikowanie kodu na maszynie,
@@ -35,11 +35,11 @@ Kamil
 P.S: Można sobie zmapować dysk sieciowy, bo nie wiem czy każdy edytor
 potrafi używać plików bezpośrednio z udziału. TortoiseSVN musi być w
 najnowszej wersji - ja miałem starą i z udziału nie działało "svn update".
-}}}
+</pre>
 
 ...
 
-{{{
+<pre>
 Jak samba w VM
 z paczki będzie odpalona i będzie udostępniony /srv/ocpl to po ściągnięciu
 maszyny, wystarczy ją odpalić czymkolwiek (vmware, virtualbox, hyper-v (po
@@ -48,13 +48,13 @@ konwersji do .vhd)), a pod windowsem odpalic polecenie:
 net use O: \\[ip_servera]\ocpl /user:user ubuntu /persistent:yes
 
 a potem sobie na dysku "O" klikać "update" i "commit" ;)
-}}}
+</pre>
 
 == Metoda 2 - kod leży na Windowsie ==
 
 W wersji 4 Samba będzie już zainstalowana. W poprzednich musisz doinstalować (zobacz [vm_requests tutaj]).
 
-{{{
+<pre>
 Cześć!
 
 Żeby dolać trochę oliwy do ognia... ;-)
@@ -68,25 +68,25 @@ wtedy wszystkie zmiany (z lokalnego dysku hosta) są od razu widoczne w
 maszynie wirtualnej.
 
 Pozdrawiam, Darek
-}}}
+</pre>
 
 ...
 
-{{{
+<pre>
 No to jest praktycznie to samo o czym ja napisałem, bo "współdzielone
 katalogi" działają po sambie właśnie - różnica jest tylko taka, że to
 maszyna wirtualna podłącza się do zasobu, a nie host. No i na VM trzeba
 mieć zainstalowany dodatek integracyjny do systemu, ale to samo osiągniemy
 udostępniając katalog pod windowsem a na maszynie robiąc "mount" tego
 udziału.
-}}}
+</pre>
 
 == Metoda 3 - kod leży i tu, i tu ==
 
 Plusem tej metody jest to, że nie trzeba nic doinstalowywać - działa praktycznie na każdym serwerze.
 
-{{{
+<pre>
 Ja mam w Windowsie własną kopię roboczą i w WinSCP wybieram opcję 
 synchonizacji. Każda zmiana pliku w Windowsie od razu jest zgrywana na 
 maszynę i do razu mogę ją testować.
-}}}
+</pre>
