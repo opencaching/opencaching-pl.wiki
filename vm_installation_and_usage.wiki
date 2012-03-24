@@ -12,9 +12,12 @@ If you're reading this in English then I assume you know what to do. All you
 need is:
 
   * Our VM: See the link below (in "Krok 1" chapter).
-  * Username: `user`, Password: `ubuntu`.
+  * Username: `user`, Password: `ubuntu`. Use `sudo` to execute commands as `root`.
   * MySQL password for user `user` is `ubuntu`.
   * MySQL password for user `root` is `toor`.
+  * Samba user `user`, password `ubuntu`.
+  * Update `/srv/ocpl/lib/settings.inc.php` - change the IP addresses to the proper ones (`ifconfig`).
+  * Once you have the web running, you can login as any user by using password `haslo`.
 
 == Instalacja ==
 
@@ -34,12 +37,12 @@ Przygotuj wymagane rzeczy:
 === Krok 2. ===
 
 Otwórz pobraną maszynę w VMware Playerze. Zaloguj się jako `user`, hasło `ubuntu`.
-Odpal komendę `ifconfig` i zwróć uwagę na adres przy `inet addr`. U mnie pojawia się
-tam `192.168.163.130`. Jeśli Player przydzielił Twojej maszynie inny adres, to musisz
-zmienić konfigurację zainstalowanego na maszynie serwera OC.
+Odpal komendę `ifconfig` i zwróć uwagę na adres przy `inet addr`. U każdego pojawia się
+inny adres. Musisz zmienić konfigurację zainstalowanego na maszynie serwera OC tak, żeby
+korzystał z Twojego adresu.
 
 W pliku `/srv/ocpl/lib/settings.inc.php` należy zmienić wszystkie wystąpienia
-`192.168.163.130` na `<adres-ip-twojej-maszyny>`.
+`192.168.*.*` na `<adres-ip-twojej-maszyny>`.
 
 === Krok 3. ===
 
@@ -60,7 +63,7 @@ W razie problemów, napisz do nas (rt@opencaching.pl).
 
 == Nazwy i hasła ==
 
-  * Twój login: `user`, hasło: `ubuntu`.
+  * Twój login: `user`, hasło: `ubuntu`. Użyj `sudo` jeśli potrzebujesz wykonać komendę jako `root`.
   * Hasło użytkownika `root` na MySQL to `toor`.
   * Hasło użytkownika `user` na MySQL to `ubuntu`.
   * Aby zalogować się na stronie jako dowolny użytkownik (np. jako Ty), wpisz jego login i hasło `haslo` (bez Ł). Listę użytkowników możesz przeglądać w tabeli `user` przez phpmyadmin.

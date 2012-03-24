@@ -11,6 +11,8 @@ Wszystkie mają swoje plusy i minusy. Wybierz swój ulubiony ;)
 == Metoda 1 - kod leży na linuksie ==
 
 W wersji 4 Samba będzie już zainstalowana. W poprzednich musisz doinstalować (zobacz [vm_requests tutaj]).
+Aby otworzyć katalog `/srv/` pod Windowsem, wystarczy wpisać `\\<adres-ip-maszyny>\` w polu start
+(użytkownik `user`, hasło `ubuntu`).
 
 <pre>
 To ja jeszcze dorzucę, że może warto by było sambe zainstalować? Bo to

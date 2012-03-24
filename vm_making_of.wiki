@@ -2,19 +2,22 @@
 
 = Our Virtual Machine - the "Making of" =
 
+Wojciech Rygielski <rygielski@mimuw.edu.pl>
+
 == Introduction in Polish ==
 
 To są wszystkie kroki jakie wykonałem podczas tworzenia wirutalnej maszyny
 udostępnionej na stronie projektu OC. Raczej nie potrzebujesz tutaj zaglądać,
 chyba że zamierzasz wypuścić nową wersję maszyny - wtedy ten dokument należy
-uzupełnić. Może też być przydatny dla kogoś, kto woli zainstalować OC na własnej
-maszynie.
+uzupełnić. Może też być przydatny dla kogoś, kto chce zainstalować OC na
+fizycznej maszynie (zamiast VM).
 
 == Introduction in English ==
 
 These are the steps I did to setup [vm_installation_and_usage our virtual machine].
-If you decide to upgrade this machine (and publish a new version), please add all
-the steps you did to the end of this chapter OR remove this chapter.
+I write this in English because it might come in handy for anyone trying to setup
+OCPL on a physical server (i.e. new OC nodes). So, this might be considered as
+an unofficial *installation guide*.
 
 == Steps ==
 
@@ -72,8 +75,6 @@ vi /srv/ocpl/lib/settings.inc.php
 sudo vi /etc/apache2/sites-available/default
 
 # I put something like this inside:
-
-cat - > /etc/apache2/sites-available/default
 <VirtualHost *:80>
         DocumentRoot /srv/ocpl
         Options -Indexes
@@ -93,7 +94,6 @@ cat - > /etc/apache2/sites-available/default
         LogLevel warn
         CustomLog ${APACHE_LOG_DIR}/access.log combined
 </VirtualHost>
-# ^D (Ctrl + D)
 
 # Mods and database setup.
 
@@ -107,7 +107,7 @@ grant all on ocpl.* to user@localhost identified by 'ubuntu';
 # Loaded a sample database. It is based on the original production DB, but
 # with all private data removed. Also, the number of logs is cut by 32.
 # Some other tables also have been truncated (to keep the DB small and safe).
-# Most OC tables co not use any kind of structure versioning (only okapi_*
+# Most OC tables do not use any kind of structure versioning (only okapi_*
 # tables do - run "svn up" and "wget -O - -q http://localhost/okapi/update"
 # to update OKAPI tables to the newest revision).
 
@@ -122,7 +122,7 @@ sudo apt-get install php5-gd
 
 === Version 2 ===
 
-Version 2 (349 MB, md5: 89d432fffb584df02705ac6027e3771f) was *reverted*. Version 3 is based on version 1 instead.
+Version 2 (349 MB, md5: 89d432fffb584df02705ac6027e3771f) was *reverted*. Version 3 is *based on version 1* instead.
 
 === Version 3 ===
 
@@ -155,38 +155,125 @@ sudo apt-get install php5-tidy
 # to compare the current database structure with yours. Currently there is one difference,
 # triggers at OC.PL are installed on root, on the devel machine as 'user'.
 
-# Added a script called "shrink-and-prepare.sh" to the user's home directory. Use it
-# when you want to publish a new version of this VM.
-
-cat - > ~/shrink-and-prepare.sh # This means that commands below will be put there!
-echo "Removing history and preferences..."
-rm -f ~/.*_history ~/.selected_editor ~/.lesshst
-rm -fR ~/.subversion/auth
-sudo rm -f ~/.viminfo
-sudo rm -f /root/.*_history /root/.selected_editor /root/.lesshst
-sudo rm -fR /root/.subversion/auth
-echo "Removing unimportant data..."
-echo "delete from okapi_cache where \`key\` != 'cron_schedule'" | mysql -pubuntu ocpl
-sudo rm -fR /srv/ocpl-dynamic-files/okapi-dump*
-sudo rm -f /srv/ocpl-dynamic-files/statpics/*
-echo "Removing old packages..."
-sudo apt-get clean
-echo "Compressing MySQL tables..."
-mysqladmin -uroot -ptoor flush-tables
-mysqlcheck -uroot -ptoor -o ocpl
-mysqladmin -uroot -ptoor flush-tables
-echo "Preparing for shrink (filling unused space with zeroes)..."
-cat /dev/zero | pv -s 50g > zero.fill; sync; sleep 1; sync; rm -f zero.fill
-echo
-echo "Done. Now you should:"
-echo "1. Shutdown VM (sudo shutdown -P 0)."
-echo "2. Run the following command on the HOST machine:"
-echo "   C:/.../VMware Workstation/vmware-vdiskmanager.exe -k ocpl-devel.vmdk"
-echo "3. Clean the ocpl-devel directory (only *.vm* files should be there)."
-echo "4. Compress the directory with 7-Zip."
-# ^D (Ctrl + D)
+# Added a script called "shrink-and-prepare.sh" to the user's home directory. In the 
+# next version it will replaced with the one in repository (`trunk/docs/vm/shrink_and_prepare.sh`).
 
 # (published version 3 at this point - 428 MB, md5: 5d2dcf49826f11cf434ed40b53c0fbce)
 }}}
 
+=== Version 4 ===
+
+{{{
+# Installed more entries in the `user`'s crontab. Currently crontab looks like this:
+
+*/30 *  *   *   *   wget -O - -q http://localhost/tpl/stdstyle/etc/write_newcaches.inc.php
+*/55 *  *   *   *   wget -O - -q http://localhost/tpl/stdstyle/etc/write_newblogs.inc.php
+*/14 *  *   *   *   wget -O - -q http://localhost/tpl/stdstyle/etc/write_onlusers.inc.php
+*/5  *  *   *   *   wget -O - -q http://localhost/tpl/stdstyle/etc/write_totalstats.inc.php
+*/5  *  *   *   *   wget -O - -q -t 1 http://localhost/okapi/cron5
+
+# I want to make maps v3 work. I will have to compile the mapper.fcgi file in order to
+# achieve that.
+
+sudo apt-get install make
+sudo apt-get install gcc
+sudo apt-get install libsdl1.2-dev
+sudo apt-get install libfcgi-dev
+sudo apt-get install libsdl-image1.2-dev
+sudo apt-get install libsdl-gfx1.2-dev
+sudo apt-get install libsdl-ttf2.0-dev;
+sudo apt-get install libmysqlclient-dev
+sudo apt-get install libapache2-mod-fcgid
+sudo a2enmod fcgid # just in case it wasn't already enabled
+
+# Compared enabled mods with the production site. Moved most of the differences.
+sudo a2enmod expires
+sudo a2enmod headers
+sudo a2dismod reqtimeout
+sudo service apache2 restart
+
+# Turned out, that maps v3 requires higher version of SSL_ttf than the one
+# I installed above with apt-get. I had to compile it from sources:
+
+cd # return to home directory
+wget http://www.libsdl.org/projects/SDL_ttf/release/SDL_ttf-2.0.11.zip
+sudo apt-get install unzip
+unzip SDL_ttf-2.0.11.zip
+cd SDL_ttf-2.0.11
+./configure
+make
+sudo make install
+
+# In /etc/ld.so.conf, added a line "/usr/local/lib".
+# Then, I uninstalled the previous version (for the linker to see the new one).
+sudo apt-get remove libsdl-ttf2.0-dev
+sudo apt-get remove libsdl-ttf2.0
+
+cd /srv/ocpl/lib/cgi-bin/
+make -f Makefile.cfgi
+
+# Compiled successfully! But still didn't work. Then I remembered to add
+# data/mapper.ini file.
+cp data/mapper.ini-example data/mapper.ini
+vi data/mapper.ini # changed user/password data to ours
+# Hopefully, in future versions of OCPL, there will be ONLY ONE configuration
+# file. Now there are TWO. Anyway, after this step mapper began to work.
+
+# Many users use it, so I added it. (Install this on development machine only.)
+sudo apt-get install samba
+
+# In /etc/samba/smb.conf:
+# - removed the comment before "security = user",
+# - added the following on the end:
+[srv]
+   comment = OCPL-DEVEL-SRV
+   path = /srv
+   browseable = yes
+   writable = yes
+   create mode = 0777
+   directory mode = 0777
+
+sudo smbpasswd -a user  # and set the standard 'ubuntu' password.
+sudo service smbd restart
+sudo service nmbd restart
+
+sudo dpkg-reconfigure tzdata # an chose "Europe/Warsaw"
+
+# Changed ~/shrink_and_prepare.sh script to use the freshest version of itself.
+echo "svn up /srv/ocpl; /srv/ocpl/docs/vm/shrink_and_prepare.sh" > ~/shrink_and_prepare.sh
+
+}}}
+
 [vm_requests Requests for the next VM version]
+
+== Publishing new VM version ==
+
+=== Over fast network connection ===
+
+  # ocpl-devel: Use `shrink-and-prepare.sh`.
+  # ocpl-devel: Shutdown (`sudo shutdown -P 0`).
+  # windows: `vmware-vdiskmanager.exe -k ocpl-devel.vmdk` (if you have one)
+  # windows: remove garbage from ocpl-devel directory, only ocpl-devel.vm* files should stay.
+  # windows: compress the ocpl-devel folder with 7-Zip, upload to ocpl
+  # ocpl: download the archive from windows (ex. `wget http://dl.dropbox.com/u/2442880/ocpl-devel-r<N+1>.7z`)
+  # ocpl: `7zr x ocpl-devel-r<N+1>.7z` (in order for the differential method to work later)
+  # windows: generate a short url (for the stats!) for http://opencaching.pl/download/ocpl-devel-r<N+1>.7z (http://goo.gl/)
+  # windows: publish the new version of the machine on the vm_installation_and_usage wiki page.
+
+=== Over slow network connection ===
+
+  # ocpl-devel: Use `shrink-and-prepare.sh`.
+  # ocpl-devel: Shutdown (`sudo shutdown -P 0`).
+  # windows: `vmware-vdiskmanager.exe -k ocpl-devel.vmdk` (if you have one)
+  # windows: copy `ocpl-devel` directory to `ocpl-devel-r<N+1>`
+  # windows: `xdelta -e -s ocpl-devel-r<N>/ocpl-devel.vmdk ocpl-devel-r<N+1>/ocpl-devel.vmdk patch`
+  # windows: compress patch with 7-Zip, upload to ocpl
+  # ocpl: download the patch from windows (ex. `wget http://dl.dropbox.com/u/2442880/patch.7z`)
+  # ocpl: `7zr x patch.7z`
+  # ocpl: `xdelta -d -s ocpl-devel/ocpl-devel.vmdk patch ocpl-devel/ocpl-devel.vmdk.new`
+  # ocpl: `mv ocpl-devel/ocpl-devel.vmdk.new ocpl-devel/ocpl-devel.vmdk`
+  # ocpl: `rm patch`
+  # ocpl: `7zr a ocpl-devel-r<N+1>.7z ocpl-devel`
+  # windows: remove `ocpl-devel<N>` (no longer necessary).
+  # windows: generate a short url (for the stats!) for http://opencaching.pl/download/ocpl-devel-r<N+1>.7z (http://goo.gl/)
+  # windows: publish the new version of the machine on the vm_installation_and_usage wiki page.
