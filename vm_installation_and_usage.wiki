@@ -31,7 +31,7 @@ Przygotuj wymagane rzeczy:
   * Pobierz najnowszą wersję przygotowanego przez nas obrazu serwera:
     * [http://goo.gl/6fWaZ OCPL-DEVEL Virtual Machine, version 2] (VMware, compressed with 7z, 350MB),
     * [http://goo.gl/cDFEO OCPL-DEVEL Virtual Machine, version 3] (VMware, compressed with 7z, 428MB),
-	* [http://goo.gl/dNVMR OCPL-DEVEL Virtual Machine, version 4] (VMware, compressed with 7z, 495MB),
+    * [http://goo.gl/dNVMR OCPL-DEVEL Virtual Machine, version 4] (VMware, compressed with 7z, 495MB),
       * Jeśli nie chcesz naszej wirtualnej maszyny i wolisz postawić serwer OC na własnej maszynie, to [vm_making_of ten dokument] może być przydatny.
   * Jeśli masz problem z rozpakowaniem formatu 7z, pobierz program [http://www.7-zip.org/ 7-Zip].
   
