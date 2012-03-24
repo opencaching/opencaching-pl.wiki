@@ -204,6 +204,7 @@ cd SDL_ttf-2.0.11
 make
 sudo make install
 
+# Cleaned up. Removed ~/SDL_ttf_*.
 # In /etc/ld.so.conf, added a line "/usr/local/lib".
 # Then, I uninstalled the previous version (for the linker to see the new one).
 sudo apt-get remove libsdl-ttf2.0-dev
@@ -253,7 +254,7 @@ echo "svn up /srv/ocpl; /srv/ocpl/docs/vm/shrink_and_prepare.sh" > ~/shrink_and_
   # ocpl-devel: Use `shrink-and-prepare.sh`.
   # ocpl-devel: Shutdown (`sudo shutdown -P 0`).
   # windows: `vmware-vdiskmanager.exe -k ocpl-devel.vmdk` (if you have one)
-  # windows: remove garbage from ocpl-devel directory, only ocpl-devel.vm* files should stay.
+  # windows: remove garbage from ocpl-devel directory, only `ocpl-devel.vm*` files should stay.
   # windows: compress the ocpl-devel folder with 7-Zip, upload to ocpl
   # ocpl: download the archive from windows (ex. `wget http://dl.dropbox.com/u/2442880/ocpl-devel-r<N+1>.7z`)
   # ocpl: `7zr x ocpl-devel-r<N+1>.7z` (in order for the differential method to work later)
