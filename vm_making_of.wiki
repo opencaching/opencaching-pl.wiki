@@ -243,6 +243,8 @@ sudo dpkg-reconfigure tzdata # an chose "Europe/Warsaw"
 # Changed ~/shrink_and_prepare.sh script to use the freshest version of itself.
 echo "svn up /srv/ocpl; /srv/ocpl/docs/vm/shrink_and_prepare.sh" > ~/shrink_and_prepare.sh
 
+# (published version 4 at this point - 495 MB, md5: d42a49b4c5770007d9eb910706dfd451)
+
 }}}
 
 [vm_requests Requests for the next VM version]
@@ -267,14 +269,17 @@ echo "svn up /srv/ocpl; /srv/ocpl/docs/vm/shrink_and_prepare.sh" > ~/shrink_and_
   # ocpl-devel: Shutdown (`sudo shutdown -P 0`).
   # windows: `vmware-vdiskmanager.exe -k ocpl-devel.vmdk` (if you have one)
   # windows: copy `ocpl-devel` directory to `ocpl-devel-r<N+1>`
-  # windows: `xdelta -e -s ocpl-devel-r<N>/ocpl-devel.vmdk ocpl-devel-r<N+1>/ocpl-devel.vmdk patch`
-  # windows: compress patch with 7-Zip, upload to ocpl
-  # ocpl: download the patch from windows (ex. `wget http://dl.dropbox.com/u/2442880/patch.7z`)
-  # ocpl: `7zr x patch.7z`
-  # ocpl: `xdelta -d -s ocpl-devel/ocpl-devel.vmdk patch ocpl-devel/ocpl-devel.vmdk.new`
+  # windows: `xdelta3.exe -e -s ocpl-devel-r<N>/ocpl-devel.vmdk ocpl-devel-r<N+1>/ocpl-devel.vmdk vmdk-delta-r<N>-r<N+1>`
+  # windows: compress `vmdk-delta...` with 7-Zip, upload to ocpl
+  # ocpl: cd ~/vm
+  # ocpl: check if ~/vm/ocpl-devel exists. If not, uncompress the last published machine from /var/www/ocpl-data/download there.
+  # ocpl: download the patch from windows (ex. `wget http://dl.dropbox.com/u/2442880/vmdk-delta-r<N>-r<N+1>.7z`)
+  # ocpl: `7zr x vmdk-delta-r<N>-r<N+1>.7z`
+  # ocpl: `xdelta3 -d -s ocpl-devel/ocpl-devel.vmdk vmdk-delta-r<N>-r<N+1> ocpl-devel/ocpl-devel.vmdk.new`
+  # You may want to check if the checksum of vmdk on your windows matches the one on ocpl. It should be okay though.
   # ocpl: `mv ocpl-devel/ocpl-devel.vmdk.new ocpl-devel/ocpl-devel.vmdk`
-  # ocpl: `rm patch`
   # ocpl: `7zr a ocpl-devel-r<N+1>.7z ocpl-devel`
+  # ocpl: `sudo mv ocpl-devel-r<N+1>.7z /var/www/ocpl-data/download`
   # windows: remove `ocpl-devel<N>` (no longer necessary).
   # windows: generate a short url (for the stats!) for http://opencaching.pl/download/ocpl-devel-r<N+1>.7z (http://goo.gl/)
   # windows: publish the new version of the machine on the vm_installation_and_usage wiki page.
