@@ -6,23 +6,5 @@
 
 Listę rzeczy dodanych w poprzednich wersjach znajdziesz w [vm_making_of tutaj].
 
-== Do zrobienia w wersji 4 ==
-  * OK Ustawić czas na nasz (`sudo dpkg-reconfigure tzdata` i ustawić Europe/Warsaw).
-  * OK Dodać sambę:
-    * # `apt-get install samba`.
-    * W pliku `/etc/samba/smb.conf` 
-      * odkomentować linię `security = user` (około linii 103)
-      * oraz dodać na końcu: 
-      <code>[ocpl]
-comment = OCPL-devel
-path = /srv/ocpl
-browseable = yes
-writable = yes
-create mode = 0777
-directory mode = 0777</code>
-    * # `smbpasswd -a user`
-    * # `service smbd restart`
-    * # `service nmbd restart`
-  * OK Przenieść skrypt "shrink_and_update.sh" do repozytorium (wtedy user zawsze będzie miał jego najnowszą wersję, obojętnie od wersji swojej maszyny).
-  * Zrobić porządek z cronjobami. W tej chwili tylko cronjob OKAPI się odpala, bo pozostałe nie są w repozytorium.
-----
+== Do zrobienia w wersji 5 ==
+  * Zrobić porządek z cronjobami.

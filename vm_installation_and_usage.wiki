@@ -80,6 +80,7 @@ W razie problemów, napisz do nas (rt@opencaching.pl).
 
   * Kod OC leży w `/srv/ocpl`.
   * Możesz go edytować przez konsolę lub zdalnie, z poziomu hosta). Zobacz też [vm_windows Sposoby edycji zdalnej z Windowsa].
+  * Sprawdzaj co jakiś czas maile wysyłane do użytkownika `user`. Pojawiają się w nich komunikaty i informacje o błędach. Wpisz `alpine` aby uruchomić klienta poczty.
   * Jeśli dostajesz "Error 500", to zajrzyj do logów Apache (np. komendą `tail /var/log/apache2/error.log`). Ostatnia linia w tym logu powie Ci co źle robisz.
   * *Prawdopodobnie wiele funkcjonalności nie działa.* Wynika to z tego, że to jedna z pierwszych wersji maszyny. Tzn. dopiero gdy ktoś zechce zmienić funkcjonalność X, okaże się, że funkcjonalność X na maszynie deweloperskiej nie do końca działa. To normalne - nie mamy przecież w tym przypadku tysiąca testerów, którzy znalezienie błędu zgłaszają nam na maila. ;) Jeśli potrzebujesz, żeby coś co NIE działa - działało, skontaktuj się z nami - postaramy się pomóc. Prawdopodobnie trzeba doinstalować dodatkowe biblioteki lub dodać parę rzeczy do crontaba. Jeśli wiesz co trzeba doinstalować, to też nam o tym napisz (zobacz [vm_requests tutaj]).
 
