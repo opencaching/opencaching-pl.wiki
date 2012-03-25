@@ -4,9 +4,9 @@
 
 <wiki:toc max_depth="3" />
 
-= Jak uruchomić serwer OC na własnym komputerze? =
+= Jak uruchomić serwer OC na własnym komputerze w 10 minut =
 
-== Brief instructions in English ==
+== Brief instructions in English (po polsku jest niżej) ==
 
 If you're reading this in English then I assume you know what to do. All you
 need is:
