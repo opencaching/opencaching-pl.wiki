@@ -70,7 +70,7 @@ W razie problemów, napisz do nas (rt@opencaching.pl).
 
 == Praca z konsolą ==
 
-  * W wielu przypadkach praca z konsolą nie jest potrzebna. Jeśli nie znasz
+  * W wielu przypadkach praca z konsolą nie jest potrzebna. Jeśli nie przepadasz za Linuksem, to praktycznie każdą czynność możesz wykonać [vm_windows zdalnie z Windowsa], a ten dział możesz pominąć.
   * Jeśli łączysz się z Windowsa, użyj [http://www.chiark.greenend.org.uk/~sgtatham/putty/download.html PuTTy]. W polu "Host Name" wpisz adres IP maszyny. Skocz do zakładki "Translation", w polu "Remote character set" wybierz "UTF-8". Wróć do zakładki "Session", w polu pod "Saved Sessions" wpisz "ocpl-devel" i kliknij "Save". Potem możesz już szybko łączyć się klikając dwukrotnie "ocpl-devel".
   * W PuTTy użyj środkowego klawisza myszy do kopiowania zaznaczonego tekstu, prawego do wklejania.
   * Bardzo przydatna jest komenda `screen` ([http://www.rackaid.com/resources/linux-screen-tutorial-and-how-to/ więcej informacji]). Zamiast musieć otwierać 10 okienek przy każdym wzowieniu maszyny, otwierasz tylko jedno i masz w nim od razu wszystkie.
