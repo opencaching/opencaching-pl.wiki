@@ -7,4 +7,6 @@
 Listę rzeczy dodanych w poprzednich wersjach znajdziesz w [vm_making_of tutaj].
 
 == Do zrobienia w wersji 5 ==
-  * Zrobić porządek z cronjobami.
+  * Poprawić konfigurację OKAPI (strony /okapi/apps/ wyświetlają się domyślnie po angielsku, a powinny po polsku). Zainstalować odpowiednie locale.
+  * Zrobić porządek z cronjobami. Sprawdzić, które powinny się wykonywać, a które nie. W poprzedniej wersji w crontabie jest 5 wpisów, a w cron-job-list jest sporo więcej.
+

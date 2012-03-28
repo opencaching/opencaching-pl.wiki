@@ -247,6 +247,31 @@ echo "svn up /srv/ocpl; /srv/ocpl/docs/vm/shrink_and_prepare.sh" > ~/shrink_and_
 
 }}}
 
+== Version 5 ==
+
+{{{
+# Fixed error in lib/settings.inc.php. It contained invalid key in OKAPI configuration.
+# OKAPI locale-specific pages displayed in English instead of Polish (see $OKAPI_SETTINGS['SITELANG']).
+
+# Installed some locales. These are required (or will be required shortly) by OKAPI's
+# internationalization support. By default, OKAPI uses native PHP's gettext implementation.
+
+sudo apt-get install language-pack-pl-base
+sudo apt-get install language-pack-de-base
+sudo apt-get install language-pack-se-base
+sudo apt-get install language-pack-nl-base
+sudo apt-get install language-pack-it-base
+sudo apt-get install language-pack-es-base
+sudo apt-get install language-pack-cs-base
+sudo apt-get install language-pack-sk-base
+sudo dpkg-reconfigure locales
+
+sudo apt-get install secure-delete # for wiping swap partition
+
+# NOT YET PUBLISHED
+
+}}}
+
 [vm_requests Requests for the next VM version]
 
 == Publishing new VM version ==

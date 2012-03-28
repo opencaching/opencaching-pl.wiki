@@ -4,7 +4,7 @@
 
 <wiki:toc max_depth="3" />
 
-= Jak uruchomić serwer OC na własnym komputerze w 10 minut =
+= Jak uruchomić serwer OC na własnym komputerze =
 
 == Brief instructions in English (po polsku jest niżej) ==
 
@@ -27,13 +27,16 @@ need is:
 
 Przygotuj wymagane rzeczy:
 
-  * Ściągnij i zainstaluj [http://www.vmware.com/products/player/ VMware Player] (lub inny podobny program np [https://www.virtualbox.org/ VirtualBox]),
+  * Ściągnij i zainstaluj [http://www.vmware.com/products/player/ VMware Player] (lub inny podobny program, np. [https://www.virtualbox.org/ VirtualBox]),
   * Pobierz najnowszą wersję przygotowanego przez nas obrazu serwera:
+    <wiki:comment>
     * [http://goo.gl/6fWaZ OCPL-DEVEL Virtual Machine, version 2] (VMware, compressed with 7z, 350MB),
     * [http://goo.gl/cDFEO OCPL-DEVEL Virtual Machine, version 3] (VMware, compressed with 7z, 428MB),
+	</wiki:comment>
     * [http://goo.gl/dNVMR OCPL-DEVEL Virtual Machine, version 4] (VMware, compressed with 7z, 495MB),
       * Jeśli nie chcesz naszej wirtualnej maszyny i wolisz postawić serwer OC na własnej maszynie, to [vm_making_of ten dokument] może być przydatny.
   * Jeśli masz problem z rozpakowaniem formatu 7z, pobierz program [http://www.7-zip.org/ 7-Zip].
+  * Jeśli korzystasz z VirtualBoxa (zamiast VMware) i maszyna zdaje się nie działać do końca poprawnie, to spróbuj w System/Processor ustawić Enable PAE/NX, jeśli masz problem z siecią, to możesz też spróbować w Network zmienić tryb NAT na Bridged.
   
 === Krok 2. ===
 
@@ -58,16 +61,23 @@ pobrałeś. Żeby ją zaktualizować do najnowszej wersji:
   * Wejdź z konsoli do katalogu `/srv/ocpl`.
   * Uruchom komendę `svn up`.
   * Wejdź w przeglądarce na stronę `http://<adres-ip-twojej-maszyny>/okapi/update`.
-  * Jeśli chcesz mieć zawsze aktualną wersję, to powyższe kroki powinieneś co jakiś czas powtarzać. Pamiętaj jednak, że krok `svn up` może być dla Ciebie trudny, jeśli nie znasz dobrze SVN, a wprowadziłeś już jakieś lokalne zmiany. (W skrócie: chodzi o to, że ktoś inny mógł wprowadzić inne zmiany w tych samych plikach, które ty zmieniłeś.)
+  * Jeśli chcesz mieć zawsze aktualną wersję, to powinieneś co jakiś czas tę operację powtarzać. Pamiętaj jednak, że krok `svn up` może być dla Ciebie trudny, jeśli nie znasz dobrze SVN, a wprowadziłeś już jakieś lokalne zmiany. (W skrócie: chodzi o to, że ktoś inny mógł wprowadzić inne zmiany w tych samych plikach, które ty zmieniłeś i SVN może zgłosić "konflikty".)
 
 W razie problemów, napisz do nas (rt@opencaching.pl).
 
 == Nazwy i hasła ==
 
   * Twój login: `user`, hasło: `ubuntu`. Użyj `sudo` jeśli potrzebujesz wykonać komendę jako `root`.
-  * Hasło użytkownika `root` na MySQL to `toor`.
-  * Hasło użytkownika `user` na MySQL to `ubuntu`.
+  * Hasło użytkownika `root` na MySQL to `toor` (do użycia np. w phpmyadmin).
+  * Hasło użytkownika `user` na MySQL to `ubuntu` (do użycia np. w phpmyadmin).
   * Aby zalogować się na stronie jako dowolny użytkownik (np. jako Ty), wpisz jego login i hasło `haslo` (bez Ł). Listę użytkowników możesz przeglądać w tabeli `user` przez phpmyadmin.
+
+== Praca z konsolą ==
+
+  * W wielu przypadkach praca z konsolą nie jest potrzebna. Jeśli nie znasz
+  * Jeśli łączysz się z Windowsa, użyj [http://www.chiark.greenend.org.uk/~sgtatham/putty/download.html PuTTy]. W polu "Host Name" wpisz adres IP maszyny. Skocz do zakładki "Translation", w polu "Remote character set" wybierz "UTF-8". Wróć do zakładki "Session", w polu pod "Saved Sessions" wpisz "ocpl-devel" i kliknij "Save". Potem możesz już szybko łączyć się klikając dwukrotnie "ocpl-devel".
+  * W PuTTy użyj środkowego klawisza myszy do kopiowania zaznaczonego tekstu, prawego do wklejania.
+  * Bardzo przydatna jest komenda `screen` ([http://www.rackaid.com/resources/linux-screen-tutorial-and-how-to/ więcej informacji]). Zamiast musieć otwierać 10 okienek przy każdym wzowieniu maszyny, otwierasz tylko jedno i masz w nim od razu wszystkie.
 
 == Praca z bazą danych ==
 
