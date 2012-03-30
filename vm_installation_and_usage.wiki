@@ -32,7 +32,7 @@ Przygotuj wymagane rzeczy:
     * [http://goo.gl/dNVMR OCPL-DEVEL Virtual Machine, version 4] (VMware, compressed with 7z, 495MB),
   * Jeśli nie chcesz naszej wirtualnej maszyny i wolisz postawić serwer OC na własnej maszynie, to [vm_making_of ten dokument] może być przydatny.
   * Jeśli masz problem z rozpakowaniem formatu 7z, pobierz program [http://www.7-zip.org/ 7-Zip].
-  * Jeśli korzystasz z VirtualBoxa (zamiast VMware) i maszyna zdaje się nie działać do końca poprawnie, to spróbuj w System/Processor ustawić Enable PAE/NX, jeśli masz problem z siecią, to możesz też spróbować w Network zmienić tryb NAT na Bridged.
+  * Jeśli korzystasz z VirtualBoxa (zamiast VMware), przed uruchmieniem ustaw w System/Processor "Enable PAE/NX", jeśli masz problem z siecią, to możesz też spróbować w Network zmienić tryb NAT na Bridged.
   
 === Krok 2. ===
 
