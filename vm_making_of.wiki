@@ -87,7 +87,6 @@ sudo vi /etc/apache2/sites-available/default
         Alias /images/statpics/ /srv/ocpl-dynamic-files/images/statpics/
         Alias /images/mini-mapa/ /srv/ocpl-dynamic-files/images/mini-mapa/
         Alias /mp3/ /srv/ocpl-dynamic-files/mp3/
-        Alias /tmp/ /srv/ocpl-dynamic-files/tmp/
 
 
         ErrorLog ${APACHE_LOG_DIR}/error.log
