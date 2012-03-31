@@ -16,7 +16,7 @@ Listę rzeczy dodanych w poprzednich wersjach znajdziesz w [vm_making_of tutaj].
    Alias /tmp /svr/ocpl-dynamic-files/tmp/
 
    dodac plik w /etc/apache2/sites-available o nazwie mobile z zawartoscia:
- <VirtualHost *:80>
+ VirtualHost *:80
 	ServerName m.ocpl-devel
 	DocumentRoot /srv/ocpl/mobile
 	Options -Indexes
@@ -29,7 +29,7 @@ Listę rzeczy dodanych w poprzednich wersjach znajdziesz w [vm_making_of tutaj].
 
 	CustomLog ${APACHE_LOG_DIR}/access.log combined
 	
-   </VirtualHost>
+   VirtualHost
 
   i nstepnie wykonac /etc/apache2/sites-enabled/ : 
   sudo ln -s ../sites-available/mobile mobile
