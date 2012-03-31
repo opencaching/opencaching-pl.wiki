@@ -12,4 +12,33 @@ Listę rzeczy dodanych w poprzednich wersjach znajdziesz w [vm_making_of tutaj].
   * Podczas uruchamiania na VirtualBox (na VM player tez?) pojawia się następujący komunikat błędu: "SMBus base address uninitialized - upgrade bios or use force_addr=0xaddr". Generalnie błąd jest nieszkodliwy ale mozna go wyeliminowac edytujac plik /etc/modprobe.d/blacklist.conf i na końcu pliku dopisujemy: "blacklist i2c_piix4" i nastepnie "sudo update-initramfs -u -k all"
   * poniewaz do kodu oc pl zostal dolaczony kod mobilnej wersji ocpl http://m.opencaching.pl warto dolozyc konfiguracje /etc/apache2 dla http://m.ocpl-devl aby mozna testowac te czesc kodu. w lokalnym PC w pliku hosts warto dolozyc informacje ze: ip-adres-vm ocpl-devel m.ocpl-devel  
   * w /etc/apache2/site-available/default dodac:
+   ServerName ocpl-devel
    Alias /tmp /svr/ocpl-dynamic-files/tmp/
+
+   dodac plik w /etc/apache2/sites-available o nazwie mobile z zawartoscia:
+ <VirtualHost *:80>
+	ServerName m.ocpl-devel
+	DocumentRoot /srv/ocpl/mobile
+	Options -Indexes
+
+	ErrorLog ${APACHE_LOG_DIR}/error.log
+
+	# Possible values include: debug, info, notice, warn, error, crit,
+	# alert, emerg.
+	LogLevel warn
+
+	CustomLog ${APACHE_LOG_DIR}/access.log combined
+	
+   </VirtualHost>
+
+  i nstepnie wykonac /etc/apache2/sites-enabled/ : 
+  sudo ln -s ../sites-available/mobile mobile
+  w /etc/hosts zmienic na 
+   127.0.1.1	ocpl-devel.localdomain	ocpl-devel m.ocpl-devel
+  Dolozyc informacje w dziale uzywania VM aby w pliku etc/hosts stosownie do wersji
+  system na ktorej chodzi VM informacje
+  ip-adres-wirtualnej maszyny ocpl-devel m.ocpl-devel
+  
+  W wirtualnej maszynie w /srv/ocpl/lib/settings.inc.ph mozna na stale wpisac
+  zamiast 192.168.163.128 ocpl-devel i pominac w opisie uzywania zmiane tych adresow
+  w miesjce opisu dodania informacje w etc/hosts
