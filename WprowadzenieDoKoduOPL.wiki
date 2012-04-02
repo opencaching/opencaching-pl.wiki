@@ -59,6 +59,8 @@ Przykład pliku *example.php*:
 		tpl_set_var("wp_oc",$cache_wp);
 		tpl_set_var("owner",$record['username']);
 		tpl_set_var("cachename",$record['name']);	
+	       
+             mysql_free_result($rs);
 	}	
 	
 	// budujemy kod html ktory zostaje wsylany do przegladraki
@@ -129,7 +131,9 @@ wynik naszego kodu która jest dostępna dla niezalogowanego usera. Jeśli chcem
 		// przekaznie wynikow w postaci zmiennych do pliku z kodem html
 		tpl_set_var("wp_oc",$cache_wp);
 		tpl_set_var("owner",$record['username']);
-		tpl_set_var("cachename",$record['name']);	
+		tpl_set_var("cachename",$record['name']);
+	       
+             mysql_free_result($rs);
 	 }
 
        }	
@@ -196,5 +200,3 @@ Jeśli używamy tłumaczeń w kodzie php wtedy używamy składni
 Przykład:
 
 <code>$octeam_info ="<b>".tr('tresc_tlumaczona')."</b><br/>";</code>
-
-
