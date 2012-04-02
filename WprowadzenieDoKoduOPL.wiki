@@ -105,6 +105,7 @@ wynik naszego kodu która jest dostępna dla niezalogowanego usera. Jeśli chcem
 		// czy user zalogowany ?
 		if ($usr == false)
 		{
+                    // nie zalogowany wiec przekierowanie na strone z logowaniem
 		    $target = urlencode(tpl_get_current_page());
 		    tpl_redirect('login.php?target='.$target);
 		}
