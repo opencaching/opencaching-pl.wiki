@@ -140,3 +140,61 @@ wynik naszego kodu która jest dostępna dla niezalogowanego usera. Jeśli chcem
 </code>
 
 Plik *tpl/stdstyle/example.tpl.php* nie zmienia się. Traz aby naszą przykładową stronę zobaczyć użytkownik musi być zalogowan w przeciwnym razie zostanie przekierowany na stronę do logowania.
+
+Jeśli chcesz umieścić javascript w kodzie to umieszczamy go na początku pliku *example.tpl.php* :
+
+<code><script type="text/javascript">
+
+zawartość javascript ....
+
+</script>
+
+zawartość kod html ...
+
+</code>
+
+Kod OC PL nie używa np smarty systemu (choć pewnie byłoby to fajne wdrożyć) używamy prostej formy wielojęzykowych opisów. Pliki z tłumaczeniami znajdują się w katalogu */lib/languages/* Jeśli chcesz aby Twój kod był widziany dla kogoś kto wybierze interfejs w języku angielskim robisz wpisy w pliku */lib/languages/pl* i */lib/languages/en*. Składnia jest prosta:
+
+*zdanie_użyte_w_kodzie Tłumaczenie*
+
+w kodzie html zdania które są w różnych językach używamy w postaci: 
+
+{{zdanie_uzyte_w_kodzie}} 
+
+proszę zwrócić uwagę że zmienne z kodu php są umieszczne w pojedyńczych nawiasach {} w odróżnieniu do tłumaczeń {{}}
+
+np zawartość pliku *example.tpl.php* wygląda wtedy
+
+<code><div class="content2-pagetitle">
+
+<img src="tpl/stdstyle/images/blue/cache.png" class="icon32" alt="geocache" title="geocache" align="middle" />
+
+Geocache
+
+</div>
+
+<div class="searchdiv">
+
+<br/>
+
+<p>{{name_wp}}: {wp_oc}</p>
+
+<p>{{name_cache}}: {cachename}</p>
+
+<p>{{owner_cache}}: {owner}</p>
+
+</br>
+</div>
+</code>
+
+gdzie zmienne "name_cache", "name_wp", "owner_cache" muszą znaleźć się w plikach językowych *pl* i *en*
+
+Jeśli używamy tłumaczeń w kodzie php wtedy używamy składni 
+
+*tr('zdanie_do_tłumaczenie')*
+
+Przykład:
+
+<code>$octeam_info ="<b>".tr('tresc_tlumaczona')."</b><br/>";</code>
+
+
