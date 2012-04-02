@@ -66,7 +66,7 @@ Przykład pliku *example.php*:
 ?>
 </code>
 
-i druga cześć kodu która znajduje kod html i jest w pliku *tpl/stdstyle/example.tpl.php* :
+Następnie tworzymy plik w którym znajduje kod html i wyświetalne wyniki kodu php *tpl/stdstyle/example.tpl.php* :
 <code>
 <div class="content2-pagetitle">
 
@@ -138,4 +138,3 @@ wynik naszego kodu która jest dostępna dla niezalogowanego usera. Jeśli chcem
 </code>
 
 Plik *tpl/stdstyle/example.tpl.php* nie zmienia się. Traz aby naszą przykładową stronę zobaczyć użytkownik musi być zalogowan w przeciwnym razie zostanie przekierowany na stronę do logowania.
-
