@@ -27,7 +27,7 @@ Listę rzeczy dodanych w poprzednich wersjach znajdziesz w [vm_making_of tutaj].
     ip-adres-wirtualnej-maszy ocpl-devl m.ocpl-devel
 
 
-   W /etc/apache2/site-available/default dodać:
+   VM w /etc/apache2/site-available/default dodać:
 
    ServerName ocpl-devel
 
@@ -69,7 +69,7 @@ Listę rzeczy dodanych w poprzednich wersjach znajdziesz w [vm_making_of tutaj].
   
   W wirtualnej maszynie w /srv/ocpl/lib/settings.inc.php można na stale wpisać
   zamiast 192.168.163.128 ocpl-devel i pominąć w opisie zmiane tych adresów
-  w miejsce opisu dodania informacje w /etc/hosts
+ 
 
   * dodać program gpsbabel który jest używany przez wyznaczanie skrzynek wg trasy:
     sudo apt-get install gpsbabel
