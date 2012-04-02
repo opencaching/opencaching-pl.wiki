@@ -65,7 +65,8 @@ Listę rzeczy dodanych w poprzednich wersjach znajdziesz w [vm_making_of tutaj].
    Skopiować plik /srv/ocpl/mobile/lib/settings-example.inc.php na 
     /srv/ocpl/mobile/lib/settings.inc.php (w przykładzie dane są gotowe do VM)
 
-   W /etc/hosts zmienic na: 127.0.1.1	ocpl-devel.localdomain	ocpl-devel m.ocpl-devel 
+   W VM /etc/hosts zmienic na: 
+    127.0.1.1	ocpl-devel.localdomain	ocpl-devel m.ocpl-devel 
   
   W wirtualnej maszynie w /srv/ocpl/lib/settings.inc.php można na stale wpisać
   zamiast 192.168.163.128 ocpl-devel i pominąć w opisie zmiane tych adresów
