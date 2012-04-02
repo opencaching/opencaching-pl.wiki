@@ -2,8 +2,8 @@
   * Maszyna wirtualna (OCPL-DEVEL)
     * [vm_installation_and_usage Instalacja i używanie]
     * [vm_windows Sposoby edycji zdalnej z Windowsa]
-    * [WprowadzenieDoKoduOPL  Wprowadzenie do kodu OCPL]
     * [vm_requests Co dodać w kolejnej wersji]
     * [vm_making_of The "Making of" (ang.)]
   * Wskazówki dla deweloperów
     * [devel_sending_changes Jak wysyłać nam swoje zmiany]
+    * [WprowadzenieDoKoduOPL  Wprowadzenie do kodu OCPL]
