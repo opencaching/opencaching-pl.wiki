@@ -157,7 +157,7 @@ zawartość kod html ...
 
 </code>
 
-Kod OC PL nie używa np smarty systemu (choć pewnie byłoby to fajne wdrożyć) używamy prostej formy wielojęzykowych opisów. Pliki z tłumaczeniami znajdują się w katalogu */lib/languages/* Jeśli chcesz aby Twój kod był widziany dla kogoś kto wybierze interfejs w języku angielskim robisz wpisy w pliku */lib/languages/pl* i */lib/languages/en*. Składnia jest prosta:
+Kod OC PL nie używa np smarty systemu (choć pewnie byłoby to fajne wdrożyć - czesc kodu mobile korzysta z smarty) używamy prostej formy wielojęzykowych opisów. Pliki z tłumaczeniami znajdują się w katalogu */lib/languages/* Jeśli chcesz aby Twój kod był widziany dla kogoś kto wybierze interfejs w języku angielskim robisz wpisy w pliku */lib/languages/pl* i */lib/languages/en*. Składnia jest prosta:
 
 *zdanie_użyte_w_kodzie Tłumaczenie*
 
@@ -165,7 +165,7 @@ w kodzie html zdania które są w różnych językach używamy w postaci:
 
 {{zdanie_uzyte_w_kodzie}} 
 
-proszę zwrócić uwagę że zmienne z kodu php są umieszczne w pojedyńczych nawiasach {} w odróżnieniu do tłumaczeń {{}}
+proszę zwrócić uwagę że zmienne z kodu php są umieszczane w pojedynczych nawiasach {} w odróżnieniu do tłumaczeń {{}}
 
 np zawartość pliku *example.tpl.php* wygląda wtedy
 
