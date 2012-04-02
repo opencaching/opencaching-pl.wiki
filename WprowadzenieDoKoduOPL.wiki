@@ -1,0 +1,32 @@
+#summary Wprowadzenie do kodu OC_PL
+*Spis treści*
+<wiki:toc max_depth="3" />
+
+== Ogólne informacje ==
+
+W tym artykule postaramy się przybliżyć informacje o kodzie OC PL które pozwolą Ci tworzyć nowe rozwiązania w OC PL
+
+
+Kod OC PL używa php 5.3, html, javascripts, oraz obsługę bazy danych MySQL 5.x
+
+== Struktura ==
+
+Główny kod jest napisany w php i znajduje się w głównym katalogu. Pozostałe katalogi zawierają pliki z definicjami funkcji, różne biblioteki, obrazki.
+
+Katalog *lib/* zawiera ustawienia globalne serwisu, pliki z pomocniczymi funkcjami używanymi przez cały kod. Jednym z ważniejszych plików jest lib/common.inc.php który zawsze jest wymagany przy tworzeniu nowej strony php w OC PL. Zawiera główne definicje funkcji używanych w kodzie między innymi łączenia się z baza czy budowa np
+funkcja tpl_BuildTemplate(); odpowiedzialna za generowanie strony w kodzie html która jest widziana przez usera w przeglądarce.
+
+Plik z kodem php który jest uruchamiany i znajduje się w katalogu głównym korzysta z katalogów *tpl/stdstyle/....* w których znajdują się pliki powiązane z głównym plikiem kodu php 
+
+   * *tpl/stdstyle/*  zawiera pliki nazwa_pliku.tpl.php gdzie zamiast gwiazdki jest dokładnie ta sama nazwa pliku z kodem php. Są też pliki nazwa_pliku.inc.php o tej samej nazwie co główny plik z kodem php które zawierają dodatkowe zmienne używane w generowanym kodzie, czasami są to komunikaty o błędach itp
+   * *tpl/stdstyle/images/* zawiera zestaw różnych ikonek używanych (większe obrazki sa umieszczone w głównym katalogu images/
+   * *tpl/stdstyle/email/*  zawiera templaty do treści wysyłanych email z OC PL do usera
+   * *tpl/stdstyle/articles* zawiera informacje które są wywoływane kodem article.php?page=nazwa_pliku_z_tego_katalogu
+   * *tpl/stdstyle/lib/* ważnym plikiem w tym katalogu jest menu.php które odpowiada za strukture menu na stronie
+   * *tpl/stdstyle/js/* tu znajdują się różne elementy w javascript związane tym template
+   * *tpl/stdstyle/css/* zawiera style css używane w kodzie 
+
+
+== Przykłady ==
+
+Zbudujmy pierwszą prostą stronę w kodzie OC PL która nie będzie wymagała aby user był zalogowany i pobierze dane z bazy i wyświetli ją w html.
