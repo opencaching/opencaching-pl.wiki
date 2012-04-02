@@ -13,7 +13,7 @@ Kod OC PL używa php 5.3, html, javascripts, oraz obsługę bazy danych MySQL 5.
 
 Główny kod jest napisany w php i znajduje się w głównym katalogu. Pozostałe katalogi zawierają pliki z definicjami funkcji, różne biblioteki, obrazki.
 
-Katalog *lib/* zawiera ustawienia globalne serwisu, pliki z pomocniczymi funkcjami używanymi przez cały kod. Jednym z ważniejszych plików jest lib/common.inc.php który zawsze jest wymagany przy tworzeniu nowej strony php w OC PL. Zawiera główne definicje funkcji używanych w kodzie między innymi łączenia się z baza czy budowa np
+Katalog *lib/* zawiera ustawienia globalne serwisu, pliki z pomocniczymi funkcjami używanymi przez cały kod. Jednym z ważniejszych plików jest lib/common.inc.php który zawsze jest wymagany przy tworzeniu nowej strony php w OC PL. Zawiera główne definicje funkcji używanych w kodzie między innymi łączenia się z baza czy  np
 funkcja tpl_BuildTemplate(); odpowiedzialna za generowanie strony w kodzie html która jest widziana przez usera w przeglądarce.
 
 Plik z kodem php który jest uruchamiany i znajduje się w katalogu głównym korzysta z katalogów *tpl/stdstyle/....* w których znajdują się pliki powiązane z głównym plikiem kodu php 
@@ -30,3 +30,112 @@ Plik z kodem php który jest uruchamiany i znajduje się w katalogu głównym ko
 == Przykłady ==
 
 Zbudujmy pierwszą prostą stronę w kodzie OC PL która nie będzie wymagała aby user był zalogowany i pobierze dane z bazy i wyświetli ją w html.
+
+Przykład pliku *example.php*:
+<code>
+<?php 
+	//prepare the templates and include all neccessary
+	require_once('./lib/common.inc.php');
+	
+	//Preprocessing
+	if ($error == false)
+	{
+	
+	// wskazanie pliku z kodem html ktory jest w tpl/stdstyle/ 
+		$tplname = 'example';
+
+		// zmienna zdefniowana
+		$cache_wp="OP0001";
+
+                // pobieramy dane z bazy
+                $rs = sql("SELECT `caches`.`name`,`user`.`username` FROM `caches`,`user`
+ 
+                            WHERE `caches`.`user_id` = `user`.`user_id` AND
+                                  `caches`.`wp_oc`='&1'",$cache_wp);
+
+			$record = mysql_fetch_array($rs);
+
+		// przekaznie wynikow w postaci zmiennych do pliku z kodem html
+		tpl_set_var("wp_oc",$cache_wp);
+		tpl_set_var("owner",$record['username']);
+		tpl_set_var("cachename",$record['name']);	
+	}	
+	
+	// budujemy kod html ktory zostaje wsylany do przegladraki
+	tpl_BuildTemplate();
+?>
+</code>
+
+i druga cześć kodu która znajduje kod html i jest w pliku *tpl/stdstyle/example.tpl.php* :
+<code>
+<div class="content2-pagetitle">
+
+<img src="tpl/stdstyle/images/blue/cache.png" class="icon32" alt="geocache" title="geocache" align="middle" />
+
+Geocache
+
+</div>
+
+<div class="searchdiv">
+
+<br/>
+
+<p>Nazwa wp: {wp_oc}</p>
+
+<p>Nazwa: {cachename}</p>
+
+<p>Właściciel: {owner}</p>
+
+</br>
+</div>
+</code>
+
+Wystarczy teraz napisać  w przeglądarce http://ocpl-devel/example.php i zobaczymy
+wynik naszego kodu która jest dostępna dla niezalogowanego usera. Jeśli chcemy aby kod był dostepny tylko dla zalogowanego usera nasz example.php wyglada:
+
+<code>
+<?php 
+	//prepare the templates and include all neccessary
+	require_once('./lib/common.inc.php');
+	
+	//Preprocessing
+	if ($error == false)
+	{
+		// czy user zalogowany ?
+		if ($usr == false)
+		{
+		    $target = urlencode(tpl_get_current_page());
+		    tpl_redirect('login.php?target='.$target);
+		}
+		else
+		{
+         
+        	// wskazanie pliku z kodem html ktory jest w tpl/stdstyle/ 
+		$tplname = 'example';
+
+		// zmienna zdefniowana
+		$cache_wp="OP0001";
+
+                // pobieramy dane z bazy
+                $rs = sql("SELECT `caches`.`name`,`user`.`username` FROM `caches`,`user`
+ 
+                            WHERE `caches`.`user_id` = `user`.`user_id` AND
+                                  `caches`.`wp_oc`='&1'",$cache_wp);
+
+			$record = mysql_fetch_array($rs);
+
+		// przekaznie wynikow w postaci zmiennych do pliku z kodem html
+		tpl_set_var("wp_oc",$cache_wp);
+		tpl_set_var("owner",$record['username']);
+		tpl_set_var("cachename",$record['name']);	
+	 }
+
+       }	
+	
+	// budujemy kod html ktory zostaje wsylany do przegladraki
+	tpl_BuildTemplate();
+?>
+</code>
+
+Plik *tpl/stdstyle/example.tpl.php* nie zmienia się. Traz aby naszą przykładową stronę zobaczyć użytkownik musi być zalogowan w przeciwnym razie zostanie przekierowany na stronę do logowania.
+
