@@ -66,7 +66,8 @@ Przykład pliku *example.php*:
 ?>
 </code>
 
-Następnie tworzymy plik w którym znajduje kod html i wyświetalne wyniki kodu php *tpl/stdstyle/example.tpl.php* :
+Następnie tworzymy plik *tpl/stdstyle/example.tpl.php* w którym znajduje kod html i wyświetlane wyniki kodu php  :
+
 <code>
 <div class="content2-pagetitle">
 
