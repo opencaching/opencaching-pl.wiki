@@ -10,13 +10,40 @@ Listę rzeczy dodanych w poprzednich wersjach znajdziesz w [vm_making_of tutaj].
   * Poprawić konfigurację OKAPI (strony /okapi/apps/ wyświetlają się domyślnie po angielsku, a powinny po polsku). Zainstalować odpowiednie locale.
   * Zrobić porządek z cronjobami. Sprawdzić, które powinny się wykonywać, a które nie. W poprzedniej wersji w crontabie jest 5 wpisów, a w cron-job-list jest sporo więcej.
   * Podczas uruchamiania na VirtualBox (na VM player tez?) pojawia się następujący komunikat błędu: "SMBus base address uninitialized - upgrade bios or use force_addr=0xaddr". Generalnie błąd jest nieszkodliwy ale mozna go wyeliminowac edytujac plik /etc/modprobe.d/blacklist.conf i na końcu pliku dopisujemy: "blacklist i2c_piix4" i nastepnie "sudo update-initramfs -u -k all"
-  * poniewaz do kodu oc pl zostal dolaczony kod mobilnej wersji ocpl http://m.opencaching.pl warto dolozyc konfiguracje /etc/apache2 dla http://m.ocpl-devl aby mozna testowac te czesc kodu. w lokalnym PC w pliku hosts warto dolozyc informacje ze: ip-adres-vm ocpl-devel m.ocpl-devel  
-  * w /etc/apache2/site-available/default dodac:
+  * poniewaz do kodu oc pl został dołączony kod mobilnej wersji ocpl http://m.opencaching.pl warto dolozyc konfiguracje /etc/apache2 dla http://m.ocpl-devl aby można testować te czesc kodu. W lokalnym PC w pliku *hosts* warto dolozyc informacje ze: 
+
+   Plik *hosts* w roznych systemach znajduje sie:
+
+   Windows XP / 7 = C:\WINDOWS\SYSTEM32\DRIVERS\ETC
+
+   Windows 2K = C:\WINNT\SYSTEM32\DRIVERS\ETC
+
+   Win 98 / ME = C:\WINDOWS
+
+   Linux = /etc/
+
+   zawartosc jego (lub utworzyc go):
+
+    ip-adres-wirtualnej-maszy ocpl-devl m.ocpl-devel
+
+
+   W /etc/apache2/site-available/default dodać:
+
    ServerName ocpl-devel
+
    Alias /tmp /svr/ocpl-dynamic-files/tmp/
 
-   dodac plik w /etc/apache2/sites-available o nazwie mobile z zawartoscia:
- VirtualHost *:80
+   W /srv/ocpl-dynamic-files/ założyć dodatkowo strukture (dla smarty m.ocpl-devel):
+
+     mobile/lib/templates
+
+     mobile/lib/templates_c
+
+   dac im właściciela www-data.www-data 
+
+   dodać plik w /etc/apache2/sites-available o nazwie mobile z zawartością:
+<code>
+ <VirtualHost *:80>
 
 	ServerName m.ocpl-devel
 
@@ -30,20 +57,21 @@ Listę rzeczy dodanych w poprzednich wersjach znajdziesz w [vm_making_of tutaj].
 
 	CustomLog ${APACHE_LOG_DIR}/access.log combined
 	
-   VirtualHost
-
+   </VirtualHost>
+</code>
   i nastepnie wykonac /etc/apache2/sites-enabled/ : 
   sudo ln -s ../sites-available/mobile mobile
-  w /etc/hosts zmienic na: 127.0.1.1	ocpl-devel.localdomain	ocpl-devel m.ocpl-devel
+ 
+   w /etc/hosts zmienic na: 127.0.1.1	ocpl-devel.localdomain	ocpl-devel m.ocpl-devel
   
    Dolozyc informacje w dziale uzywania VM aby w pliku /etc/hosts stosownie do wersji
-  system na ktorej chodzi VM informacje
+  system na której chodzi VM informacje
   
    ip-adres-wirtualnej maszyny ocpl-devel m.ocpl-devel
   
-  W wirtualnej maszynie w /srv/ocpl/lib/settings.inc.ph mozna na stale wpisac
-  zamiast 192.168.163.128 ocpl-devel i pominac w opisie uzywania zmiane tych adresow
-  w miesjce opisu dodania informacje w etc/hosts
+  W wirtualnej maszynie w /srv/ocpl/lib/settings.inc.ph można na stale wpisać
+  zamiast 192.168.163.128 ocpl-devel i pominąć w opisie zmiane tych adresów
+  w miejsce opisu dodania informacje w /etc/hosts
 
   * dodać program gpsbabel który jest używany przez wyznaczanie skrzynek wg trasy:
     sudo apt-get install gpsbabel
