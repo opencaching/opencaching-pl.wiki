@@ -78,8 +78,8 @@ W razie problemów, napisz do nas (rt@opencaching.pl).
 == Praca z bazą danych ==
 
   * Z bazy zostały usunięte wszystkie prywatne dane użytkowników. Możesz się zalogować jako dowolny użytkownik, ale masz dostęp tylko do jego publicznych danych.
-  * Baza była (celowo - żeby nie było złych przyzwyczajeń) wzorowana na dumpie z przed roku, więc nazwy użytkowników (oraz wszelkie inne pozostałe dane) nie będą aktualne. Nie dziw się więc, że w bazie nie ma któregoś Twojego kesza itp. Aktualnych danych nie ma i nie będzie. To są dane tylko i wyłącznie testowe.
-  * Z bazy zostało usuniętych wiele danych, w celu ograniczenia jej wielkości. Pierwszą rzeczą, którą zauważysz to braki w znalezionych skrzynkach (lub, inaczej mówiąc, wpisach do logów). Jedynie co trzydziesty wpis do logu znajduje się w bazie. Jeśli do rozwinięcia swojej funkcjonalności potrzebujesz dodatkowych danych, skontaktuj się z nami, damy Ci odpowiedniego dumpa.
+  * Baza była (celowo - żeby nie było złych przyzwyczajeń) wzorowana na dumpie z przed roku, więc nazwy użytkowników (oraz wszelkie inne pozostałe dane) nie będą aktualne. Nie dziw się więc, że w bazie nie ma któregoś Twojego kesza itp. To są dane tylko i wyłącznie testowe.
+  * Z bazy zostało usuniętych wiele danych, m.in. w celu ograniczenia jej wielkości. Pierwszą rzeczą, którą zauważysz to braki w znalezionych skrzynkach (lub, inaczej mówiąc, wpisach do logów). Jedynie co trzydziesty wpis do logu znajduje się w bazie. Jeśli do rozwinięcia swojej funkcjonalności *potrzebujesz dodatkowych danych*, skontaktuj się z nami, damy Ci odpowiedniego dumpa.
   * Maszyna posiada zainstalowane *phpmyadmin* (`http://<adres-ip-twojej-maszyny>/phpmyadmin/`). Logowanie jak wyżej (`user`/`ubuntu`).
 
 == Praca z kodem PHP ==
