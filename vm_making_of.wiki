@@ -268,6 +268,60 @@ sudo dpkg-reconfigure locales
 
 sudo apt-get install secure-delete # for wiping swap partition
 
+# Changed all http://192.168.*.*/ occurances in the settings.inc.php file to http://ocpl-devel/.
+# Previously this didn't seem to work, now it does. I don't know exactly why. Anyway, now the
+# VM users won't have to update this IP address to their own.
+
+# Got rid of a warning displayed on VM start (see [http://finster.co.uk/2010/11/16/virtualbox-piix4_smbus-error/ here]).
+# Added "blacklist i2c_piix4" to /etc/modprobe.d/blacklist.conf file. And then:
+sudo update-initramfs -u -k all
+
+# Added "Alias /tmp/ /srv/ocpl-dynamic-files/tmp/" to Apache configuration (/etc/apache2/sites-available/default).
+
+# Some OC code is designed to work in a subdomain, specifically http://m.ocpl-devel/ for mobile
+# version of the page. Reconfigured Apache to support this:
+cd /etc/apache2/sites-available
+sudo vi mobile
+
+# I did put the following inside "mobile" file:
+
+<VirtualHost *:80>
+        ServerName m.ocpl-devel
+
+        DocumentRoot /srv/ocpl/mobile
+        Options -Indexes
+
+        ErrorLog ${APACHE_LOG_DIR}/error.log
+        LogLevel warn
+        CustomLog ${APACHE_LOG_DIR}/access.log combined
+</VirtualHost>
+
+# Make the new config file work.
+sudo a2ensite mobile
+sudo service apache2 reload
+
+# Added "ServerName ocpl-devel" to Apache configuration (/etc/apache2/sites-available/default).
+
+# Added additional required directories to ocpl-dynamic-files:
+sudo mkdir /srv/ocpl-dynamic-files/mobile
+sudo mkdir /srv/ocpl-dynamic-files/mobile/lib
+sudo mkdir /srv/ocpl-dynamic-files/mobile/lib/templates
+sudo mkdir /srv/ocpl-dynamic-files/mobile/lib/templates_c
+sudo chown -R www-data /srv/ocpl-dynamic-files/mobile
+
+# Behold! We have a THIRD configuration file in OC! I guess two wan't enough.
+cp /srv/ocpl/mobile/lib/settings-example.inc.php /srv/ocpl/mobile/lib/settings.inc.php
+# Make sure that /srv/ocpl/mobile/lib/settings.inc.php has the proper settings.
+
+sudo vi /etc/hosts
+# On the end of the 127.0.1.1 line, added m.ocpl-devel domain.
+
+# Note: if you want to test http://m.ocpl-devel/ you need to modify hosts file
+# on the HOST machine. See VM installation instructions for more information.
+
+# Installed more packages required by OC.
+sudo apt-get install gpsbabel
+
 # NOT YET PUBLISHED
 
 }}}
