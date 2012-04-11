@@ -303,15 +303,10 @@ sudo service apache2 reload
 # Added "ServerName ocpl-devel" to Apache configuration (/etc/apache2/sites-available/default).
 
 # Added additional required directories to ocpl-dynamic-files:
-sudo mkdir /srv/ocpl-dynamic-files/mobile
-sudo mkdir /srv/ocpl-dynamic-files/mobile/lib
-sudo mkdir /srv/ocpl-dynamic-files/mobile/lib/templates
-sudo mkdir /srv/ocpl-dynamic-files/mobile/lib/templates_c
-sudo chown -R www-data /srv/ocpl-dynamic-files/mobile
-
-# Behold! We have a THIRD configuration file in OC! I guess two wan't enough.
-cp /srv/ocpl/mobile/lib/settings-example.inc.php /srv/ocpl/mobile/lib/settings.inc.php
-# Make sure that /srv/ocpl/mobile/lib/settings.inc.php has the proper settings.
+sudo mkdir /srv/ocpl-dynamic-files/lib
+sudo mkdir /srv/ocpl-dynamic-files/lib/templates
+sudo mkdir /srv/ocpl-dynamic-files/lib/templates_c
+sudo chown -R www-data /srv/ocpl-dynamic-files/lib
 
 sudo vi /etc/hosts
 # On the end of the 127.0.1.1 line, added m.ocpl-devel domain.
