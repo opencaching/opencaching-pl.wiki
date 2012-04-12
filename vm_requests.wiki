@@ -32,13 +32,6 @@ Listę rzeczy dodanych w poprzednich wersjach znajdziesz w [vm_making_of tutaj].
 
    Alias /tmp /svr/ocpl-dynamic-files/tmp/
 
-   W /srv/ocpl-dynamic-files/ założyć dodatkowo strukture (dla smarty m.ocpl-devel):
-
-     mobile/lib/templates
-
-     mobile/lib/templates_c
-
-   dac im właściciela www-data.www-data 
 
    dodać plik w /etc/apache2/sites-available o nazwie mobile z zawartością:
 <code>
@@ -61,8 +54,6 @@ Listę rzeczy dodanych w poprzednich wersjach znajdziesz w [vm_making_of tutaj].
   i nastepnie wykonac /etc/apache2/sites-enabled/ : 
   sudo ln -s ../sites-available/mobile mobile
  
-   Skopiować plik /srv/ocpl/mobile/lib/settings-example.inc.php na 
-    /srv/ocpl/mobile/lib/settings.inc.php (w przykładzie dane są gotowe do VM)
 
    W VM /etc/hosts zmienic na: 127.0.1.1 ocpl-devel.localdomain	ocpl-devel m.ocpl-devel 
   
