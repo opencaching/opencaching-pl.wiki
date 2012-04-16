@@ -1,0 +1,56 @@
+*Rzeczy (pomysly), problemy do zrobienia / rozwazenia  w OC PL*:
+
+
+
+*Pomysly, usprawnienia .....*
+
+
+- w log.php 
+ * domyslnie ustawic opcje "Prosze wybrac typ logu" zamiast "Znaleziony" unikniemy pomylek w zapisach logow
+ * dla skrzynek mobilnych wprowadzanie nowych wspolrzednycha przykald rozwiazania (tylko wizulaizacja) http://www.opencaching.pl/log-test.php?cacheid=9259
+
+- dla skrzynek mobilnych wprwadzic opcje w log.php i editlog.php mozliwosc aktualizacji biezacych wspolrzednych skrzynki. Mozna rozwazyc zliczanie km, zapis trasy pokazanie na mapie droga skrzynki tak jak na GK [w realizacji sp2ong w 98%]
+
+- wgrywanie awatara uzytkownika w profilu,widoczny w viewprofile zamiast domyslnego jakim obecnie sa "stopy". max wymiar awatara 64x64 - uzytkownicy GC.com maja mozliwosc wgrania u siebie takiego awatara dlaczego wiec nasi users nie moga miec tez takiej mozliwosci manifestacji swojej osobowosci :-)
+
+- dolozenie skrzynki typu CITO z wlasna nazwa np "Czysto Wokol Skrzynki"  moze atrybut dla skrzynki EVENT ? CWS itp oraz opracowanie loga i materialow na wiki, patrz watek: http://forum.opencaching.pl/viewtopic.php?t=4950 zaczatek opracowania na wiki http://wiki.opencaching.pl/index.php/Czysto_Wok%C3%B3%C5%82_Skrzynki_%28CWS%29_czyli_CITO
+
+- stronicowanie jest potrzebne do wykazu wszystkich logow np http://www.opencaching.pl/viewlogs.php?cacheid=3199&showlogsall=y bo co jak bedzie 1000 logow i wiecej ? 
+
+- dolozenie w newcache.php przy zakladaniu skrzynki (oraz w http://www.opencaching.pl/myprofile.php?action=change ) wyboru formatu wprowadzonych wspolrzednych:  DMS , DegDec, DMS ulatwi to ludziom zycie bo ciagle maja z tym problem
+
+- superrekomendacja http://rushbase.net:5580/~rush/supercertificate64.png
+przyznawanej raz na 100 znalezień. Skrzynki rekomendowane różnią się poziomem znacznie. Wyróżnienie skrzynek wyjątkowo udanych. Wskazanie obowiązkowych miejsc do odwiedzenia w mieście, które zamierzamy odwiedzić. Promowanie najciekawszych pomysłów.
+
+- searchuser.php mozliwosc szukania uzytkownika podajac tylko czesc nazwy np: ra% da wykaz wszystkich users ktorzy maja nazwe zaczynajaca sie na "ra" jesli wynik szukanie = 1 to zamiast listy z linkami do viewprofile odrazu przechodzi do viewprofile tego zmalezionego usera. 
+
+
+* Panel zarzdzanie OC PL *
+
+  *  dolozenie daty akceptacji skrzynki w bazie sql
+  *  dolozenie systemu notatek tak jak na "zglaszane problemy" 
+
+- admin-users.php - moze dodanie mozliwosci super_admin edycji emial,username, zmiane hasla uzytkownika, ulatwi to praca zamiast uzywac phpMyadmin
+
+
+
+*Bledy, problemy  ....*
+
+
+- problemy z statyczynymi definicjami w kodzie:
+
+W common.php ze waypoint name oc site jest OP a nie udalo mi sie go pobrac z settings.inc.php gdzie jest definicja linia 57 $ocWP = OP; - to jedno z tych miejsc zakletych na stale. A oto lista innych "zakletych miejsc"
+
+  lib/common.inc.php
+  linia 1300
+
+  lib/clicompatbase.inc.php
+  linia 109
+  linia 123
+
+  searchplugin.php
+  linia 113 i kilka nizej
+
+  search.php
+  linia 320 i kilka w dol
+
