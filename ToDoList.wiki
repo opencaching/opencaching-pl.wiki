@@ -24,6 +24,24 @@ przyznawanej raz na 100 znalezień. Skrzynki rekomendowane różnią się poziom
 
 - searchuser.php mozliwosc szukania uzytkownika podajac tylko czesc nazwy np: ra% da wykaz wszystkich users ktorzy maja nazwe zaczynajaca sie na "ra" jesli wynik szukanie = 1 to zamiast listy z linkami do viewprofile odrazu przechodzi do viewprofile tego zmalezionego usera. 
 
+- Z praktyki COG-owicza  pomysły:
+
+   * możliwość ustawienia userowi opcji "wszyskie zakładane kesze do weryfikacji" - czasem mam wątpliwości co do zakładacza, że po trzech pierwszych będzie już dobrze, a całkowicie blokując zakładanie nie będę wiedział, że już jest lepiej...
+   * możliwość pokazania przewodnikowi opisu weryfikowanego kesza - np. za pomocą podesłania mu jakiegoś spreparowanego linka żeby ułatwić możliwość weryfikacji w terenie jak COG ma daleko...
+   * nie wiem jak wygląda zakładanie pierwszych trzech keszy, ale byłoby fajnie gdyby po kliknięciu "załóż skrzynkę" dostawał stronkę z krótką instrukcją, np. coś takiego (podesłane przez nowego zakładacza):
+
+              1. Wybrałeś miejsce na kesza. Na pewno jest ono bardzo interesujące, ale sprawdź kto jest jego właścicielem. Być może nie życzy on sobie obcych na swoim terenie. Nie chcesz chyba, aby ktoś ostrzelał albo poszczuł psami, gości przybywających do twojej skrzynki. Ustal w jakich porach będzie dostępny twój kesz i kto się do niego będzie mógł dostać. Zrób kilka fotek miejsca ukrycia, może się to przydać.
+
+         2. Dokonaj pomiaru współrzędnych odbiornikiem GPS, jeżeli masz użyj funkcji "uśrednianie punktu". Staraj się wykonać więcej niż jeden pomiar. Pamiętaj o właściwym formacie współrzędnych. W razie wątpliwości skontaktuj się z przewodnikiem, są to ludzie którzy chcą tobie pomóc.
+
+         3. Na podstawie namierzonych koordynat, z pewnej odległości wykonaj kilka próbnych podejść do wyznaczonego miejsca. Przy okazji przekonasz się jak zachowuje się twoja nawigacja w danym terenie. Pamiętaj lepiej poświęcić na to godzinę czy dwie, niż potem zbierać w komentarzach że wywiodłeś kogoś w maliny.
+
+         4. Jeżeli jest to możliwe to, na pełnoekranowej mapie serwisu skonfrontuj swoje wyniki ze zdjęciami sat. lub orto. Pamiętaj że zawsze możesz poprosić o pomoc przewodnika.
+
+         5. Przygotuj pojemnik i jego zawartość. Najlepiej sprawdzają się pojemniczki klipsowe z uszczelką, przynajmniej unikniesz wpisów w komentarzach, że w twojej skrzynce pływają ryby. Przygotuj logbooka i coś do pisania, jeśli masz chęć to jakiś certyfikat i kilka fantów. Zrób fotkę pojemnika i zawartości, aby udowodnić niedowiarkom, że nie jest on papierową torebką z Mikołajem.
+
+
+
 
 * Panel zarzdzanie OC PL *
 
