@@ -11,7 +11,7 @@
 
 - dla skrzynek mobilnych wprwadzic opcje w log.php i editlog.php mozliwosc aktualizacji biezacych wspolrzednych skrzynki. Mozna rozwazyc zliczanie km, zapis trasy pokazanie na mapie droga skrzynki tak jak na GK [w realizacji sp2ong w 98%]
 
-- wgrywanie awatara uzytkownika w profilu,widoczny w viewprofile zamiast domyslnego jakim obecnie sa "stopy". max wymiar awatara 64x64 - uzytkownicy GC.com maja mozliwosc wgrania u siebie takiego awatara dlaczego wiec nasi users nie moga miec tez takiej mozliwosci manifestacji swojej osobowosci :-)
+- wgrywanie awatara uzytkownika w profilu,widoczny w viewprofile zamiast domyslnego jakim obecnie sa "stopy". max wymiar awatara 64x64. Moze import z Forum ?
 
 - dolozenie skrzynki typu CITO z wlasna nazwa np "Czysto Wokol Skrzynki"  moze atrybut dla skrzynki EVENT ? CWS itp oraz opracowanie loga i materialow na wiki, patrz watek: http://forum.opencaching.pl/viewtopic.php?t=4950 zaczatek opracowania na wiki http://wiki.opencaching.pl/index.php/Czysto_Wok%C3%B3%C5%82_Skrzynki_%28CWS%29_czyli_CITO
 
@@ -53,4 +53,3 @@ W common.php ze waypoint name oc site jest OP a nie udalo mi sie go pobrac z set
 
   search.php
   linia 320 i kilka w dol
-
