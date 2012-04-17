@@ -49,10 +49,6 @@ W common.php ze waypoint name oc site jest OP a nie udalo mi sie go pobrac z set
   lib/common.inc.php
   linia 1300
 
-  lib/clicompatbase.inc.php
-  linia 109
-  linia 123
-
   searchplugin.php
   linia 113 i kilka nizej
 
