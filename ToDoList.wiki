@@ -7,9 +7,11 @@
 
 - w log.php 
  * domyslnie ustawic opcje "Prosze wybrac typ logu" zamiast "Znaleziony" unikniemy pomylek w zapisach logow
- * dla skrzynek mobilnych wprowadzanie nowych wspolrzednycha przykald rozwiazania (tylko wizulaizacja) http://www.opencaching.pl/log-test.php?cacheid=9259
+ * dla skrzynek mobilnych wprowadzanie nowych wspolrzednycha np w cache_logs dolozyc kolumny wspolrzednych i jesli pokazujemy viewcache.php to sprawdzamy jesli skrzynka typu mobilna czy w logach wg daty sa nowe wspolrzedne i wtedy pokazuje aktualne wspolrzedne. Podobnie nelzy zrobic w plikach GPX/LOC itd aby ktos pobieral
+aktualne wspolrzedne
 
-- dla skrzynek mobilnych wprwadzic opcje w log.php i editlog.php mozliwosc aktualizacji biezacych wspolrzednych skrzynki. Mozna rozwazyc zliczanie km, zapis trasy pokazanie na mapie droga skrzynki tak jak na GK [w realizacji sp2ong w 98%]
+- dla skrzynek mobilnych wprwadzic opcje w log.php i editlog.php mozliwosc aktualizacji biezacych wspolrzednych skrzynki. Mozna rozwazyc zliczanie km, zapis trasy pokazanie na mapie droga skrzynki 
+
 
 - wgrywanie awatara uzytkownika w profilu,widoczny w viewprofile zamiast domyslnego jakim obecnie sa "stopy". max wymiar awatara 64x64. Moze import z Forum ?
 
