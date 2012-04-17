@@ -40,17 +40,3 @@ przyznawanej raz na 100 znalezień. Skrzynki rekomendowane różnią się poziom
 
 
 *Bledy, problemy  ....*
-
-
-- problemy z statyczynymi definicjami w kodzie:
-
-W common.php ze waypoint name oc site jest OP a nie udalo mi sie go pobrac z settings.inc.php gdzie jest definicja linia 57 $ocWP = OP; - to jedno z tych miejsc zakletych na stale. A oto lista innych "zakletych miejsc"
-
-  lib/common.inc.php
-  linia 1300
-
-  searchplugin.php
-  linia 113 i kilka nizej
-
-  search.php
-  linia 320 i kilka w dol
