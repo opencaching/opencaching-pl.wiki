@@ -65,3 +65,5 @@ Listę rzeczy dodanych w poprzednich wersjach znajdziesz w [vm_making_of tutaj].
     sudo apt-get install gpsbabel
 	
   * Zrobić porządek z cronjobami. Sprawdzić, które powinny się wykonywać, a które nie. W poprzedniej wersji w crontabie jest 5 wpisów, a w cron-job-list jest sporo więcej.
+
+   * w lib/settings.inc.php zmienić $ocWP='OP'; na $GLOBALS['oc_waypoint']='OP';
