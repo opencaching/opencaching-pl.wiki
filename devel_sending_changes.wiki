@@ -74,7 +74,5 @@ OKAPI jest oddzielnym projektem (http://code.google.com/p/opencaching-api/) i ma
   * *Jeśli chcesz wprowadzić jakiekolwiek zmiany w OKAPI*, to należy wprowadzać je w oryginalnym repozytorium OKAPI, a nie w katalogu `okapi` w naszym repozytorium.
   * Wszelkie zmiany w repozytorium OKAPI są automatycznie zgrywane do naszego repozytorium oraz instalowane na serwerze. Około 30 sekund po commitowaniu zmiana powinna być już widoczna.
   * W przypadku nie przestrzegania powyższego (tzn. commitowania jakiś zmian do katalogu `okapi`), zmiany te zostaną wycofane przy najbliższej aktualizacji OKAPI. Aktualny skrypt aktualizujący nie wykrywa takich sytuacji, zatem nikt nie dostanie żadnego maila z ostrzeżeniem - zmiany po prostu zostaną zastąpione najnowszą paczką OKAPI.
-  * Zwróć uwagę, że nasza wirtualna maszyna w swojej domyślnej konfiguracji nie pozwala na łatwe commitowanie czegoś do OKAPI. Jeśli nie wiesz jak to ograniczenie obejść, to lepiej wyślij nam po prostu zmienione pliki. Sprawdzimy je i commitujemy do OKAPI.
 
 Jednym z założeń projektu OKAPI jest to, że jego kod jest *dokładnie* taki sam na *wszystkich* serwerach OpenCaching. Dlatego przed commitowaniem poprawki należy upewnić się, że będzie ona działać na wszystkich instalacjach, pamiętając o tym, że każda instalacja jest inna (w szczególności te bazujące na branchu OpenCaching.DE). Podobnie jak w przypadku głównego repozytorium OCPL, pierwszą pracę nad OKAPI zalecamy wykonywać w branchu i dać potem do przejrzenia komuś z nas.
-
