@@ -25,6 +25,7 @@ Jeśli masz dostęp do shella OCPL, to zauważysz, że teraz katalog `/var/www/o
   * Zainstaluj i uruchom naszą [vm_installation_and_usage wirtualną maszynę dla deweloperów].
   * Zmieniaj pliki do woli, testuj dokładnie jak wpływa to na zachowanie serwera OC.
   * Prześlij nam (rt@opencaching.pl) gotową przetestowaną poprawkę w postaci plików, które zmieniłeś.
+    * Jeśli założyliśmy Ci konto w naszym repozytorium, to przyjrzyj się też "metodzie 2" niżej.
 
 === Wersja 1b: Poprawna, z użyciem SVN ===
 
