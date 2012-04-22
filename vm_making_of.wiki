@@ -302,20 +302,24 @@ sudo service apache2 reload
 
 # Added "ServerName ocpl-devel" to Apache configuration (/etc/apache2/sites-available/default).
 
-# Added additional required directories to ocpl-dynamic-files:
-sudo mkdir /srv/ocpl-dynamic-files/lib
-sudo mkdir /srv/ocpl-dynamic-files/lib/templates
-sudo mkdir /srv/ocpl-dynamic-files/lib/templates_c
-sudo chown -R www-data /srv/ocpl-dynamic-files/lib
+# Proper directories in ocpl-dynamic-files should be created automatically on HTTP request.
+# We don't need to create them here.
+# WRTODO: CHECK IT
 
 sudo vi /etc/hosts
 # On the end of the 127.0.1.1 line, added m.ocpl-devel domain.
 
 # Note: if you want to test http://m.ocpl-devel/ you need to modify hosts file
 # on the HOST machine. See VM installation instructions for more information.
+# Then you should check if it works. It worked for me.
 
 # Installed more packages required by OC.
 sudo apt-get install gpsbabel
+
+# Changed ~/shrink_and_prepare.sh script to execute the freshest version of itself
+# even when the file from svn does not have execution permissions.
+echo "svn up /srv/ocpl; bash /srv/ocpl/docs/vm/shrink_and_prepare.sh" > ~/shrink_and_prepare.sh
+
 
 # NOT YET PUBLISHED
 
@@ -329,7 +333,9 @@ sudo apt-get install gpsbabel
 
   # ocpl-devel: Use `shrink-and-prepare.sh`.
   # ocpl-devel: Shutdown (`sudo shutdown -P 0`).
-  # windows: `vmware-vdiskmanager.exe -k ocpl-devel.vmdk` (if you have one)
+  # windows: shrink the virtual disk
+    * If you use VMware (much better shrinking): `vmware-vdiskmanager.exe -k ocpl-devel.vmdk`
+	* If you use VirtualBox: `vboxmanage.exe clonehd ocpl-devel.vmdk ocpl-devel-new.vmdk`, then replace the original one with the new one.
   # windows: remove garbage from ocpl-devel directory, only `ocpl-devel.vm*` files should stay.
   # windows: compress the ocpl-devel folder with 7-Zip, upload to ocpl
   # ocpl: download the archive from windows (ex. `wget http://dl.dropbox.com/u/2442880/ocpl-devel-r<N+1>.7z`)
@@ -341,7 +347,9 @@ sudo apt-get install gpsbabel
 
   # ocpl-devel: Use `shrink-and-prepare.sh`.
   # ocpl-devel: Shutdown (`sudo shutdown -P 0`).
-  # windows: `vmware-vdiskmanager.exe -k ocpl-devel.vmdk` (if you have one)
+  # windows: shrink the virtual disk
+    * If you use VMware (much better shrinking): `vmware-vdiskmanager.exe -k ocpl-devel.vmdk`
+	* If you use VirtualBox: `vboxmanage.exe clonehd ocpl-devel.vmdk ocpl-devel-new.vmdk`, then replace the original one with the new one.
   # windows: copy `ocpl-devel` directory to `ocpl-devel-r<N+1>`
   # windows: `xdelta3.exe -e -s ocpl-devel-r<N>/ocpl-devel.vmdk ocpl-devel-r<N+1>/ocpl-devel.vmdk vmdk-delta-r<N>-r<N+1>`
   # windows: compress `vmdk-delta...` with 7-Zip, upload to ocpl
