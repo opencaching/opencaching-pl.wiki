@@ -18,6 +18,10 @@ need is:
   * Samba user `user`, password `ubuntu`.
   * Update `/srv/ocpl/lib/settings.inc.php` - change the IP addresses to the proper ones (`ifconfig`).
   * Once you have the web running, you can login as any user by using password `haslo`.
+  * You may update the code to the latest version using:
+    * `svn up`
+    * `http://<your-address>/okapi/update`
+    * `http://<your-address>/okapi/devel/dbstruct?compare_to=http://opencaching.pl/okapi/devel/dbstruct`
 
 == Instalacja ==
 
