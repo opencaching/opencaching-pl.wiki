@@ -47,7 +47,7 @@ W pliku `/srv/ocpl/lib/settings.inc.php` należy zmienić wszystkie wystąpienia
 === Krok 3. ===
 
 Otwórz w swojej przeglądarce (na komputerze hoście) stronę `http://<adres-ip-twojej-maszyny>/`.
-Powinieneś zobaczyć jako tako działający serwer OC.
+Powinieneś zobaczyć jako tako działający serwer OC. Ale jeśli zamierzasz coś w nim zmieniać, to powinieneś wykonać jeszcze Krok 4.
 
 === Krok 4. ===
 
