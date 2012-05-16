@@ -57,6 +57,7 @@ pobrałeś. Żeby ją zaktualizować do najnowszej wersji:
   * Wejdź z konsoli do katalogu `/srv/ocpl`.
   * Uruchom komendę `svn up`.
   * Wejdź w przeglądarce na stronę `http://<adres-ip-twojej-maszyny>/okapi/update`.
+  * Przejrzyj stronę `http://<adres-ip-twojej-maszyny>/okapi/devel/dbstruct?compare_to=http://opencaching.pl/okapi/devel/dbstruct` i zaaplikuj odpowiednie ALTERy na swojej bazie.
   * Jeśli chcesz mieć zawsze aktualną wersję, to powinieneś co jakiś czas tę operację powtarzać. Pamiętaj jednak, że krok `svn up` może być dla Ciebie trudny, jeśli nie znasz dobrze SVN, a wprowadziłeś już jakieś lokalne zmiany. (W skrócie: chodzi o to, że ktoś inny mógł wprowadzić inne zmiany w tych samych plikach, które ty zmieniłeś i SVN może zgłosić "konflikty".)
 
 W razie problemów, napisz do nas (rt@opencaching.pl).
