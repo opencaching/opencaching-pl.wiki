@@ -6,7 +6,9 @@
 
 
 - w log.php 
- * domyslnie ustawic opcje "Prosze wybrac typ logu" zamiast "Znaleziony" unikniemy pomylek w zapisach logow
+ *  [zrobione] domyslnie ustawic opcje "Prosze wybrac typ logu" zamiast "Znaleziony" unikniemy pomylek w zapisach logow
+ 
+ 
  * dla skrzynek mobilnych wprowadzanie nowych wspolrzednycha np w cache_logs dolozyc kolumny wspolrzednych i jesli pokazujemy viewcache.php to sprawdzamy jesli skrzynka typu mobilna czy w logach wg daty sa nowe wspolrzedne i wtedy pokazuje aktualne wspolrzedne. Podobnie nelzy zrobic w plikach GPX/LOC itd aby ktos pobieral
 aktualne wspolrzedne
 
