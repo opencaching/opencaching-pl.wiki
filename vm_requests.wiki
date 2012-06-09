@@ -2,6 +2,8 @@
 
 = Lista rzeczy do dodania w następnej wersji VM =
 
+*Drobna uwaga :) Wypuszczenie nowej wersji maszyny wirtualnej to trochę pracy i generalnie nikomu się tego robić nie chce. Dlatego ta lista może tu leżeć naprawdę długo, aż do momentu kiedy NAPRAWDĘ trzeba to zrobić.*
+
 ----
 
 Listę rzeczy dodanych w poprzednich wersjach znajdziesz w [vm_making_of tutaj].
