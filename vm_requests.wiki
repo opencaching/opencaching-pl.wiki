@@ -1,4 +1,4 @@
-﻿#summary What should we add in the next version of OCPL-DEVEL VM?
+ #summary What should we add in the next version of OCPL-DEVEL VM?
 
 = Lista rzeczy do dodania w następnej wersji VM =
 
@@ -69,3 +69,5 @@ Listę rzeczy dodanych w poprzednich wersjach znajdziesz w [vm_making_of tutaj].
   * Zrobić porządek z cronjobami. Sprawdzić, które powinny się wykonywać, a które nie. W poprzedniej wersji w crontabie jest 5 wpisów, a w cron-job-list jest sporo więcej.
 
    * w lib/settings.inc.php zmienić $ocWP='OP'; na $GLOBALS['oc_waypoint']='OP';
+   
+   * zainstalować aktualną wersję phpmyadmina - w tej chwili jest 3.3.10deb1 a dostępna jest 3.5.1 która ma parę bardzo przydatnych funkcji, np generowanie gotowych zapytań sql.
