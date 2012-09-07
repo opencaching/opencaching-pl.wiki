@@ -12,6 +12,7 @@ If you're reading this in English then I assume you know what to do. All you
 need is:
 
   * Our VM: See the link below (in "Krok 1" chapter).
+  * If VM doesn't have it, `sudo apt-get install php-apc`.
   * Username: `user`, Password: `ubuntu`. Use `sudo` to execute commands as `root`.
   * MySQL password for user `user` is `ubuntu`.
   * MySQL password for user `root` is `toor`.
@@ -47,6 +48,8 @@ korzystał z Twojego adresu.
 
 W pliku `/srv/ocpl/lib/settings.inc.php` należy zmienić wszystkie wystąpienia
 `192.168.*.*` na `<adres-ip-twojej-maszyny>`.
+
+Zainstaluj APC, jeśli go na VMce jeszcze nie ma (`sudo apt-get install php-apc`).
 
 === Krok 3. ===
 
