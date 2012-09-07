@@ -12,8 +12,8 @@ If you're reading this in English then I assume you know what to do. All you
 need is:
 
   * Our VM: See the link below (in "Krok 1" chapter).
-  * If VM doesn't have it, `sudo apt-get install php-apc`.
   * Username: `user`, Password: `ubuntu`. Use `sudo` to execute commands as `root`.
+  * If VM doesn't have it, `sudo apt-get install php-apc`.
   * MySQL password for user `user` is `ubuntu`.
   * MySQL password for user `root` is `toor`.
   * Samba user `user`, password `ubuntu`.
