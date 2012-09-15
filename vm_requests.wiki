@@ -71,4 +71,5 @@ Listę rzeczy dodanych w poprzednich wersjach znajdziesz w [vm_making_of tutaj].
    * w lib/settings.inc.php zmienić $ocWP='OP'; na $GLOBALS['oc_waypoint']='OP';
    
    * zainstalować aktualną wersję phpmyadmina - w tej chwili jest 3.3.10deb1 a dostępna jest 3.5.1 która ma parę bardzo przydatnych funkcji, np generowanie gotowych zapytań sql.
+
     * Zainstaluj APC, jeśli go na VMce jeszcze nie ma (sudo apt-get install php-apc)
