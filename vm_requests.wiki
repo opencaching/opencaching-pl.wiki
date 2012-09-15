@@ -1,4 +1,4 @@
- #summary What should we add in the next version of OCPL-DEVEL VM?
+#summary What should we add in the next version of OCPL-DEVEL VM?
 
 = Lista rzeczy do dodania w następnej wersji VM =
 
