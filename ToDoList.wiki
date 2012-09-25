@@ -5,14 +5,10 @@
 *Pomysly, usprawnienia .....*
 
 
-- w log.php 
- *  [zrobione] domyslnie ustawic opcje "Prosze wybrac typ logu" zamiast "Znaleziony" unikniemy pomylek w zapisach logow
- 
- 
- * dla skrzynek mobilnych wprowadzanie nowych wspolrzednycha np w cache_logs dolozyc kolumny wspolrzednych i jesli pokazujemy viewcache.php to sprawdzamy jesli skrzynka typu mobilna czy w logach wg daty sa nowe wspolrzedne i wtedy pokazuje aktualne wspolrzedne. Podobnie nelzy zrobic w plikach GPX/LOC itd aby ktos pobieral
-aktualne wspolrzedne
-
-- dla skrzynek mobilnych wprwadzic opcje w log.php i editlog.php mozliwosc aktualizacji biezacych wspolrzednych skrzynki. Mozna rozwazyc zliczanie km, zapis trasy pokazanie na mapie droga skrzynki 
+- dla skrzynek mobilnych:
+ - wprowadzic opcje w editlog.php możliwość edycji współrzędnych skrzynki. 
+ - rozważyć sumę km zapisywaną w tabelce caches lub oddzielnej tabelce dedykowanej, z kluczem zewnętrznym do tabelki caches (w tej chwili suma ta zlicza się przy generowaniu widoku skrzynki). tabelka może oszczędzić nieco zasobów serwera, zwłaszcza gdy nazbiera się już sporo logów "przeniesiona" 
+ - pokazanie na mapie drogi przebytej przez skrzynkę
 
 
 - wgrywanie awatara uzytkownika w profilu,widoczny w viewprofile zamiast domyslnego jakim obecnie sa "stopy". max wymiar awatara 64x64. Moze import z Forum ?
@@ -20,6 +16,8 @@ aktualne wspolrzedne
 - dolozenie skrzynki typu CITO z wlasna nazwa np "Czysto Wokol Skrzynki"  moze atrybut dla skrzynki EVENT ? CWS itp oraz opracowanie loga i materialow na wiki, patrz watek: http://forum.opencaching.pl/viewtopic.php?t=4950 zaczatek opracowania na wiki http://wiki.opencaching.pl/index.php/Czysto_Wok%C3%B3%C5%82_Skrzynki_%28CWS%29_czyli_CITO
 
 - stronicowanie jest potrzebne do wykazu wszystkich logow np http://www.opencaching.pl/viewlogs.php?cacheid=3199&showlogsall=y bo co jak bedzie 1000 logow i wiecej ? 
+
+- stronicowanie do wykazu wszystkich swoich logów. userom z kilkoma tysiącami logów muli+
 
 - dolozenie w newcache.php przy zakladaniu skrzynki (oraz w http://www.opencaching.pl/myprofile.php?action=change ) wyboru formatu wprowadzonych wspolrzednych:  DMS , DegDec, DMS ulatwi to ludziom zycie bo ciagle maja z tym problem
 
@@ -30,7 +28,7 @@ przyznawanej raz na 100 znalezień. Skrzynki rekomendowane różnią się poziom
 
 - Z praktyki COG-owicza  pomysły:
 
-   * możliwość ustawienia userowi opcji "wszyskie zakładane kesze do weryfikacji" - czasem mam wątpliwości co do zakładacza, że po trzech pierwszych będzie już dobrze, a całkowicie blokując zakładanie nie będę wiedział, że już jest lepiej...
+
    * możliwość pokazania przewodnikowi opisu weryfikowanego kesza - np. za pomocą podesłania mu jakiegoś spreparowanego linka żeby ułatwić możliwość weryfikacji w terenie jak COG ma daleko...
 
 
