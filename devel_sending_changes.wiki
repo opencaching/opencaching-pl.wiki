@@ -8,9 +8,9 @@
 
 == Prolog ;) Czy znasz SVN? ==
 
-*Nie musisz znać SVN, żeby pracować z OC* (większość deweloperów OC nie zna), ale jeśli poznasz dobrze SVN, to praca będzie dla Ciebie dużo łatwiejsza. Jeśli poświęcisz na to trochę czasu, to zakochasz się w SVN.
+Nie musisz znać SVN, żeby pracować z OC, ale jeśli poznasz dobrze SVN, to praca będzie dla Ciebie dużo łatwiejsza. Jeśli jesteś zwolennikiem Git, polecamy svn-git.
 
-Zacznij naukę od ściągnięcia [http://tortoisesvn.tigris.org/ TortoiseSVN] i *stworzenia własnego, testowego repozytorium*. Potem wyciągnij dwie kopie robocze tego samego repozytorium. Zmieniaj je na zmianę, commit-uj, update-uj. Jak będziesz już potrafił: dodawać, usuwać pliki, przenosić katalogi, rozwiązywać konflikty i mergować branche - to możesz uznać, że już rozumiesz. :)
+Zacznij naukę od ściągnięcia [http://tortoisesvn.tigris.org/ TortoiseSVN] i stworzenia własnego, testowego repozytorium. Potem wyciągnij dwie kopie robocze tego samego repozytorium. Zmieniaj je na zmianę, commit-uj, update-uj. Jak będziesz już potrafił: dodawać, usuwać pliki, przenosić katalogi, rozwiązywać konflikty i mergować branche - to możesz uznać, że już rozumiesz. ;)
 
 _PS. Wielu osobom SVN wydaje się proste, głupie i mało przydatne, podczas gdy korzystają z niego w sposób bardzo odbiegający od poprawnego. W Internecie krąży mnóstwo tutoriali, które uczą podstaw SVN, lecz również robią to niekoniecznie poprawnie. Jeśli korzystasz z takich tutoriali (szczególnie w języku polskim), miej otwarty umysł. Najlepiej uczyć się przez samodzielne próby i błędy._
 
@@ -30,7 +30,7 @@ Jeśli masz dostęp do shella OCPL, to zauważysz, że teraz katalog `/var/www/o
 === Wersja 1b: Poprawna, z użyciem SVN ===
 
   * Zainstaluj i uruchom naszą [vm_installation_and_usage wirtualną maszynę dla deweloperów].
-  * Jeśli chcesz, żebyśmy przejrzeli Twoje zmiany przed wyciągnięciem na produkcję, to stwórz własnego brancha z aktualnym kodem OC (`svn branch`...), następnie przełącz kopię roboczą na maszynie wirtualnej na swojego brancha (`svn switch`...). Jeśli wiesz co robisz, to możesz pracować na trunku.
+  * Jeśli potrzebujesz, żebyśmy przejrzeli Twoje zmiany przed wyciągnięciem na produkcję, to stwórz własnego brancha z aktualnym kodem OC (`svn branch`...), następnie przełącz kopię roboczą na maszynie wirtualnej na swojego brancha (`svn switch`...). Jeśli czujesz się w miarę pewnie, to możesz pracować bezpośrednio na trunku.
   * Zmieniaj pliki do woli, testuj dokładnie jak wpływa to na zachowanie serwera OC.
   * Jeśli używasz brancha, to możesz commitować co jakiś czas swoje zmiany. Jeśli pracujesz bezpośrednio na trunku, to commituj dopiero wtedy, gdy dokładnie przetestujesz.
   * Zmerguj swojego brancha z trunkiem lub poproś o to kogoś z nas.
@@ -48,21 +48,6 @@ Przy wrzucaniu plików tą metodą pozbywasz się zabezpieczeń przed konfliktam
   * patrząc na ramkę "change log" po prawej,
   * klikając "preview diff" i przeglądając zmiany, zanim klikniesz "commit".
 
-<wiki:comment>
-
-=== Wersja WYCIĘTA: Trochę mniej poprawna, z dostępem do shella ===
-
-Jeśli chcesz zrobić *szybką* poprawkę (nie masz własnego workspace i nie masz czasu go tworzyć, ale masz dostęp do naszego shella), to:
-
-  * Zrób ją najpierw w katalogu `/var/www/ocpl-workspace`. Ten katalog jest dokładną kopią katalogu produkcyjnego. Każdy użytkownik mający dostęp do shella, ma również dostęp do tego katalogu (wszystkie uprawnienia są 777).
-  * Commituj ją poleceniem `svn commit --username twój_login@gmail.com -m "szybka poprawka" plik1 plik2 plik3`.
-    * W miejscu "szybka poprawka" wpisz co zmieniasz, lub zostaw puste ("").
-    * SVN zapyta się Cię o Twoje hasło (znajdziesz je tutaj: https://code.google.com/hosting/settings).
-  * Twoja zmiana powinna znaleźć się na produkcji kilka sekund po jej commitowaniu. Jeśli tak się nie dzieje, to odwiedź stronę http://opencaching.pl/post-commit.php.
-  * Upewnij się, że commitowałeś (ewentualnie revertowałeś) wszystkie swoje zmiany. Nie chcemy, żeby w katalogu `ocpl-workspace` powstał kolejny śmietnik. Listę niecommitowanych plików możesz obejrzeć poleceniem `svn st /var/www/ocpl-workspace`.
-
-</wiki:comment>
-  
 === Wersja 3: Niepoprawna, z dostępem do roota ===
 
 Jeśli masz dostęp do naszego shella i do konta root, i naprawdę potrzebujesz zrobić poprawkę jako root, to pamiętaj, żeby *od razu po zakończeniu pracy* commitować ją (komendą choćby taką jak w przykładzie wyżej). Jeśli tego nie zrobisz, lub (co gorsza) zrobisz na innej kopii roboczej, to przy kolejnym odpaleniu "svn up" SVN może znaleźć konflikty, a kod może, z grubsza, rozsypać się (pamiętaj, że ktoś inny może commitować coś w trakcie gdy Ty tam pracujesz, wtedy "svn up" odpali się automatycznie).
