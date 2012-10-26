@@ -13,11 +13,12 @@ need is:
 
   * Our VM: See the link below (in "Krok 1" chapter).
   * Username: `user`, Password: `ubuntu`. Use `sudo` to execute commands as `root`.
-  * If VM doesn't have it, `sudo apt-get install php-apc`.
   * MySQL password for user `user` is `ubuntu`.
   * MySQL password for user `root` is `toor`.
   * Samba user `user`, password `ubuntu`.
-  * Update `/srv/ocpl/lib/settings.inc.php` - change the IP addresses to the proper ones (`ifconfig`).
+  * Update the [http://en.wikipedia.org/wiki/Hosts_(file)#Location_in_the_file_system `hosts` file]
+    on your **host** machine - bind your guest's IP address (the one from `ifconfig`)
+    to `local.opencaching.pl` and `local.m.opencaching.pl` domains.
   * Once you have the web running, you can login as any user by using password `haslo`.
   * You may update the code to the latest version using:
     * `svn up`
@@ -35,6 +36,7 @@ Przygotuj wymagane rzeczy:
   * Ściągnij i zainstaluj [http://www.vmware.com/products/player/ VMware Player] (lub inny podobny program, np. [https://www.virtualbox.org/ VirtualBox]),
   * Pobierz najnowszą wersję przygotowanego przez nas obrazu serwera:
     * [http://goo.gl/dNVMR OCPL-DEVEL Virtual Machine, version 4] (VMware, compressed with 7z, 495MB),
+    * [http://goo.gl/Vjbjg OCPL-DEVEL Virtual Machine, version 5] (VMware, compressed with 7z, 795MB),
   * Jeśli nie chcesz naszej wirtualnej maszyny i wolisz postawić serwer OC na własnej maszynie, to [vm_making_of ten dokument] może być przydatny.
   * Jeśli masz problem z rozpakowaniem formatu 7z, pobierz program [http://www.7-zip.org/ 7-Zip].
   * Jeśli korzystasz z VirtualBoxa (zamiast VMware), przed uruchmieniem ustaw w System/Processor "Enable PAE/NX", jeśli masz problem z siecią, to możesz też spróbować w Network zmienić tryb NAT na Bridged.
@@ -43,13 +45,14 @@ Przygotuj wymagane rzeczy:
 
 Otwórz pobraną maszynę w VMware Playerze. Zaloguj się jako `user`, hasło `ubuntu`.
 Odpal komendę `ifconfig` i zwróć uwagę na adres przy `inet addr`. U każdego pojawia się
-inny adres. Musisz zmienić konfigurację zainstalowanego na maszynie serwera OC tak, żeby
-korzystał z Twojego adresu.
+inny adres (najczęściej ma formę 192.168.x.x). Musisz ten adres dodać do
+[http://pl.wikipedia.org/wiki/Hosts#Po.C5.82o.C5.BCenie_w_r.C3.B3.C5.BCnych_systemach_operacyjnych pliku `hosts`]
+na Twoim komputerze **hoście** następująco:
 
-W pliku `/srv/ocpl/lib/settings.inc.php` należy zmienić wszystkie wystąpienia
-`192.168.*.*` na `<adres-ip-twojej-maszyny>`.
-
-Zainstaluj APC, jeśli go na VMce jeszcze nie ma (`sudo apt-get install php-apc`).
+{{{
+192.168.x.x local.opencaching.pl
+192.168.x.x local.m.opencaching.pl
+}}}
 
 === Krok 3. ===
 

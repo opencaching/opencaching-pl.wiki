@@ -211,7 +211,7 @@ sudo apt-get remove libsdl-ttf2.0-dev
 sudo apt-get remove libsdl-ttf2.0
 
 cd /srv/ocpl/lib/cgi-bin/
-make -f Makefile.cfgi
+make -f Makefile.fcgi
 
 # Compiled successfully! But still didn't work. Then I remembered to add
 # data/mapper.ini file.
@@ -250,11 +250,20 @@ echo "svn up /srv/ocpl; /srv/ocpl/docs/vm/shrink_and_prepare.sh" > ~/shrink_and_
 == Version 5 ==
 
 {{{
+# Made a release upgrade (up to Ubuntu 11 release).
+do-release-upgrade
+
+# Note: This upgrade broke the old v3 fcgi mapper binaries, but they are
+# currently not used. I tried to fix them, but this didn't work:
+cd /srv/ocpl/lib/cgi-bin/
+make -f Makefile.fcgi
+sudo service apache2 restart
+
 # Fixed error in lib/settings.inc.php. It contained invalid key in OKAPI configuration.
 # OKAPI locale-specific pages displayed in English instead of Polish (see $OKAPI_SETTINGS['SITELANG']).
 
 # Installed some locales. These are required (or will be required shortly) by OKAPI's
-# internationalization support. By default, OKAPI uses native PHP's gettext implementation.
+# internationalization support. OKAPI uses native PHP's gettext implementation.
 
 sudo apt-get install language-pack-pl-base
 sudo apt-get install language-pack-de-base
@@ -268,9 +277,7 @@ sudo dpkg-reconfigure locales
 
 sudo apt-get install secure-delete # for wiping swap partition
 
-# Changed all http://192.168.*.*/ occurances in the settings.inc.php file to http://ocpl-devel/.
-# Previously this didn't seem to work, now it does. I don't know exactly why. Anyway, now the
-# VM users won't have to update this IP address to their own.
+# Changed all http://192.168.*.*/ occurances in the settings.inc.php file to http://local.opencaching.pl/.
 
 # Got rid of a warning displayed on VM start (see [http://finster.co.uk/2010/11/16/virtualbox-piix4_smbus-error/ here]).
 # Added "blacklist i2c_piix4" to /etc/modprobe.d/blacklist.conf file. And then:
@@ -287,6 +294,7 @@ sudo vi mobile
 
 <VirtualHost *:80>
         ServerName m.ocpl-devel
+        ServerAlias local.m.opencaching.pl
 
         DocumentRoot /srv/ocpl/mobile
         Options -Indexes
@@ -300,28 +308,34 @@ sudo vi mobile
 sudo a2ensite mobile
 sudo service apache2 reload
 
-# Added "ServerName ocpl-devel" to Apache configuration (/etc/apache2/sites-available/default).
-
-# Proper directories in ocpl-dynamic-files should be created automatically on HTTP request.
-# We don't need to create them here.
-# WRTODO: CHECK IT
+# Added "ServerName ocpl-devel" and "ServerAlias local.opencaching.pl" to
+# Apache configuration (/etc/apache2/sites-available/default).
 
 sudo vi /etc/hosts
-# On the end of the 127.0.1.1 line, added m.ocpl-devel domain.
+# On the end of the 127.0.1.1 line, added "local.opencaching.pl" and
+# "local.m.opencaching.pl" domains.
 
-# Note: if you want to test http://m.ocpl-devel/ you need to modify hosts file
+# Note: if you want to access the mobile version of OC you need to modify hosts file
 # on the HOST machine. See VM installation instructions for more information.
-# Then you should check if it works. It worked for me.
 
-# Installed more packages required by OC.
+# Installed more packages required by OCPL.
+sudo apt-get install php-apc
 sudo apt-get install gpsbabel
+sudo service apache2 restart
 
 # Changed ~/shrink_and_prepare.sh script to execute the freshest version of itself
 # even when the file from svn does not have execution permissions.
 echo "svn up /srv/ocpl; bash /srv/ocpl/docs/vm/shrink_and_prepare.sh" > ~/shrink_and_prepare.sh
+rm ~/shrink-and-prepare.sh
+chmod 700 ~/shrink_and_prepare.sh
 
+# Fixed a mistake in settings.inc.php file (a variable called $ocWP was renamed to
+# $oc_waypoint.
 
-# NOT YET PUBLISHED
+# Made one more release upgrade (up to Ubuntu 12 release).
+do-release-upgrade
+
+# (published version 5 at this point - 795 MB, md5: 887aa550ef2aea3873cfa76378866611)
 
 }}}
 
@@ -331,15 +345,13 @@ echo "svn up /srv/ocpl; bash /srv/ocpl/docs/vm/shrink_and_prepare.sh" > ~/shrink
 
 === Over fast network connection ===
 
-  # ocpl-devel: Use `shrink-and-prepare.sh`.
+  # ocpl-devel: Use `shrink_and_prepare.sh`.
   # ocpl-devel: Shutdown (`sudo shutdown -P 0`).
   # windows: shrink the virtual disk
     * If you use VMware (much better shrinking): `vmware-vdiskmanager.exe -k ocpl-devel.vmdk`
-	* If you use VirtualBox: `vboxmanage.exe clonehd ocpl-devel.vmdk ocpl-devel-new.vmdk`, then replace the original one with the new one.
+    * If you use VirtualBox: `vboxmanage.exe clonehd ocpl-devel.vmdk ocpl-devel-new.vmdk`, then replace the original one with the new one.
   # windows: remove garbage from ocpl-devel directory, only `ocpl-devel.vm*` files should stay.
   # windows: compress the ocpl-devel folder with 7-Zip, upload to ocpl
-  # ocpl: download the archive from windows (ex. `wget http://dl.dropbox.com/u/2442880/ocpl-devel-r<N+1>.7z`)
-  # ocpl: `7zr x ocpl-devel-r<N+1>.7z` (in order for the differential method to work later)
   # windows: generate a short url (for the stats!) for http://opencaching.pl/download/ocpl-devel-r<N+1>.7z (http://goo.gl/)
   # windows: publish the new version of the machine on the vm_installation_and_usage wiki page.
 
@@ -349,16 +361,15 @@ echo "svn up /srv/ocpl; bash /srv/ocpl/docs/vm/shrink_and_prepare.sh" > ~/shrink
   # ocpl-devel: Shutdown (`sudo shutdown -P 0`).
   # windows: shrink the virtual disk
     * If you use VMware (much better shrinking): `vmware-vdiskmanager.exe -k ocpl-devel.vmdk`
-	* If you use VirtualBox: `vboxmanage.exe clonehd ocpl-devel.vmdk ocpl-devel-new.vmdk`, then replace the original one with the new one.
+    * If you use VirtualBox: `vboxmanage.exe clonehd ocpl-devel.vmdk ocpl-devel-new.vmdk`, then replace the original one with the new one.
   # windows: copy `ocpl-devel` directory to `ocpl-devel-r<N+1>`
   # windows: `xdelta3.exe -e -s ocpl-devel-r<N>/ocpl-devel.vmdk ocpl-devel-r<N+1>/ocpl-devel.vmdk vmdk-delta-r<N>-r<N+1>`
   # windows: compress `vmdk-delta...` with 7-Zip, upload to ocpl
   # ocpl: cd ~/vm
-  # ocpl: check if ~/vm/ocpl-devel exists. If not, uncompress the last published machine from /var/www/ocpl-data/download there.
-  # ocpl: download the patch from windows (ex. `wget http://dl.dropbox.com/u/2442880/vmdk-delta-r<N>-r<N+1>.7z`)
+  # ocpl: check if ~/vm/ocpl-devel exists. If not, uncompress the last published machine from /var/www/ocpl-data/download there (`7zr x ocpl-devel-r<N+1>.7z`)
   # ocpl: `7zr x vmdk-delta-r<N>-r<N+1>.7z`
   # ocpl: `xdelta3 -d -s ocpl-devel/ocpl-devel.vmdk vmdk-delta-r<N>-r<N+1> ocpl-devel/ocpl-devel.vmdk.new`
-  # You may want to check if the checksum of vmdk on your windows matches the one on ocpl. It should be okay though.
+  # You may want to check if the checksum of vmdk on your windows matches the one on ocpl.
   # ocpl: `mv ocpl-devel/ocpl-devel.vmdk.new ocpl-devel/ocpl-devel.vmdk`
   # ocpl: `7zr a ocpl-devel-r<N+1>.7z ocpl-devel`
   # ocpl: `sudo mv ocpl-devel-r<N+1>.7z /var/www/ocpl-data/download`

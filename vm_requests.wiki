@@ -8,68 +8,11 @@
 
 Listę rzeczy dodanych w poprzednich wersjach znajdziesz w [vm_making_of tutaj].
 
-== Do zrobienia w wersji 5 ==
-  * Done. Poprawić konfigurację OKAPI (strony /okapi/apps/ wyświetlają się domyślnie po angielsku, a powinny po polsku). Zainstalować odpowiednie locale.
-  * Done. Podczas uruchamiania na VirtualBox (na VM player tez?) pojawia się następujący komunikat błędu: "SMBus base address uninitialized - upgrade bios or use force_addr=0xaddr". Generalnie błąd jest nieszkodliwy ale mozna go wyeliminowac edytujac plik /etc/modprobe.d/blacklist.conf i na końcu pliku dopisujemy: "blacklist i2c_piix4" i nastepnie "sudo update-initramfs -u -k all"
-  * Done. poniewaz do kodu oc pl został dołączony kod mobilnej wersji ocpl http://m.opencaching.pl warto dolozyc konfiguracje /etc/apache2 dla http://m.ocpl-devl aby można testować te czesc kodu. W lokalnym PC w pliku *hosts* warto dolozyc informacje ze: 
+== Do zrobienia w wersji 6 ==
 
-   Plik *hosts* w roznych systemach znajduje sie:
+  * Zrobić porządek z cronjobami. Sprawdzić, które powinny się wykonywać, a które
+  nie. W poprzedniej wersji w crontabie jest 5 wpisów, a w cron-job-list jest sporo więcej.
 
-   Windows XP / 7 = C:\WINDOWS\SYSTEM32\DRIVERS\ETC
-
-   Windows 2K = C:\WINNT\SYSTEM32\DRIVERS\ETC
-
-   Win 98 / ME = C:\WINDOWS
-
-   Linux = /etc/
-
-   zawartosc jego (lub utworzyc go):
-
-    ip-adres-wirtualnej-maszy ocpl-devl m.ocpl-devel
-
-
-   VM w /etc/apache2/site-available/default dodać:
-
-   ServerName ocpl-devel
-
-   Alias /tmp /svr/ocpl-dynamic-files/tmp/
-
-
-   dodać plik w /etc/apache2/sites-available o nazwie mobile z zawartością:
-<code>
- <VirtualHost *:80>
-
-	ServerName m.ocpl-devel
-
-	DocumentRoot /srv/ocpl/mobile
-
-	Options -Indexes
-
-	ErrorLog ${APACHE_LOG_DIR}/error.log
-
-	LogLevel warn
-
-	CustomLog ${APACHE_LOG_DIR}/access.log combined
-	
-   </VirtualHost>
-</code>
-  i nastepnie wykonac /etc/apache2/sites-enabled/ : 
-  sudo ln -s ../sites-available/mobile mobile
- 
-
-   W VM /etc/hosts zmienic na: 127.0.1.1 ocpl-devel.localdomain	ocpl-devel m.ocpl-devel 
-  
-  W wirtualnej maszynie w /srv/ocpl/lib/settings.inc.php można na stale wpisać
-  zamiast 192.168.163.128 ocpl-devel i pominąć w opisie zmiane tych adresów
- 
-
-  * Done. dodać program gpsbabel który jest używany przez wyznaczanie skrzynek wg trasy:
-    sudo apt-get install gpsbabel
-	
-  * Zrobić porządek z cronjobami. Sprawdzić, które powinny się wykonywać, a które nie. W poprzedniej wersji w crontabie jest 5 wpisów, a w cron-job-list jest sporo więcej.
-
-   * w lib/settings.inc.php zmienić $ocWP='OP'; na $GLOBALS['oc_waypoint']='OP';
-   
-   * zainstalować aktualną wersję phpmyadmina - w tej chwili jest 3.3.10deb1 a dostępna jest 3.5.1 która ma parę bardzo przydatnych funkcji, np generowanie gotowych zapytań sql.
-
-    * Zainstaluj APC, jeśli go na VMce jeszcze nie ma (sudo apt-get install php-apc)
+  * zainstalować aktualną wersję phpmyadmina - w tej chwili jest 3.3.10deb1 a
+    dostępna jest 3.5.1 która ma parę bardzo przydatnych funkcji, np generowanie gotowych zapytań sql.
+    (UPDATE: W r5 podniosłem do 3.4.10.1deb1, bo taka była w dystrybucji Ubuntu 12.)
