@@ -16,7 +16,7 @@ need is:
   * MySQL password for user `user` is `ubuntu`.
   * MySQL password for user `root` is `toor`.
   * Samba user `user`, password `ubuntu`.
-  * Update the [http://en.wikipedia.org/wiki/Hosts_(file)#Location_in_the_file_system `hosts` file] on your **host** machine - bind your guest's IP address (the one from `ifconfig`) to `local.opencaching.pl` and `local.m.opencaching.pl` domains.
+  * Update the [http://en.wikipedia.org/wiki/Hosts_(file)#Location_in_the_file_system hosts file] on your **host** machine - bind your guest's IP address (the one from `ifconfig`) to `local.opencaching.pl` and `local.m.opencaching.pl` domains.
   * Once you have the web running, you can login as any user by using password `haslo`.
   * You may update the code to the latest version using:
     * `svn up`
