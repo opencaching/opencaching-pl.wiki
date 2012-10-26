@@ -10,9 +10,6 @@ Listę rzeczy dodanych w poprzednich wersjach znajdziesz w [vm_making_of tutaj].
 
 == Do zrobienia w wersji 6 ==
 
-  * Zrobić porządek z cronjobami. Sprawdzić, które powinny się wykonywać, a które
-  nie. W poprzedniej wersji w crontabie jest 5 wpisów, a w cron-job-list jest sporo więcej.
+  * Zrobić porządek z cronjobami. Sprawdzić, które powinny się wykonywać, a które nie. W poprzedniej wersji w crontabie jest 5 wpisów, a w cron-job-list jest sporo więcej.
 
-  * zainstalować aktualną wersję phpmyadmina - w tej chwili jest 3.3.10deb1 a
-    dostępna jest 3.5.1 która ma parę bardzo przydatnych funkcji, np generowanie gotowych zapytań sql.
-    (UPDATE: W r5 podniosłem do 3.4.10.1deb1, bo taka była w dystrybucji Ubuntu 12.)
+  * Zainstalować aktualną wersję phpmyadmina - w tej chwili jest 3.3.10deb1 a dostępna jest 3.5.1 która ma parę bardzo przydatnych funkcji, np generowanie gotowych zapytań sql. (**UPDATE:** W wersji 5 podniosłem do 3.4.10.1deb1, bo taka była w dystrybucji Ubuntu 12.)
