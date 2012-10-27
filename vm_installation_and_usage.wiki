@@ -20,8 +20,8 @@ need is:
   * Once you have the web running, you can login as any user by using password `haslo`.
   * You may update the code to the latest version using:
     * `svn up`
-    * `http://<your-address>/okapi/update`
-    * `http://<your-address>/okapi/devel/dbstruct?compare_to=http://opencaching.pl/okapi/devel/dbstruct`
+    * `http://local.opencaching.pl/okapi/update`
+    * `http://local.opencaching.pl/okapi/devel/dbstruct?compare_to=http://opencaching.pl/okapi/devel/dbstruct`
 
 == Instalacja ==
 
@@ -54,7 +54,7 @@ na Twoim komputerze **hoście** następująco:
 
 === Krok 3. ===
 
-Otwórz w swojej przeglądarce (na komputerze hoście) stronę `http://<adres-ip-twojej-maszyny>/`.
+Otwórz w swojej przeglądarce (na komputerze hoście) stronę `http://local.opencaching.pl/`.
 Powinieneś zobaczyć jako tako działający serwer OC. Ale jeśli zamierzasz coś w nim zmieniać, to powinieneś wykonać jeszcze Krok 4.
 
 === Krok 4. ===
@@ -64,8 +64,8 @@ pobrałeś. Żeby ją zaktualizować do najnowszej wersji:
 
   * Wejdź z konsoli do katalogu `/srv/ocpl`.
   * Uruchom komendę `svn up`. (Po wykonaniu tej komendy konieczne jest wykonanie kolejnych. Jeśli tego nie zrobisz, kod nie będzie zgodny z bazą danych.)
-  * Wejdź w przeglądarce na stronę `http://<adres-ip-twojej-maszyny>/okapi/update`.
-  * Przejrzyj stronę `http://<adres-ip-twojej-maszyny>/okapi/devel/dbstruct?compare_to=http://opencaching.pl/okapi/devel/dbstruct` i zaaplikuj odpowiednie ALTERy na swojej bazie. Zwróć uwagę, że ten skrypt jest generowany automatycznie, może być nie do końca poprawny i być może należy go poprawić. W razie wątpliwości, napisz do nas.
+  * Wejdź w przeglądarce na stronę `http://local.opencaching.pl/okapi/update`.
+  * Przejrzyj stronę `http://local.opencaching.pl/okapi/devel/dbstruct?compare_to=http://opencaching.pl/okapi/devel/dbstruct` i zaaplikuj odpowiednie ALTERy na swojej bazie. Zwróć uwagę, że ten skrypt jest generowany automatycznie, może być nie do końca poprawny i być może należy go poprawić. W razie wątpliwości, napisz do nas.
   * Jeśli chcesz mieć zawsze aktualną wersję, to powinieneś co jakiś czas tę operację powtarzać. Pamiętaj jednak, że krok `svn up` może być dla Ciebie trudny, jeśli nie znasz dobrze SVN, a wprowadziłeś już jakieś lokalne zmiany. (W skrócie: chodzi o to, że ktoś inny mógł wprowadzić inne zmiany w tych samych plikach, które ty zmieniłeś i SVN może zgłosić "konflikty".)
 
 W razie problemów, napisz do nas (rt@opencaching.pl).
@@ -89,7 +89,7 @@ W razie problemów, napisz do nas (rt@opencaching.pl).
   * Z bazy zostały usunięte wszystkie prywatne dane użytkowników. Możesz się zalogować jako dowolny użytkownik, ale masz dostęp tylko do jego publicznych danych.
   * Baza była (celowo - żeby nie było złych przyzwyczajeń) wzorowana na dumpie z przed roku, więc nazwy użytkowników (oraz wszelkie inne pozostałe dane) nie będą aktualne. Nie dziw się więc, że w bazie nie ma któregoś Twojego kesza itp. To są dane tylko i wyłącznie testowe.
   * Z bazy zostało usuniętych wiele danych, m.in. w celu ograniczenia jej wielkości. Pierwszą rzeczą, którą zauważysz to braki w znalezionych skrzynkach (lub, inaczej mówiąc, wpisach do logów). Jedynie co trzydziesty wpis do logu znajduje się w bazie. Jeśli do rozwinięcia swojej funkcjonalności *potrzebujesz dodatkowych danych*, skontaktuj się z nami, damy Ci odpowiedniego dumpa.
-  * Maszyna posiada zainstalowane *phpmyadmin* (`http://<adres-ip-twojej-maszyny>/phpmyadmin/`). Logowanie jak wyżej (`user`/`ubuntu`).
+  * Maszyna posiada zainstalowane *phpmyadmin* (`http://local.opencaching.pl/phpmyadmin/`). Logowanie jak wyżej (`user`/`ubuntu`).
 
 == Praca z kodem PHP ==
 
