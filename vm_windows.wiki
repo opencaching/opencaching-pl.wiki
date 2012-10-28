@@ -101,19 +101,27 @@ Bardzo dużo czasu zajęło mi znalezienie dla siebie wygodnego sposobu edycji p
 podsumowując: Bardzo prosty i wydajny sposób.
 
 0. ściągamy, uruchamiamy naszą maszynę.
+
 1. jeśli nie mamy pobieramy środowisko Eclipse dla PHP
 http://www.eclipse.org/pdt/downloads/ (Eclipse to darmowe i bardzo dobre środowisko dla programistów, warto się z nim zapoznać.)
+
 2. 
+
  a) otwieramy eclipse, a w nim wybieramy Menu -> New -> PHP Project
+
  b) wpisujemy nazwę projektu np: OpenCaching
+
  c) klikamy create project at existing location (from existing source)
     i wpisujemy 
 
    \\XXX.XXX.XXX.XXX\srv\ocpl
  
     (gdzie XXX.XXX.XXX.XXX to ip twojej maszyny wirtualnej (sprawdzić  można poleceniem ifconfig)
+
  d) klikamy "enable javaScript support for this project
+
  e) klikamy Finish
+
 
 Od tej chwili mamy po lewej stronie eksplorator wszystkich skryptów. Każdy z nich można otworzyć, edytować zintegrowanym edytorem, który w locie sprawdza składnię, wykrywa błędy, domyka nawiasy, sugeruje nazwy funkcji, metod zmiennych używanych w skrypcie itp.
 
