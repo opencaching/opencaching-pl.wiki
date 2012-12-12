@@ -17,3 +17,5 @@ Listę rzeczy dodanych w poprzednich wersjach znajdziesz w [vm_making_of tutaj].
   * w VM'ce w pliku settings.inc.php nie ma linijki ustawiającej zmienną $GLOBALS['owncache_limit'], co też wywołuje notice, a także powoduje niemozność w VMce założenia owncache wogóle. (u siebie poprawiłem, ale chyba trzeba też w VM-ce dodać tę linijkę) (dla odmiany jest ona w settings-example.inc.php)
 
   * włączyć wyświetlanie błędów w php.ini
+  
+  * Baza MySQL: dodac pełne dane z tabelki nuts_layer 
