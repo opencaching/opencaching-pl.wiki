@@ -120,7 +120,7 @@ sudo apt-get install php5-gd
 # (published version 1 at this point - 814 MB, md5: 01e4ef90dd6cf5d7e2a7400390163e1a)
 }}}
 
-*Important:* You will probably need to go though all the steps up to the *highest* version before you will be able to run *current* version of OCPL code from SVN. For example, since ~August 2012 OCPL requires PHP's APC module which was added to VM in version 4.
+*Important:* You will probably need to go though all the steps up to the *highest* version before you will be able to run *current* version of OCPL code from SVN. For example, since ~August 2012 OCPL requires PHP's APC module which was added to our VM in version 5.
 
 === Version 2 ===
 
