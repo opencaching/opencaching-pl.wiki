@@ -25,7 +25,7 @@ need is:
   * If you intend to `svn commit`:
     * Remember to update the code periodically (see above).
     * Be aware that all the stuff you commit to *trunk* goes online on our production servers emmediatelly!
-	* You need write access to our repo in order to commit (contact us).
+    * You need write access to our repo in order to commit (contact us).
 
 == Instalacja ==
 
