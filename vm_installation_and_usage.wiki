@@ -16,12 +16,16 @@ need is:
   * MySQL password for user `user` is `ubuntu`.
   * MySQL password for user `root` is `toor`.
   * Samba user `user`, password `ubuntu`.
-  * Update the [http://en.wikipedia.org/wiki/Hosts_(file)#Location_in_the_file_system hosts file] on your **host** machine - bind your guest's IP address (the one from `ifconfig`) to `local.opencaching.pl` and `local.m.opencaching.pl` domains.
+  * Update the [http://en.wikipedia.org/wiki/Hosts_(file)#Location_in_the_file_system hosts file] on your *host* (!) machine - bind your guest's IP address (the one from `ifconfig`) to `local.opencaching.pl` and `local.m.opencaching.pl` domains.
   * Once you have the web running, you can login as any user by using password `haslo`.
-  * You may update the code to the latest version using:
-    * `svn up`
-    * `http://local.opencaching.pl/okapi/update`
-    * `http://local.opencaching.pl/okapi/devel/dbstruct?compare_to=http://opencaching.pl/okapi/devel/dbstruct`
+  * Update the code to the latest version using:
+    * `svn up` (in `/srv/ocpl` directore)
+    * `http://local.opencaching.pl/okapi/update` (just visit it in your host's browser)
+    * `http://local.opencaching.pl/okapi/devel/dbstruct?compare_to=http://opencaching.pl/okapi/devel/dbstruct` (apply this diff to your VM's MySQL database).
+  * If you intend to `svn commit`:
+    * Remember to update the code periodically (see above).
+    * Be aware that all the stuff you commit to *trunk* goes online on our production servers emmediatelly!
+	* You need write access to our repo in order to commit (contact us).
 
 == Instalacja ==
 
@@ -33,7 +37,6 @@ Przygotuj wymagane rzeczy:
 
   * Ściągnij i zainstaluj [http://www.vmware.com/products/player/ VMware Player] (lub inny podobny program, np. [https://www.virtualbox.org/ VirtualBox]),
   * Pobierz najnowszą wersję przygotowanego przez nas obrazu serwera:
-    * [http://goo.gl/dNVMR OCPL-DEVEL Virtual Machine, version 4] (VMware, compressed with 7z, 495MB),
     * [http://goo.gl/Vjbjg OCPL-DEVEL Virtual Machine, version 5] (VMware, compressed with 7z, 795MB),
   * Jeśli nie chcesz naszej wirtualnej maszyny i wolisz postawić serwer OC na własnej maszynie, to [vm_making_of ten dokument] może być przydatny.
   * Jeśli masz problem z rozpakowaniem formatu 7z, pobierz program [http://www.7-zip.org/ 7-Zip].
