@@ -26,6 +26,42 @@ Plik z kodem php który jest uruchamiany i znajduje się w katalogu głównym ko
    * *tpl/stdstyle/js/* tu znajdują się różne elementy w javascript związane tym template
    * *tpl/stdstyle/css/* zawiera style css używane w kodzie 
 
+== połączenie i zapytania do bazy ==
+
+opencaching posiada dwa sposoby łączenia z bazą danych. starsza to funkcja sql('zapytanie'). 
+drugi, nowszy sposób jest oparty na bibliotece PDO.
+
+klasa znajduje się tutaj: lib/db.php
+
+podstawową metodą jest paramQuery($query, $param_array)
+$query - zapytanie
+$param_array - parametry zapytania zawierające klucz, wartość i typ danych.
+
+przykład: 
+
+SELECT `costam` FROM `tabelka` WHERE `userID` =:user_id "
+$param_array = array (
+        'user_id'=> array(
+                          'value' => 1456, 
+                          'data_type' => 'integer'
+                   )
+)
+
+$DbConWpt = New dataBase;
+$result = $DbConWpt->paramQuery($query, $param_array)
+
+w odpowiedzi $result otrzymamy tablicę array. pierwsze pole ['row_count'] to ilość wyników (rows), natomiast pole ['result'] zawiera wszystkie wyniki w postaci tablicy. 
+
+np.:
+
+array(
+[row_count] => 1
+[result] => Array
+     (
+      [costam] => 12
+     )
+)     
+
 
 == Przykłady ==
 
