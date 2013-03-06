@@ -28,12 +28,16 @@ Plik z kodem php który jest uruchamiany i znajduje się w katalogu głównym ko
 
 == połączenie i zapytania do bazy ==
 
-opencaching posiada dwa sposoby łączenia z bazą danych. starsza to funkcja sql('zapytanie'). 
-drugi, nowszy sposób jest oparty na bibliotece PDO.
+Opencaching posiada dwa sposoby łączenia z bazą danych. starsza to funkcja sql('zapytanie'). 
 
-klasa znajduje się tutaj: lib/db.php
+Drugi, nowszy sposób jest oparty na bibliotece PDO.
+Klasa znajduje się w pliku lib/db.php. Zawiera metody:
 
-podstawową metodą jest 
+simpleQuery($query)
+paramQuery($query, $param_array)
+
+Podstawową metodą jest paramQuery
+
 <code>
 paramQuery($query, $param_array)
 </code>
@@ -43,13 +47,20 @@ $param_array - parametry zapytania zawierające klucz, wartość i typ danych.
 
 przykład: 
 <code>
-$query = "SELECT `costam` FROM `tabelka` WHERE `userID` =:user_id";
+// zapytanie
+$query = "SELECT `costam` FROM `tabelka` WHERE `userID` =:user_id and cache_name =:cache_name";
+
+// tablica z parametrami zapytania oraz typem danych
 $param_array = array (
-        'user_id'=> array(
-                          'value' => 1456, 
-                          'data_type' => 'integer'
-                   )
-)
+	user_id' => array(
+		'value' => 1456, 
+        'data_type' => 'integer',
+    ),
+	cache_name' => array(
+		'value' => 'Skrzynka przykladowa', 
+        'data_type' => 'string',
+    ),
+);
 
 $DbConWpt = New dataBase;
 $result = $DbConWpt->paramQuery($query, $param_array)
@@ -60,11 +71,11 @@ w odpowiedzi ($result) otrzymamy tablicę (array). pierwsze pole ['row_count'] t
 np.:
 <code>
 array(
-[row_count] => 1
-[result] => Array
-     (
-      [costam] => 12
-     )
+	[row_count] => 1
+	[result] => Array
+		(
+			[costam] => 12
+		)
 )     
 </code>
 
