@@ -33,13 +33,17 @@ drugi, nowszy sposób jest oparty na bibliotece PDO.
 
 klasa znajduje się tutaj: lib/db.php
 
-podstawową metodą jest paramQuery($query, $param_array)
+podstawową metodą jest 
+<code>
+paramQuery($query, $param_array)
+</code>
+
 $query - zapytanie
 $param_array - parametry zapytania zawierające klucz, wartość i typ danych.
 
 przykład: 
-
-SELECT `costam` FROM `tabelka` WHERE `userID` =:user_id "
+<code>
+$query = "SELECT `costam` FROM `tabelka` WHERE `userID` =:user_id";
 $param_array = array (
         'user_id'=> array(
                           'value' => 1456, 
@@ -49,11 +53,12 @@ $param_array = array (
 
 $DbConWpt = New dataBase;
 $result = $DbConWpt->paramQuery($query, $param_array)
+</code>
 
-w odpowiedzi $result otrzymamy tablicę array. pierwsze pole ['row_count'] to ilość wyników (rows), natomiast pole ['result'] zawiera wszystkie wyniki w postaci tablicy. 
+w odpowiedzi ($result) otrzymamy tablicę (array). pierwsze pole ['row_count'] to ilość wyników (rows), natomiast pole ['result'] zawiera wynik zapytania w postaci tablicy. 
 
 np.:
-
+<code>
 array(
 [row_count] => 1
 [result] => Array
@@ -61,7 +66,7 @@ array(
       [costam] => 12
      )
 )     
-
+</code>
 
 == Przykłady ==
 
