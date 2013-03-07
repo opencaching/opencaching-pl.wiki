@@ -33,11 +33,17 @@ Opencaching posiada dwa sposoby łączenia z bazą danych. starsza to funkcja sq
 Drugi, nowszy sposób jest oparty na bibliotece PDO.
 Klasa znajduje się w pliku lib/db.php. Zawiera metody:
 
+<code>
 simpleQuery($query)
 paramQuery($query, $param_array)
+multiVariableQuery($query) 
+debugOC($position, $array)
+</code>
 
-Podstawową metodą jest paramQuery
+Podstawową metodą jest paramQuery() oraz multiVariableQuery()
+Pierwsza wymaga tablicyt ze zmiennymi, gdzie każda zmienna musi mieć klucz, wartość i typ danych. Druga przyjmuje dowolną ilość zwykłych zmiennych. 
 
+* paramQuery()
 <code>
 paramQuery($query, $param_array)
 </code>
@@ -78,6 +84,45 @@ array(
 		)
 )     
 </code>
+
+
+* multiVariableQuery()
+
+<code>
+multiVariableQuery($query, $param1, param2 ... paramN)
+</code>
+
+zapytanie musi posiadać reprezentację zmiennych w postaci kolejnych liczb naturalnych (integer).
+
+przykład:
+
+<code>
+$query: 'SELECT something FROM tabele WHERE field1=:1 AND field2:2'
+$param1 = 4568;
+$param2 = 'cat is very lovelly animal';
+
+$DbConWpt = New dataBase;
+$result = $DbConWpt->multiVariableQuery($query, $param_array)
+</code>
+
+przykład zwracanej tablicy:
+<code>
+ Array
+(
+  [row_count] => 2
+  [result] => Array
+    (
+     [0] => Array (
+             	[something] => 12
+             )
+        [1] => Array (
+             	[something] => 20
+             )    
+    )
+)
+</code>
+
+
 
 == Przykłady ==
 
