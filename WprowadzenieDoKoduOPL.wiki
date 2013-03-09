@@ -53,6 +53,7 @@ $param_array - parametry zapytania zawierające klucz, wartość i typ danych.
 
 przykład: 
 <code>
+
 // zapytanie
 $query = "SELECT `costam` FROM `tabelka` WHERE `userID` =:user_id and cache_name =:cache_name";
 
@@ -68,28 +69,63 @@ $param_array = array (
     ),
 );
 
-$DbConWpt = New dataBase;
-$result = $DbConWpt->paramQuery($query, $param_array)
+// tworzymy obiekt
+$dbConWpt = New dataBase;
+
+// wykonujemy zapytanie do bazy
+$dbConWpt->paramQuery($query, $param_array)
+
+
+// pobieramy ilość zwróconych wierszy
+$rowsReturned = $dbConWpt->rowCount()
+
+//pobieramy wynik (można też pobierać w tym miejscu iteracyjnie)
+$result = $dbConWpt->dbResultFetch();
+
+// niszczymy obiekt (zwalniamy pamięć)
+unset($dbConWpt)
+
 </code>
 
-w odpowiedzi ($result) otrzymamy tablicę (array). pierwsze pole ['row_count'] to ilość wyników (rows), natomiast pole ['result'] zawiera wynik zapytania w postaci tablicy. 
+w odpowiedzi ($result) otrzymamy tablicę (array). zawierającą pierwszy wiersz z wyników zapytania, w postaci tablicy. 
+Jeśli chcemy otrzymać od razu tablicę z wszystkimi wierszami (pełną odpowiedź) zamiast $dbConWpt->dbResultFetch(); używamy $dbConWpt->dbResultFetchAll();
 
-np.:
 <code>
-array(
-	[row_count] => 1
-	[result] => Array
-		(
-			[costam] => 12
-		)
-)     
+$result = $dbConWpt->dbResultFetchAll();
 </code>
+
+przykład zwracanej tablicy $dbConWpt->dbResultFetch()
+<code>
+Array
+   (
+     [costam] => 12
+   )   
+</code>
+
+przykład zwracanej tablicy $dbConWpt->dbResultFetchAll:
+<code>
+ Array (
+   [0] => Array (
+                 [something] => 12
+         )
+   [1] => Array (
+             	 [something] => 20
+         )   
+   [2] => Array (
+             	 [something] => 23
+         )   	
+   [3] => Array (
+             	 [something] => 3
+         )  		 
+)
+</code>
+
 
 
 * multiVariableQuery()
 
 <code>
-multiVariableQuery($query, $param1, param2 ... paramN)
+multiVariableQuery($query, $param1, param2 ... param_n)
 </code>
 
 zapytanie musi posiadać reprezentację zmiennych w postaci kolejnych liczb naturalnych (integer).
@@ -97,30 +133,31 @@ zapytanie musi posiadać reprezentację zmiennych w postaci kolejnych liczb natu
 przykład:
 
 <code>
+// zapytanie
 $query: 'SELECT something FROM tabele WHERE field1=:1 AND field2:2'
+
+// zmienne z parametrami zapytania
 $param1 = 4568;
 $param2 = 'cat is very lovelly animal';
 
+// tworzymy obiekt
 $DbConWpt = New dataBase;
-$result = $DbConWpt->multiVariableQuery($query, $param_array)
+
+// wykonujemy zapytanie
+$DbConWpt->multiVariableQuery($query, $param1, $param2);
+
+
+// pobieramy wynik, tu przykład iteracyjny
+while ($row = $dbConWpt->dbResultFetch()) {
+    // tu wykonaj swój kod ;)
+}
+
+// niszczymy obiekt (zwalniamy pamięć)
+unset($dbConWpt)
+
 </code>
 
-przykład zwracanej tablicy:
-<code>
- Array
-(
-  [row_count] => 2
-  [result] => Array
-    (
-     [0] => Array (
-             	[something] => 12
-             )
-        [1] => Array (
-             	[something] => 20
-             )    
-    )
-)
-</code>
+
 
 
 
