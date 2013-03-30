@@ -9,6 +9,10 @@ W tym artykule postaramy się przybliżyć informacje o kodzie OC PL które pozw
 
 Kod OC PL używa php 5.3, html, javascripts, oraz obsługę bazy danych MySQL 5.x
 
+Podczas pisania nowego kodu prosimy trzymać się następujących zasad:
+
+- standard formatowania składni: https://github.com/php-fig/fig-standards/blob/master/accepted/PSR-1-basic-coding-standard.md 
+
 == Struktura ==
 
 Główny kod jest napisany w php i znajduje się w głównym katalogu. Pozostałe katalogi zawierają pliki z definicjami funkcji, różne biblioteki, obrazki.
@@ -291,7 +295,7 @@ zawartość kod html ...
 
 </code>
 
-Kod OC PL nie używa np smarty systemu (choć pewnie byłoby to fajne wdrożyć - czesc kodu mobile korzysta z smarty) używamy prostej formy wielojęzykowych opisów. Pliki z tłumaczeniami znajdują się w katalogu */lib/languages/* Jeśli chcesz aby Twój kod był widziany dla kogoś kto wybierze interfejs w języku angielskim robisz wpisy w pliku */lib/languages/pl* i */lib/languages/en*. Składnia jest prosta:
+Kod OC PL nie używa np smarty systemu (choć pewnie byłoby to fajne wdrożyć - czesc kodu mobile korzysta z smarty) używamy prostej formy wielojęzykowych opisów. Pliki z tłumaczeniami znajdują się w katalogu */lib/languages/* Aby Twój kod był widziany dla kogoś kto wybierze interfejs w języku angielskim robisz wpisy w pliku */lib/languages/pl* i */lib/languages/en*. Składnia jest prosta:
 
 *zdanie_użyte_w_kodzie Tłumaczenie*
 

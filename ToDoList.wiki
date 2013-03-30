@@ -4,6 +4,8 @@
 
 *Pomysly, usprawnienia .....*
 
+- quizy, taka funkcjonalność, która jest bardzo przydatna.
+Przy multi, quizie itp można sobie 'poprawić' współrzędne i do GPXa ściągnąć nie te oryginalne, ale te obliczone. Jest szansa na implementację czegoś takiego?,  opcjonalnie integracja to z OpenSprawdzaczem?
 
 - dla skrzynek mobilnych:
  - wprowadzic opcje w editlog.php możliwość edycji współrzędnych skrzynki. 
