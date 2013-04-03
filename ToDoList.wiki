@@ -4,7 +4,12 @@
 
 *Pomysly, usprawnienia .....*
 
-- quizy, taka funkcjonalność, która jest bardzo przydatna.
+* refaktoring printcache.php - przepisać od nowa: 
+- rodzielić kod od warstwy	
+- uprościć kod
+- usunąć belkę akcji dla userów 'admin'
+
+* quizy, taka funkcjonalność, która jest bardzo przydatna.
 Przy multi, quizie itp można sobie 'poprawić' współrzędne i do GPXa ściągnąć nie te oryginalne, ale te obliczone. Jest szansa na implementację czegoś takiego?,  opcjonalnie integracja to z OpenSprawdzaczem?
 
 - dla skrzynek mobilnych:
