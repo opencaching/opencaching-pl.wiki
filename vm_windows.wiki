@@ -127,21 +127,31 @@ Od tej chwili mamy po lewej stronie eksplorator wszystkich skryptów. Każdy z n
 
 Pozdrawiam, polecam. Andrzej "Łza"
 
-== Uruchomienie kodu Bez użycia maszyny wirtualnej (kod leży na windowsowym serwerze, np xampp, zendCE ==
+== Uruchomienie kodu Bez użycia maszyny wirtualnej (kod leży na windowsowym serwerze, np xampp, zendCE) ==
 
-Dla tyhh którzy mają alergię na "czarnego" podaję testowaną właśnie przezemnie metodę uruchomienia kodu 
+Dla tych którzy mają alergię na "czarnego" podaję testowaną właśnie przezemnie metodę uruchomienia kodu 
 OC bez użycia VM. Zalety:
 - Do wszystkiego jest dostęp "z myszki" i nie trzeba godzinami wklepywać komend w shellu.
-- Nie zajmujemy pamięci i procesora olbrzymim obrazem VM. (wszystko działa szybciej)
-- kod zawsze pod ręką, można o każdej chwili zajrzeć bez konieczności uruchamiania VM
-- szybsze przeszukiwanie plików i wyszukiwanie fraz w plikach.
-- w przypadku pracy z środowiskiem typu Aptana/Eclipse - kilkukrotnie szybsze indeksowanie i odświerzanie przestrzeni roboczej (refreshing/indexing workspace)
-Wady to:
-- możliwa niekompatybilność innych ustawień/konfiguracji niż wymienione
-- brak CRON-a
-- uwaga na nazwy tabel i kolumn w bazie! Na windowsie czy wpiszesz NazWa_TaBeLki, czy NazwaTabelki to będzie działać, a na Linuksie nie.
 
-Opis dotyczy uruchomienia kodu w środowisku xampp dla windows, ale podobne kroki trzeba przeprowadzić dla innych środowisk działających na windowsie.
+- Nie zajmujemy pamięci i procesora olbrzymim obrazem VM. (wszystko działa szybciej)
+
+- kod zawsze pod ręką, można o każdej chwili zajrzeć bez konieczności uruchamiania VM
+
+- szybsze przeszukiwanie plików i wyszukiwanie fraz w plikach.
+
+- w przypadku pracy z środowiskiem typu Aptana/Eclipse - kilkukrotnie szybsze indeksowanie i odświerzanie przestrzeni roboczej (refreshing/indexing workspace)
+
+
+Wady to:
+
+- możliwa niekompatybilność innych ustawień/konfiguracji niż wymienione
+
+- brak CRON-a
+
+- uwaga na nazwy tabel i kolumn w bazie! Na windowsie czy wpiszesz NazWa_TaBeLki, czy NazwaTabelki to będzie działać, a na Linuksie (produkcji) nie. Żeby działało prawidłowo na produkcji, należy ściśle zachować pisownię nazw tabel i kolum.
+
+
+Opis dotyczy uruchomienia kodu w środowisku xampp dla windows, ale podobne kroki można przeprowadzić dla innych środowisk działających na windowsie (np. ZendCE).
 
 0. instalujemy xampp i TortoiseSVN
 
@@ -177,9 +187,9 @@ http://sawmac.com/xampp/virtualhosts/
 7. przenosimy z VM kopię katalogu ocpl-dynamic-files gdzieś w dostępne miejsce, najlepiej do katalogu z kodem. Od razu ustawiamy katalog ten w tortoiseSVN jako ignorowany, żeby się nie commitował i nie śmiecił na produkcji
 
 
-8. trzeba bardzo starannie przekonfigurować settings.inc.php (to jest plik, który nie podlega commitowaniu) szczególnie zwróć uwagę, żeby 
+8. trzeba bardzo starannie przekonfigurować settings.inc.php (to jest plik, który nie podlega commitowaniu) szczególnie zwróć uwagę, żeby: 
 - adresy wskazywały na Twojego vhosta, 
-- wpisać poprawne dane Twojego serwera MySQL (login, haslo, nazwa bazy)
+- wpisać poprawne dane Twojego serwera MySQL (login, haslo, nazwa bazy). W przypadku niektorych środowisk, wpisanie '127.0.0.1' zamiast 'localhost' (przy kofiguracji adresu serwera bazy danych) znacznie przyśpieszy działanie bazy. (związane z wyszukiwaniem w DNS)
 - $dynbasepath wskazywało na katalog ocpl-dynamic-files. Jeśli przeniosłeś go do katalogu z kodem linijka powinna wyglądać tak: $dynbasepat = __DIR__.'/../ocpl-dynamic-files/';
 
 
