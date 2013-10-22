@@ -127,7 +127,7 @@ Od tej chwili mamy po lewej stronie eksplorator wszystkich skryptów. Każdy z n
 
 Pozdrawiam, polecam. Andrzej "Łza"
 
-== uruchomienie kodu Bez użycia maszyny wirtualnej (kod leży na windowsowym serwerze, np xampp, zendCE.
+== Uruchomienie kodu Bez użycia maszyny wirtualnej (kod leży na windowsowym serwerze, np xampp, zendCE ==
 
 Dla tyhh którzy mają alergię na "czarnego" podaję testowaną właśnie przezemnie metodę uruchomienia kodu 
 OC bez użycia VM. Zalety:
@@ -145,13 +145,17 @@ Opis dotyczy uruchomienia kodu w środowisku xampp dla windows, ale podobne krok
 
 0. instalujemy xampp i TortoiseSVN
 
+
 1. Tworzymy nowy folder w xampowym httdocs, klikamy na nim prawym myszy, wybieramy 'SVN checkout' i wklejamy adres repozytorium OC (https://opencaching-pl.googlecode.com/svn/trunk/) pobierze się cały aktualny kod.
+
 
 2. pobieramy rozszerzenie apc extension: (dla xampp 1-8-1 jest to http://mazicr.wordpress.com/2012/12/28/installing-apc-for-xampp-1-8-1-windows/).
 biblioteki rozpakowujemy do xampp\php\ext i dodajemy/odkomentowujemy linijkę w php.ini
 extension=php_apc.dll
 
+
 3. Odkomentowyjemy extension=php_tidy.dll w php.ini (upewniamy się czy php w katalogu xampp\php\ext jest tidy.dll, jeśli nie do ssamy z internetu)
+
 
 4. przy okazji w php.ini włączamy (przez odkomentowanie odpowiednich linijek) xdebuga - przyda się. w xamp jest  standadowo, wystarczy włączyć):
 zend_extension = "C:\xampp\php\ext\php_xdebug.dll"
@@ -160,20 +164,30 @@ xdebug.remote_handler = "dbgp"
 xdebug.remote_host = "127.0.0.1"
 xdebug.remote_port=9000 
 
+
 5. w php.ini ustawiamy 
 short_open_tag=on
+
 
 6. na katalogu z kodem tworzymy vhosta np. xampp.opencaching.pl. Ważne żeby miał domenę .pl albo .nl bo inaczej language.inc.php będzie źle interpretował niektóre frazy do tłumaczenia.
 tu jest fajnie wytłumaczone jak to zrobić krok po kroku
 http://sawmac.com/xampp/virtualhosts/
 
+
 7. przenosimy z VM kopię katalogu ocpl-dynamic-files gdzieś w dostępne miejsce, najlepiej do katalogu z kodem. Od razu ustawiamy katalog ten w tortoiseSVN jako ignorowany, żeby się nie commitował i nie śmiecił na produkcji
+
 
 8. trzeba bardzo starannie przekonfigurować settings.inc.php (to jest plik, który nie podlega commitowaniu) szczególnie zwróć uwagę, żeby 
 - adresy wskazywały na Twojego vhosta, 
 - wpisać poprawne dane Twojego serwera MySQL (login, haslo, nazwa bazy)
 - $dynbasepath wskazywało na katalog ocpl-dynamic-files. Jeśli przeniosłeś go do katalogu z kodem linijka powinna wyglądać tak: $dynbasepat = __DIR__.'/../ocpl-dynamic-files/';
 
+
 9. wyeksportować z VM i zaimportować kopię bazy (np przez phpmyadmina). uwaga na rozmiar pliku i limity ustwione w php.ini. może być konieczna ich zmiana.
  
-10. restartujemy apacha przez xampp control pannel.
+ 
+10. C:\xampp\mysql\bin\my.ini na samym dole dodajemy: lower_case_table_names=2
+
+
+11. restartujemy apacha przez xampp control pannel.
+
