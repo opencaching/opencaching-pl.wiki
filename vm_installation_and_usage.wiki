@@ -109,16 +109,15 @@ Jeśli czegoś Ci brakuje na naszej wirtualnej maszynie, napisz nam o tym. Być 
 
 = Jak uruchomić kod OC na własnym środowisku deweloperskim pod Windows =
 
-
-== Uruchomienie kodu Bez użycia maszyny wirtualnej (kod leży na windowsowym serwerze, np xampp, zendCE) ==
+Uruchomienie kodu Bez użycia maszyny wirtualnej (kod leży na windowsowym serwerze, np xampp, zendCE)
 
 Dla tych którzy mają alergię na "czarnego" podaję testowaną właśnie przezemnie metodę uruchomienia kodu 
 OC bez użycia VM. Zalety:
-* Do wszystkiego jest dostęp "z myszki" i nie trzeba godzinami wklepywać komend w shellu.
-* Nie zajmujemy pamięci i procesora olbrzymim obrazem VM. (wszystko działa szybciej)
-* kod zawsze pod ręką, można o każdej chwili zajrzeć bez konieczności uruchamiania VM
-* szybsze przeszukiwanie plików i wyszukiwanie fraz w plikach.
-* w przypadku pracy z środowiskiem typu Aptana/Eclipse - kilkukrotnie szybsze indeksowanie i odświerzanie przestrzeni roboczej (refreshing/indexing workspace)
+  * Do wszystkiego jest dostęp "z myszki" i nie trzeba godzinami wklepywać komend w shellu.
+  * Nie zajmujemy pamięci i procesora olbrzymim obrazem VM. (wszystko działa szybciej)
+  * kod zawsze pod ręką, można o każdej chwili zajrzeć bez konieczności uruchamiania VM
+  * szybsze przeszukiwanie plików i wyszukiwanie fraz w plikach.
+  * w przypadku pracy z środowiskiem typu Aptana/Eclipse - kilkukrotnie szybsze indeksowanie i odświerzanie przestrzeni roboczej (refreshing/indexing workspace)
 
 
 Wady to:
@@ -171,10 +170,11 @@ tu jest fajnie wytłumaczone jak to zrobić krok po kroku: http://sawmac.com/xam
 Przenosimy z VM kopię katalogu ocpl-dynamic-files gdzieś w dostępne miejsce, najlepiej do katalogu z kodem. Od razu ustawiamy katalog ten w tortoiseSVN jako ignorowany, żeby się nie commitował i nie śmiecił na produkcji
 Jeśli nie masz VM, napisz do rt[małpka]opencaching.pl - prześlemy. 
 
-=== krok 8 === trzeba bardzo starannie przekonfigurować settings.inc.php (to jest plik, który nie podlega commitowaniu) szczególnie zwróć uwagę, żeby: 
-* adresy wskazywały na Twojego vhosta, 
-* wpisać poprawne dane Twojego serwera MySQL (login, haslo, nazwa bazy). W przypadku niektorych środowisk, wpisanie '127.0.0.1' zamiast 'localhost' (przy kofiguracji adresu serwera bazy danych) znacznie przyśpieszy działanie bazy. (związane z wyszukiwaniem w DNS)
-* $dynbasepath wskazywało na katalog ocpl-dynamic-files. Jeśli przeniosłeś go do katalogu z kodem linijka powinna wyglądać tak: $dynbasepat = __DIR__.'/../ocpl-dynamic-files/';
+=== krok 8 === 
+Trzeba bardzo starannie przekonfigurować settings.inc.php (to jest plik, który nie podlega commitowaniu) szczególnie zwróć uwagę, żeby: 
+  * adresy wskazywały na Twojego vhosta, 
+  * wpisać poprawne dane Twojego serwera MySQL (login, haslo, nazwa bazy). W przypadku niektorych środowisk, wpisanie '127.0.0.1' zamiast 'localhost' (przy kofiguracji adresu serwera bazy danych) znacznie przyśpieszy działanie bazy. (związane z wyszukiwaniem w DNS)
+  * $dynbasepath wskazywało na katalog ocpl-dynamic-files. Jeśli przeniosłeś go do katalogu z kodem linijka powinna wyglądać tak: $dynbasepat = __DIR__.'/../ocpl-dynamic-files/';
 
 
 === krok 9===
