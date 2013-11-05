@@ -13,6 +13,19 @@ Podczas pisania nowego kodu prosimy trzymać się następujących zasad:
 
 - standard formatowania składni: https://github.com/php-fig/fig-standards/blob/master/accepted/PSR-1-basic-coding-standard.md 
 
+== Język angielski ==
+
+Nasze repozytorium robi się coraz bardziej międzynarodowe. Starajmy
+się więc używać angielskiego gdzie się da. Np. indentyfikatory dla
+tr(...) powinny bazować na języku angielskim, tzn. piszemy raczej
+"status_found" niż "status_znaleziona". Wszystkie nowododawane teksty
+również powinny być od razu przetłumaczone na angielski (a nie tylko
+polski).
+
+Podobnie - wszelkie komentarze, zmienne itp. w kodzie starajmy się
+pisać po angielsku. *ALE* jeśli nie znamy angielskiego, to można po
+polsku (bo często lepszy komentarz po polsku niż wcale!).
+
 == Struktura ==
 
 Główny kod jest napisany w php i znajduje się w głównym katalogu. Pozostałe katalogi zawierają pliki z definicjami funkcji, różne biblioteki, obrazki.
