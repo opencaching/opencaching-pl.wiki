@@ -2,7 +2,7 @@
 
 = Our Virtual Machine - the "Making of" =
 
-Wojciech Rygielski <rygielski@mimuw.edu.pl>
+Author: Wojciech Rygielski <rygielski@mimuw.edu.pl>
 
 == Introduction in Polish ==
 
@@ -344,6 +344,10 @@ do-release-upgrade
 [vm_requests Requests for the next VM version]
 
 == Publishing new VM version ==
+
+These notes are just for myself (because I guess noone else would want to publish
+a new VM version). You should probably just skip this section.
+
 
 === Over fast network connection ===
 
