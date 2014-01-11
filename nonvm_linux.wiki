@@ -1,25 +1,25 @@
-= Jak uruchomiæ kod OC na w³asnym œrodowisku deweloperskim pod Linuxem =
+ï»¿= Jak uruchomiÄ‡ kod OC na wÅ‚asnym Å›rodowisku deweloperskim pod Linuxem =
 
 Autor: rygielski@mimuw.edu.pl
 
-Pamiêtaj, ¿e mo¿esz te¿ skorzystaæ z naszej maszyny wirtualnej. Nie musisz
-instalowaæ œrodowiska OC od zera. Jeœli mimo wszystko chcesz:
+PamiÄ™taj, Å¼e moÅ¼esz teÅ¼ skorzystaÄ‡ z naszej maszyny wirtualnej. Nie musisz
+instalowaÄ‡ Å›rodowiska OC od zera. JeÅ›li mimo wszystko chcesz:
 
-Z tego co nam wiadomo, ¿aden z deweloperów nie pracuje w takiej konfiguracji,
-wiêc ten dzia³ nie jest uzupe³niony. Jeœli Ty pracujesz, feel free uzupe³niæ
+Z tego co nam wiadomo, Å¼aden z deweloperÃ³w nie pracuje w takiej konfiguracji,
+wiÄ™c ten dziaÅ‚ nie jest uzupeÅ‚niony. JeÅ›li Ty pracujesz, feel free uzupeÅ‚niÄ‡
 co tylko chcesz.
 
-== Instalacja potrzebnych zale¿noœci ==
+== Instalacja potrzebnych zaleÅ¼noÅ›ci ==
 
-Najpierw, zalecamy skorzystaæ z [vm_making_of tego dokumentu]. To jest zapis
-operacji, które wykonaliœmy podczas tworzenia naszej maszyny wirtualnej.
+Najpierw, zalecamy skorzystaÄ‡ z [vm_making_of tego dokumentu]. To jest zapis
+operacji, ktÃ³re wykonaliÅ›my podczas tworzenia naszej maszyny wirtualnej.
 
-Nastêpnie warto zajrzeæ [vm_requests tutaj]. To s¹ operacje, które jeszcze nie
-zosta³y oficjalnie wykonane na naszej maszynie wirtualnej, ale prawdopodobnie
-znajd¹ siê w kolejne jej wersji.
+NastÄ™pnie warto zajrzeÄ‡ [vm_requests tutaj]. To sÄ… operacje, ktÃ³re jeszcze nie
+zostaÅ‚y oficjalnie wykonane na naszej maszynie wirtualnej, ale prawdopodobnie
+znajdÄ… siÄ™ w kolejne jej wersji.
 
 == A potem? ==
 
-Potem instrukcja bêdzie ju¿ podoba do [vm_installation_and_usage tej tutaj].
-Oczywiœcie bêd¹ inne loginy i has³a, ale ogólne zasady aktualizacji i pracy
-z kodem s¹ tam ju¿ pokryte.
+Potem instrukcja bÄ™dzie juÅ¼ podoba do [vm_installation_and_usage tej tutaj].
+OczywiÅ›cie bÄ™dÄ… inne loginy i hasÅ‚a, ale ogÃ³lne zasady aktualizacji i pracy
+z kodem sÄ… tam juÅ¼ pokryte.
