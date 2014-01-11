@@ -1,0 +1,86 @@
+= Jak uruchomiæ kod OC na w³asnym œrodowisku deweloperskim pod Windows =
+
+Autor: wloczynutka (chyba?)
+
+Uruchomienie kodu Bez u¿ycia maszyny wirtualnej (kod le¿y na windowsowym serwerze, np xampp, zendCE)
+
+Dla tych którzy maj¹ alergiê na "czarnego" podajê testowan¹ w³aœnie przezemnie metodê uruchomienia kodu 
+OC bez u¿ycia VM. Zalety:
+  * Do wszystkiego jest dostêp "z myszki" i nie trzeba godzinami wklepywaæ komend w shellu.
+  * Nie zajmujemy pamiêci i procesora olbrzymim obrazem VM. (wszystko dzia³a szybciej)
+  * kod zawsze pod rêk¹, mo¿na o ka¿dej chwili zajrzeæ bez koniecznoœci uruchamiania VM
+  * szybsze przeszukiwanie plików i wyszukiwanie fraz w plikach.
+  * w przypadku pracy z œrodowiskiem typu Aptana/Eclipse - kilkukrotnie szybsze indeksowanie i odœwierzanie przestrzeni roboczej (refreshing/indexing workspace)
+
+
+Wady to:
+  * mo¿liwa niekompatybilnoœæ innych ustawieñ/konfiguracji ni¿ wymienione
+  * brak CRON-a
+  * uwaga na nazwy tabel i kolumn w bazie! Na windowsie czy wpiszesz NazWa_TaBeLki, czy NazwaTabelki to bêdzie dzia³aæ, a na Linuksie (produkcji) nie. ¯eby dzia³a³o prawid³owo na produkcji, nale¿y ustawiæ œciœle zachowaæ pisowniê nazw tabel i kolumn.
+
+
+Opis dotyczy uruchomienia kodu w œrodowisku xampp dla windows, ale podobne kroki mo¿na przeprowadziæ dla innych œrodowisk dzia³aj¹cych na windowsie (np. ZendCE).
+
+=== krok 0 === 
+Instalujemy xampp i TortoiseSVN
+
+
+=== krok 1 === 
+Tworzymy nowy folder w xampowym httdocs, klikamy na nim prawym myszy, wybieramy 'SVN checkout' i wklejamy adres repozytorium OC (https://opencaching-pl.googlecode.com/svn/trunk/) pobierze siê ca³y aktualny kod.
+
+
+=== krok 2 === 
+Pobieramy rozszerzenie apc extension: (dla xampp 1-8-1 jest to http://mazicr.wordpress.com/2012/12/28/installing-apc-for-xampp-1-8-1-windows/).
+biblioteki rozpakowujemy do xampp\php\ext i dodajemy/odkomentowujemy linijkê w php.ini
+extension=php_apc.dll
+
+
+=== krok 3 === 
+W php.ini w³¹czamy (przez odkomentowanie odpowiednich linijek) rozszerzenie tidy
+extension=php_tidy.dll 
+(upewniamy siê czy php w katalogu xampp\php\ext jest tidy.dll, jeœli nie do ssamy z internetu)
+
+
+=== krok 4 === 
+W php.ini w³¹czamy (przez odkomentowanie odpowiednich linijek) xdebuga - przyda siê. w xampp jest  standadowo, wystarczy w³¹czyæ):
+zend_extension = "C:\xampp\php\ext\php_xdebug.dll"
+xdebug.remote_enable = 1
+xdebug.remote_handler = "dbgp"
+xdebug.remote_host = "127.0.0.1"
+xdebug.remote_port=9000 
+
+
+=== krok 5 === 
+W php.ini ustawiamy 
+short_open_tag=on
+
+
+=== krok 6 === 
+na katalogu z kodem tworzymy vhosta np. xampp.opencaching.pl. Wa¿ne ¿eby mia³ domenê .pl albo .nl bo inaczej language.inc.php bêdzie Ÿle interpretowa³ niektóre frazy do t³umaczenia.
+tu jest fajnie wyt³umaczone jak to zrobiæ krok po kroku: http://sawmac.com/xampp/virtualhosts/
+
+
+=== krok 7 === 
+Przenosimy z VM kopiê katalogu ocpl-dynamic-files gdzieœ w dostêpne miejsce, najlepiej do katalogu z kodem. Od razu ustawiamy katalog ten w tortoiseSVN jako ignorowany, ¿eby siê nie commitowa³ i nie œmieci³ na produkcji
+Jeœli nie masz VM, napisz do rt[ma³pka]opencaching.pl - przeœlemy. 
+
+=== krok 8 === 
+Trzeba bardzo starannie przekonfigurowaæ settings.inc.php (to jest plik, który nie podlega commitowaniu) szczególnie zwróæ uwagê, ¿eby: 
+  * adresy wskazywa³y na Twojego vhosta, 
+  * wpisaæ poprawne dane Twojego serwera MySQL (login, haslo, nazwa bazy). W przypadku niektorych œrodowisk, wpisanie '127.0.0.1' zamiast 'localhost' (przy kofiguracji adresu serwera bazy danych) znacznie przyœpieszy dzia³anie bazy. (zwi¹zane z wyszukiwaniem w DNS)
+  * $dynbasepath wskazywa³o na katalog ocpl-dynamic-files. Jeœli przenios³eœ go do katalogu z kodem linijka powinna wygl¹daæ tak: $dynbasepat = __DIR__.'/../ocpl-dynamic-files/';
+
+
+=== krok 9===
+Wyeksportowaæ z VM i zaimportowaæ kopiê bazy (np przez phpmyadmina). Jeœli nie masz VM - patrz krok 7.
+Uwaga na rozmiar pliku i limity czasu wykonywania / przesy³anego pliku ustwione w php.ini. Mo¿e byæ konieczna ich zmiana, phpmyadmin wyœwietla odpowienide sugestie. 
+ 
+ 
+=== krok 10 ===
+C:\xampp\mysql\bin\my.ini na samym koñcu sekcji [mysqld] dodajemy: 
+lower_case_table_names=2
+
+
+=== krok 11 ===
+Restartujemy apacha przez xampp control pannel.
+

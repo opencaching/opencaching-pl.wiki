@@ -1,0 +1,25 @@
+= Jak uruchomiæ kod OC na w³asnym œrodowisku deweloperskim pod Linuxem =
+
+Autor: rygielski@mimuw.edu.pl
+
+Pamiêtaj, ¿e mo¿esz te¿ skorzystaæ z naszej maszyny wirtualnej. Nie musisz
+instalowaæ œrodowiska OC od zera. Jeœli mimo wszystko chcesz:
+
+Z tego co nam wiadomo, ¿aden z deweloperów nie pracuje w takiej konfiguracji,
+wiêc ten dzia³ nie jest uzupe³niony. Jeœli Ty pracujesz, feel free uzupe³niæ
+co tylko chcesz.
+
+== Instalacja potrzebnych zale¿noœci ==
+
+Najpierw, zalecamy skorzystaæ z [vm_making_of tego dokumentu]. To jest zapis
+operacji, które wykonaliœmy podczas tworzenia naszej maszyny wirtualnej.
+
+Nastêpnie warto zajrzeæ [vm_requests tutaj]. To s¹ operacje, które jeszcze nie
+zosta³y oficjalnie wykonane na naszej maszynie wirtualnej, ale prawdopodobnie
+znajd¹ siê w kolejne jej wersji.
+
+== A potem? ==
+
+Potem instrukcja bêdzie ju¿ podoba do [vm_installation_and_usage tej tutaj].
+Oczywiœcie bêd¹ inne loginy i has³a, ale ogólne zasady aktualizacji i pracy
+z kodem s¹ tam ju¿ pokryte.

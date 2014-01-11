@@ -1,6 +1,8 @@
 ﻿#summary How to use VM with Windows.
 #labels eclipse
 
+Autor: Wielu autorów...
+
 *Spis treści*
 
 <wiki:toc max_depth="3" />
