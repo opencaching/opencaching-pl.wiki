@@ -1,6 +1,6 @@
-﻿= Jak uruchomić kod OC na własnym środowisku deweloperskim pod Windows =
+ = Jak uruchomić kod OC na własnym środowisku deweloperskim pod Windows =
 
-Autor: wloczynutka (chyba?)
+Autor: Łza (wloczynutka)
 
 Uruchomienie kodu Bez użycia maszyny wirtualnej (kod leży na windowsowym serwerze, np xampp, zendCE)
 
@@ -30,19 +30,25 @@ Tworzymy nowy folder w xampowym httdocs, klikamy na nim prawym myszy, wybieramy 
 
 
 === krok 2 === 
-Pobieramy rozszerzenie apc extension: (dla xampp 1-8-1 jest to http://mazicr.wordpress.com/2012/12/28/installing-apc-for-xampp-1-8-1-windows/).
+Pobieramy i instalujemy rozszerzenie apc 
+wystarczy pobrać bibliotkę odpowiednią dla Twojej wersji php. np stąd: http://dev.freshsite.pl/php-accelerators/apc.html
+(dla xampp 1-8-1 jest to http://mazicr.wordpress.com/2012/12/28/installing-apc-for-xampp-1-8-1-windows/).
+
 biblioteki rozpakowujemy do xampp\php\ext i dodajemy/odkomentowujemy linijkę w php.ini
 extension=php_apc.dll
+
 
 
 === krok 3 === 
 W php.ini włączamy (przez odkomentowanie odpowiednich linijek) rozszerzenie tidy
 extension=php_tidy.dll 
-(upewniamy się czy php w katalogu xampp\php\ext jest tidy.dll, jeśli nie do ssamy z internetu)
+(upewniamy się czy php w katalogu xampp\php\ext jest tidy.dll, jeśli nie to ssamy z internetu)
 
 
 === krok 4 === 
-W php.ini włączamy (przez odkomentowanie odpowiednich linijek) xdebuga - przyda się. w xampp jest  standadowo, wystarczy włączyć):
+W php.ini włączamy (przez odkomentowanie odpowiednich linijek) xdebuga - przyda się. 
+W xampp xdebug jest dołączony standardowo, wystarczy go włączyć:
+
 zend_extension = "C:\xampp\php\ext\php_xdebug.dll"
 xdebug.remote_enable = 1
 xdebug.remote_handler = "dbgp"
