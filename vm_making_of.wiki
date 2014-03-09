@@ -175,7 +175,8 @@ sudo apt-get install php5-tidy
 */5  *  *   *   *   wget -O - -q -t 1 http://localhost/okapi/cron5
 
 # I want to make maps v3 work. I will have to compile the mapper.fcgi file in order to
-# achieve that.
+# achieve that. (EDIT 2014: mapper.fcgi is no longer used in maps v3,
+# you may skip most of these steps!)
 
 sudo apt-get install make
 sudo apt-get install gcc
