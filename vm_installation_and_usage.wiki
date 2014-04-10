@@ -10,8 +10,7 @@ Autor: rygielski@mimuw.edu.pl
 
 == Brief instructions in English (po polsku jest niżej) ==
 
-If you're reading this in English then I assume you know what to do. All you
-need is:
+If you're reading this in English then we assume you know what to do (we will be brief). All you need is:
 
   * Our VM: See the link below (in "Krok 1" chapter).
   * Username: `user`, Password: `ubuntu`. Use `sudo` to execute commands as `root`.
@@ -108,4 +107,3 @@ W razie problemów, napisz do nas (rt@opencaching.pl).
 
 Jeśli czegoś Ci brakuje na naszej wirtualnej maszynie, napisz nam o tym. Być może w następnej wersji dodamy.
 [vm_requests Aktualna lista rzeczy do dodania].
-
