@@ -4,14 +4,9 @@
 
 == Ogólne informacje ==
 
-W tym artykule postaramy się przybliżyć informacje o kodzie OC PL które pozwolą Ci tworzyć nowe rozwiązania w OC PL
-
-
-Kod OC PL używa php 5.3, html, javascripts, oraz obsługę bazy danych MySQL 5.x
-
-Podczas pisania nowego kodu prosimy trzymać się następujących zasad:
-
-- standard formatowania składni: https://github.com/php-fig/fig-standards/blob/master/accepted/PSR-1-basic-coding-standard.md 
+* Kod używa PHP 5.3, HTML, JavaScript, MySQL 5.x,
+* Staramy się trzymać standardu formatowania składni (niestety stary, istniejący kod średnio to "robi"): https://github.com/php-fig/fig-standards/blob/master/accepted/PSR-1-basic-coding-standard.md,
+* Jeśli coś w tym pliku wydaje się nie być aktualne, to pewnie faktycznie nie jest. Nie bój się zmieniać tego opisu, poprawiać literówek, itp.
 
 == Język angielski ==
 
@@ -23,29 +18,27 @@ również powinny być od razu przetłumaczone na angielski (a nie tylko
 polski).
 
 Podobnie - wszelkie komentarze, zmienne itp. w kodzie starajmy się
-pisać po angielsku. *ALE* jeśli nie znamy angielskiego, to można po
-polsku (bo często lepszy komentarz po polsku niż wcale!).
+pisać po angielsku. Jeśli nie znamy angielskiego, to koniecznie piszemy po polsku (lepszy komentarz po polsku niż brak komentarza).
 
 == Struktura ==
 
-Główny kod jest napisany w php i znajduje się w głównym katalogu. Pozostałe katalogi zawierają pliki z definicjami funkcji, różne biblioteki, obrazki.
+Główny kod jest napisany w PHP i znajduje się w głównym katalogu. Pozostałe katalogi zawierają pliki z definicjami funkcji, różne biblioteki, obrazki.
 
-Katalog *lib/* zawiera ustawienia globalne serwisu, pliki z pomocniczymi funkcjami używanymi przez cały kod. Jednym z ważniejszych plików jest lib/common.inc.php który zawsze jest wymagany przy tworzeniu nowej strony php w OC PL. Zawiera główne definicje funkcji używanych w kodzie między innymi łączenia się z baza czy  np
-funkcja tpl_BuildTemplate(); odpowiedzialna za generowanie strony w kodzie html która jest widziana przez usera w przeglądarce.
+Katalog *lib/* zawiera ustawienia globalne serwisu, pliki z pomocniczymi funkcjami używanymi przez cały kod. Jednym z ważniejszych plików jest lib/common.inc.php - zawiera m.in. definicje parametrów połączenia z bazą.
 
-Plik z kodem php który jest uruchamiany i znajduje się w katalogu głównym korzysta z katalogów *tpl/stdstyle/....* w których znajdują się pliki powiązane z głównym plikiem kodu php 
+Pliki PHP w katalogu głównym często są powiązane z tak samo nazwanymi plkami w katalogu *tpl/stdstyle/...*:
 
-   * *tpl/stdstyle/*  zawiera pliki nazwa_pliku.tpl.php gdzie zamiast gwiazdki jest dokładnie ta sama nazwa pliku z kodem php. Są też pliki nazwa_pliku.inc.php o tej samej nazwie co główny plik z kodem php które zawierają dodatkowe zmienne używane w generowanym kodzie, czasami są to komunikaty o błędach itp
-   * *tpl/stdstyle/images/* zawiera zestaw różnych ikonek używanych (większe obrazki sa umieszczone w głównym katalogu images/
-   * *tpl/stdstyle/email/*  zawiera templaty do treści wysyłanych email z OC PL do usera
-   * *tpl/stdstyle/articles* zawiera informacje które są wywoływane kodem article.php?page=nazwa_pliku_z_tego_katalogu
-   * *tpl/stdstyle/lib/* ważnym plikiem w tym katalogu jest menu.php które odpowiada za strukture menu na stronie
-   * *tpl/stdstyle/js/* tu znajdują się różne elementy w javascript związane tym template
-   * *tpl/stdstyle/css/* zawiera style css używane w kodzie 
+   * *tpl/stdstyle/* zawiera pliki nazwa_pliku.tpl.php (szablony). Są też pliki nazwa_pliku.inc.php, które zawierają dodatkowe zmienne używane w generowanym kodzie, czasami są to komunikaty o błędach, itp.
+   * *tpl/stdstyle/images/* zawiera zestaw różnych ikonek (większe obrazki sa umieszczone w głównym katalogu images)
+   * *tpl/stdstyle/email/* zawiera templaty do treści wysyłanych przez email,
+   * *tpl/stdstyle/articles* zawiera informacje, które są wywoływane kodem article.php?page=nazwa_pliku_z_tego_katalogu
+   * *tpl/stdstyle/lib/* ważnym plikiem w tym katalogu jest menu.php, który odpowiada za strukturę menu na stronie,
+   * *tpl/stdstyle/js/* tu znajdują się różne elementy w javascript związane tym template,
+   * *tpl/stdstyle/css/* zawiera style css używane w kodzie.
 
-== połączenie i zapytania do bazy ==
+== Baza danyc ==
 
-Opencaching posiada dwa sposoby łączenia z bazą danych. starsza to funkcja sql('zapytanie'). 
+OC posiada dwa sposoby łączenia z bazą danych. starsza to funkcja sql('zapytanie'). 
 
 Drugi, nowszy sposób jest oparty na bibliotece PDO.
 Klasa znajduje się w pliku lib/db.php. Zawiera metody:
@@ -58,7 +51,7 @@ debugOC($position, $array)
 </code>
 
 Podstawową metodą jest paramQuery() oraz multiVariableQuery()
-Pierwsza wymaga tablicyt ze zmiennymi, gdzie każda zmienna musi mieć klucz, wartość i typ danych. Druga przyjmuje dowolną ilość zwykłych zmiennych. 
+Pierwsza wymaga tablicy ze zmiennymi, gdzie każda zmienna musi mieć klucz, wartość i typ danych. Druga przyjmuje dowolną ilość zwykłych zmiennych.
 
 * paramQuery()
 <code>
@@ -96,7 +89,7 @@ $dbConWpt->paramQuery($query, $param_array)
 // pobieramy ilość zwróconych wierszy
 $rowsReturned = $dbConWpt->rowCount()
 
-//pobieramy wynik (można też pobierać w tym miejscu iteracyjnie)
+// pobieramy wynik (można też pobierać w tym miejscu iteracyjnie)
 $result = $dbConWpt->dbResultFetch();
 
 // niszczymy obiekt (zwalniamy pamięć)
@@ -145,9 +138,9 @@ przykład zwracanej tablicy $dbConWpt->dbResultFetchAll:
 multiVariableQuery($query, $param1, param2 ... param_n)
 </code>
 
-zapytanie musi posiadać reprezentację zmiennych w postaci kolejnych liczb naturalnych (integer).
+Zapytanie musi posiadać reprezentację zmiennych w postaci kolejnych liczb naturalnych (integer).
 
-przykład:
+Przykład:
 
 <code>
 // zapytanie
@@ -173,9 +166,6 @@ while ($row = $dbConWpt->dbResultFetch()) {
 unset($dbConWpt)
 
 </code>
-
-
-
 
 
 == Przykłady ==
