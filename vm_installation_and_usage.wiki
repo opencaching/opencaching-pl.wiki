@@ -28,6 +28,8 @@ If you're reading this in English then we assume you know what to do (we will be
     * Be aware that all the stuff you commit to *trunk* goes online on our production servers immediately!
     * You need write access to our repo in order to commit (contact us).
 
+Also note, that some of our developers (esp. those who don't "like" Linux) choose to NOT use VM and they set up their environments themselves.
+
 == Instalacja ==
 
 *Ten dokument jest przeznaczony dla programistów.* Zakładamy, że znasz podstawy Linuksa, Apache i PHP.
