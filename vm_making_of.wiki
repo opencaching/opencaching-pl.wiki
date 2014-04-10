@@ -346,8 +346,7 @@ do-release-upgrade
 
 == Publishing new VM version ==
 
-These notes are just for myself (because I guess noone else would want to publish
-a new VM version). You should probably just skip this section.
+These notes are just for myself (because I guess no one else would want to publish a new VM version). You should probably just skip this section.
 
 
 === Over fast network connection ===
