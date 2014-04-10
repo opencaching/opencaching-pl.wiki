@@ -8,7 +8,7 @@
 
 == Prolog ;) Czy znasz SVN/Git? ==
 
-Nie musisz znać SVN, żeby pracować z OC, ale jeśli poznasz dobrze SVN, to praca będzie dla Ciebie dużo łatwiejsza. Jeśli dobrze znasz Git, to polecamy svn-git (dobre połączenie dwóch "światów").
+Nie musisz znać SVN, żeby pracować z OC, ale jeśli poznasz dobrze SVN, to praca będzie dla Ciebie dużo łatwiejsza. Jeśli dobrze znasz Git, to polecamy [https://git.wiki.kernel.org/index.php/Git-svn git-svn] (dobre połączenie dwóch "światów").
 
 Zacznij naukę od ściągnięcia [http://tortoisesvn.tigris.org/ TortoiseSVN] i stworzenia własnego, testowego repozytorium. Potem wyciągnij dwie kopie robocze tego samego repozytorium. Zmieniaj je na zmianę, commit-uj, update-uj. Jak będziesz już potrafił: dodawać, usuwać pliki, przenosić katalogi, rozwiązywać konflikty i mergować branche - to możesz uznać, że już rozumiesz. ;)
 
