@@ -4,9 +4,9 @@
 
 == Ogólne informacje ==
 
-* Kod używa PHP 5.3, HTML, JavaScript, MySQL 5.x,
-* Staramy się trzymać standardu formatowania składni (niestety stary, istniejący kod średnio to "robi"): https://github.com/php-fig/fig-standards/blob/master/accepted/PSR-1-basic-coding-standard.md,
-* Jeśli coś w tym pliku wydaje się nie być aktualne, to pewnie faktycznie nie jest. Nie bój się zmieniać tego opisu, poprawiać literówek, itp.
+  * Kod używa PHP 5.3, HTML, JavaScript, MySQL 5.x,
+  * Staramy się trzymać standardu formatowania składni (niestety stary, istniejący kod średnio to "robi"): https://github.com/php-fig/fig-standards/blob/master/accepted/PSR-1-basic-coding-standard.md,
+  * Jeśli coś w tym pliku wydaje się nie być aktualne, to pewnie faktycznie nie jest. Nie bój się zmieniać tego opisu, poprawiać literówek, itp.
 
 == Język angielski ==
 
