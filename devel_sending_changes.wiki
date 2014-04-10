@@ -6,42 +6,40 @@
 
 = Jak wprowadzać zmiany w OpenCaching.PL? =
 
-== Prolog ;) Czy znasz SVN? ==
+== Prolog ;) Czy znasz SVN/Git? ==
 
-Nie musisz znać SVN, żeby pracować z OC, ale jeśli poznasz dobrze SVN, to praca będzie dla Ciebie dużo łatwiejsza. Jeśli jesteś zwolennikiem Git, polecamy svn-git.
+Nie musisz znać SVN, żeby pracować z OC, ale jeśli poznasz dobrze SVN, to praca będzie dla Ciebie dużo łatwiejsza. Jeśli dobrze znasz Git, to polecamy svn-git (dobre połączenie dwóch "światów").
 
 Zacznij naukę od ściągnięcia [http://tortoisesvn.tigris.org/ TortoiseSVN] i stworzenia własnego, testowego repozytorium. Potem wyciągnij dwie kopie robocze tego samego repozytorium. Zmieniaj je na zmianę, commit-uj, update-uj. Jak będziesz już potrafił: dodawać, usuwać pliki, przenosić katalogi, rozwiązywać konflikty i mergować branche - to możesz uznać, że już rozumiesz. ;)
 
-_PS. Wielu osobom SVN wydaje się proste, głupie i mało przydatne, podczas gdy korzystają z niego w sposób bardzo odbiegający od poprawnego. W Internecie krąży mnóstwo tutoriali, które uczą podstaw SVN, lecz również robią to niekoniecznie poprawnie. Jeśli korzystasz z takich tutoriali (szczególnie w języku polskim), miej otwarty umysł. Najlepiej uczyć się przez samodzielne próby i błędy._
+_PS. Wielu osobom SVN wydaje się proste, "głupie" i mało przydatne, podczas gdy korzystają z niego w sposób bardzo odbiegający od poprawnego. W Internecie krąży mnóstwo tutoriali, które uczą podstaw SVN, lecz również robią to niekoniecznie poprawnie. Jeśli korzystasz z takich tutoriali (szczególnie w języku polskim), miej otwarty umysł. Najlepiej uczyć się przez samodzielne próby i błędy._
 
 == Jak wprowadzać zmiany w kodzie OC (nie dot. OKAPI) ==
 
 Jeśli chcesz, żeby jakaś zmiana pojawiła się na serwerze produkcyjnym, to wystarczy ją commitować do wersji "trunk" (*nie dotyczy katalogu `okapi`*, patrz niżej). Google automatycznie powinien odpalić skrypt `post-commit.php` na serwerze produkcyjnym, który z kolei wykona "svn update".
-
-Jeśli masz dostęp do shella OCPL, to zauważysz, że teraz katalog `/var/www/ocpl` jest dostępny tylko dla roota - *nie chcemy* żeby ktokolwiek coś w nim bezpośrednio zmieniał, nawet jeśli ma uprawnienia roota. Wszystkie zmiany powinny najpierw przechodzić przez repozytorium, następnie dopiero trafiać na produkcję.
 
 === Wersja 1a: Poprawna, bez użycia SVN ===
 
   * Zainstaluj i uruchom naszą [vm_installation_and_usage wirtualną maszynę dla deweloperów].
   * Zmieniaj pliki do woli, testuj dokładnie jak wpływa to na zachowanie serwera OC.
   * Prześlij nam (rt@opencaching.pl) gotową przetestowaną poprawkę w postaci plików, które zmieniłeś.
-    * Jeśli założyliśmy Ci konto w naszym repozytorium, to przyjrzyj się też "metodzie 2" niżej.
+    * Jeśli założyliśmy Ci konto w naszym repozytorium, to przyjrzyj się też metodom niżej.
 
 === Wersja 1b: Poprawna, z użyciem SVN ===
 
   * Zainstaluj i uruchom naszą [vm_installation_and_usage wirtualną maszynę dla deweloperów].
-  * Jeśli potrzebujesz, żebyśmy przejrzeli Twoje zmiany przed wyciągnięciem na produkcję, to stwórz własnego brancha z aktualnym kodem OC (`svn branch`...), następnie przełącz kopię roboczą na maszynie wirtualnej na swojego brancha (`svn switch`...). Jeśli czujesz się w miarę pewnie, to możesz pracować bezpośrednio na trunku.
   * Zmieniaj pliki do woli, testuj dokładnie jak wpływa to na zachowanie serwera OC.
-  * Jeśli używasz brancha, to możesz commitować co jakiś czas swoje zmiany. Jeśli pracujesz bezpośrednio na trunku, to commituj dopiero wtedy, gdy dokładnie przetestujesz.
-  * Zmerguj swojego brancha z trunkiem lub poproś o to kogoś z nas.
+  * Jeśli potrzebujesz, żebyśmy przejrzeli Twoje zmiany przed wyciągnięciem na produkcję, to stwórz własnego brancha z aktualnym kodem OC (`svn branch`...), następnie przełącz kopię roboczą na maszynie wirtualnej na swojego brancha (`svn switch`...). Jeśli czujesz się w miarę pewnie, to możesz pracować bezpośrednio na trunku.
+    * Zanim stworzysz brancha i poprosisz kogoś z RT o opinię, upewnij się, czy ktoś będzie miał czas go przejrzeć.
+  * Jeśli pracujesz bezpośrednio na trunku, to *commituj zmiany dopiero wtedy, gdy je dokładnie przetestujesz*. Staramy się unikać efektu "5 commitów pod rząd".
 
-=== Wersja 2: Trochę mniej poprawna, przez Google Code ===
+=== Wersja 2: Średnio poprawna, przez Google Code ===
 
-Jeśli to jest dobrze przetestowane i chodzi tylko o wrzucenie plików na serwer, to od biedy nie trzeba nawet znać SVNa, o ile masz konto w Google Code:
+Jeśli dobrze przetestowałeś swoją zmianę i masz chwilowy problem z wrzuceniem plików na serwer, to od biedy nie trzeba nawet znać SVN, o ile masz konto w Google Code:
 
   * Na górze tej strony kliknij _Source_, dostaniesz się do przeglądarki kodu. Wejdź do katalogu "trunk", a następnie znajdź plik, który chcesz zmienić.
   * Kliknij plik, aby go wyświetlić. Na górze znajdziesz odnośnik "edit file".
-  * Możesz edytować plik bezpośrednio na serwerze. Czyli wkleić swoje poprawki i w ten sposób commitować. Te zmiany od razu pojawiają się na serwerze, więc powinieneś zmienione pliki edytować "szybko po sobie".
+  * Możesz edytować plik bezpośrednio na stronie. Czyli wkleić swoje poprawki i w ten sposób commitować. Te zmiany od razu pojawiają się na serwerze, więc powinieneś zmienione pliki edytować "szybko po sobie".
 
 Przy wrzucaniu plików tą metodą pozbywasz się zabezpieczeń przed konfliktami. Tzn. musisz sam stwierdzić, czy przypadkiem ktoś inny tego pliku nie zmieniał, od czasu kiedy Ty pobrałeś swoją kopię i ją edytowałeś. Możesz to zrobić na dwa sposoby:
 
@@ -50,7 +48,7 @@ Przy wrzucaniu plików tą metodą pozbywasz się zabezpieczeń przed konfliktam
 
 === Wersja 3: Niepoprawna, z dostępem do roota ===
 
-Jeśli masz dostęp do naszego shella i do konta root, i naprawdę potrzebujesz zrobić poprawkę jako root, to pamiętaj, żeby *od razu po zakończeniu pracy* commitować ją (komendą choćby taką jak w przykładzie wyżej). Jeśli tego nie zrobisz, lub (co gorsza) zrobisz na innej kopii roboczej, to przy kolejnym odpaleniu "svn up" SVN może znaleźć konflikty, a kod może, z grubsza, rozsypać się (pamiętaj, że ktoś inny może commitować coś w trakcie gdy Ty tam pracujesz, wtedy "svn up" odpali się automatycznie).
+Jeśli masz dostęp do naszego shella i do konta root, i *naprawdę* potrzebujesz coś debugować bezpośrednio na serwerze (bo np. postcommit hook przestał działać), to pamiętaj, żeby *od razu po zakończeniu pracy* commitować lub revertować swoje zmiany. Jeśli tego nie zrobisz, lub (co gorsza) zrobisz na innej kopii roboczej, to przy kolejnym odpaleniu "svn up" SVN może znaleźć konflikty, a kod może, z grubsza, rozsypać się (pamiętaj, że ktoś inny może commitować coś w trakcie gdy Ty tam pracujesz, wtedy "svn up" odpali się automatycznie).
 
 == Jak wprowadzać zmiany w OKAPI? ==
 
