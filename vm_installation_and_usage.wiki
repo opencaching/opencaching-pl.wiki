@@ -23,6 +23,7 @@ If you're reading this in English then we assume you know what to do (we will be
     * `svn up` (in `/srv/ocpl` directory)
     * `http://local.opencaching.pl/okapi/update` (just visit it in your host's browser)
     * `http://local.opencaching.pl/okapi/devel/dbstruct?compare_to=http://opencaching.pl/okapi/devel/dbstruct` (apply this diff to your VM's MySQL database).
+    * You *may* be required to do some additional steps from time to time (e.g. install a missing dependency). Some of these dependencies might be present on our "VM TODO" list [vm_requests here] (in Polish).
   * If you intend to `svn commit`:
     * Remember to update the code periodically (see above).
     * Be aware that all the stuff you commit to *trunk* goes online on our production servers immediately!
