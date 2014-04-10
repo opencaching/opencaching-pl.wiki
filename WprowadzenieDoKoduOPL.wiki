@@ -36,7 +36,7 @@ Pliki PHP w katalogu głównym często są powiązane z tak samo nazwanymi plkam
    * *tpl/stdstyle/js/* tu znajdują się różne elementy w javascript związane tym template,
    * *tpl/stdstyle/css/* zawiera style css używane w kodzie.
 
-== Baza danyc ==
+== Baza danych ==
 
 OC posiada dwa sposoby łączenia z bazą danych. starsza to funkcja sql('zapytanie'). 
 
