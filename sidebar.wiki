@@ -8,6 +8,7 @@
     * [nonvm_windows Instrukcja dla Windows]
     * [nonvm_linux Wskazówki dla Linux]
   * Wskazówki dla deweloperów
+    * [oc_code_standards Code standards]
     * [devel_sending_changes Jak wysyłać nam swoje zmiany]
     * [WprowadzenieDoKoduOPL  Wprowadzenie do kodu OCPL]
     * [ToDoList  Lista rzeczy do zrobienia w kodzie OCPL]
