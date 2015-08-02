@@ -1,10 +1,10 @@
 ﻿#summary Detailed description of how our VM was made (from scratch).
 
-= Our Virtual Machine - the "Making of" =
+# Our Virtual Machine - the "Making of"
 
 Author: Wojciech Rygielski <rygielski@mimuw.edu.pl>
 
-== Introduction in Polish ==
+## Introduction in Polish
 
 To są wszystkie kroki jakie wykonałem podczas tworzenia wirutalnej maszyny
 udostępnionej na stronie projektu OC. Raczej nie potrzebujesz tutaj zaglądać,
@@ -12,18 +12,18 @@ chyba że zamierzasz wypuścić nową wersję maszyny - wtedy ten dokument nale�
 uzupełnić. Może też być przydatny dla kogoś, kto chce zainstalować OC na
 fizycznej maszynie (zamiast VM).
 
-== Introduction in English ==
+## Introduction in English
 
-These are the steps I did to setup [vm_installation_and_usage our virtual machine].
+These are the steps I did to setup [our virtual machine](vm_installation_and_usage).
 I write this in English because it might come in handy for anyone trying to setup
 OCPL on a physical server (i.e. new OC nodes). So, this might be considered as
-an unofficial *installation guide*.
+an unofficial **installation guide**.
 
-== Steps ==
+## Steps
 
-=== Version 1 ===
+### Version 1
 
-{{{
+```
 # First, I downloaded VMware Ubuntu image from:
 # http://linhost.info/downloads/Ubuntu-11-04-Server-32-bit.7z
 
@@ -75,7 +75,7 @@ vi /srv/ocpl/lib/settings.inc.php
 sudo vi /etc/apache2/sites-available/default
 
 # I put something like this inside:
-<VirtualHost *:80>
+<VirtualHost **:80>
         DocumentRoot /srv/ocpl
         Options -Indexes
 
@@ -89,8 +89,8 @@ sudo vi /etc/apache2/sites-available/default
         Alias /mp3/ /srv/ocpl-dynamic-files/mp3/
 
         ErrorLog ${APACHE_LOG_DIR}/error.log
-        # Possible values include: debug, info, notice, warn, error, crit,
-        # alert, emerg.
+        1. Possible values include: debug, info, notice, warn, error, crit,
+        1. alert, emerg.
         LogLevel warn
         CustomLog ${APACHE_LOG_DIR}/access.log combined
 </VirtualHost>
@@ -102,7 +102,7 @@ sudo a2enmod rewrite              # this mod is required, it wasn't enabled by d
 sudo service apache2 restart
 mysql -uroot -ptoor
 create database ocpl default character set utf8 collate utf8_general_ci;
-grant all on ocpl.* to user@localhost identified by 'ubuntu';
+grant all on ocpl.** to user@localhost identified by 'ubuntu';
 
 # Loaded a sample database. It is based on the original production DB, but
 # with all private data removed. Also, the number of logs was reduced.
@@ -118,17 +118,17 @@ grant all on ocpl.* to user@localhost identified by 'ubuntu';
 sudo apt-get install php5-gd
 
 # (published version 1 at this point - 814 MB, md5: 01e4ef90dd6cf5d7e2a7400390163e1a)
-}}}
+```
 
-*Important:* You will probably need to go though all the steps up to the *highest* version before you will be able to run *current* version of OCPL code from SVN. For example, since ~August 2012 OCPL requires PHP's APC module which was added to our VM in version 5.
+**Important:** You will probably need to go though all the steps up to the **highest** version before you will be able to run **current** version of OCPL code from SVN. For example, since ~August 2012 OCPL requires PHP's APC module which was added to our VM in version 5.
 
-=== Version 2 ===
+### Version 2
 
-Version 2 (349 MB, md5: 89d432fffb584df02705ac6027e3771f) was *reverted*. Version 3 is *based on version 1* instead.
+Version 2 (349 MB, md5: 89d432fffb584df02705ac6027e3771f) was **reverted**. Version 3 is **based on version 1** instead.
 
-=== Version 3 ===
+### Version 3
 
-{{{
+```
 # Added an email client for reading oc-admin mailing delivered for the user "user".
 sudo apt-get install alpine
 
@@ -139,7 +139,7 @@ sudo apt-get install alpine
 
 crontab -e    # as user 'user'
 # I added the following line:
-*/5  *  *   *   *   wget -O - -q -t 1 http://localhost/okapi/cron5
+**/5  **  **   **   **   wget -O - -q -t 1 http://localhost/okapi/cron5
 
 # Some developers said they need this. I set the password to 'phpmyadmin'
 # database to 'toor'. You should login via your usual credentials
@@ -161,18 +161,18 @@ sudo apt-get install php5-tidy
 # next version it will be replaced with the one in repository (`trunk/docs/vm/shrink_and_prepare.sh`).
 
 # (published version 3 at this point - 428 MB, md5: 5d2dcf49826f11cf434ed40b53c0fbce)
-}}}
+```
 
-=== Version 4 ===
+### Version 4
 
-{{{
+```
 # Installed more entries in the `user`'s crontab. Currently crontab looks like this:
 
-*/30 *  *   *   *   wget -O - -q http://localhost/tpl/stdstyle/etc/write_newcaches.inc.php
-*/55 *  *   *   *   wget -O - -q http://localhost/tpl/stdstyle/etc/write_newblogs.inc.php
-*/14 *  *   *   *   wget -O - -q http://localhost/tpl/stdstyle/etc/write_onlusers.inc.php
-*/5  *  *   *   *   wget -O - -q http://localhost/tpl/stdstyle/etc/write_totalstats.inc.php
-*/5  *  *   *   *   wget -O - -q -t 1 http://localhost/okapi/cron5
+**/30 **  **   **   **   wget -O - -q http://localhost/tpl/stdstyle/etc/write_newcaches.inc.php
+**/55 **  **   **   **   wget -O - -q http://localhost/tpl/stdstyle/etc/write_newblogs.inc.php
+**/14 **  **   **   **   wget -O - -q http://localhost/tpl/stdstyle/etc/write_onlusers.inc.php
+**/5  **  **   **   **   wget -O - -q http://localhost/tpl/stdstyle/etc/write_totalstats.inc.php
+**/5  **  **   **   **   wget -O - -q -t 1 http://localhost/okapi/cron5
 
 # I want to make maps v3 work. I will have to compile the mapper.fcgi file in order to
 # achieve that. (EDIT 2014: mapper.fcgi is no longer used in maps v3,
@@ -229,8 +229,7 @@ sudo apt-get install samba
 # In /etc/samba/smb.conf:
 # - removed the comment before "security = user",
 # - added the following to the end:
-[srv]
-   comment = OCPL-DEVEL-SRV
+[comment = OCPL-DEVEL-SRV
    path = /srv
    browseable = yes
    writable = yes
@@ -248,11 +247,11 @@ echo "svn up /srv/ocpl; /srv/ocpl/docs/vm/shrink_and_prepare.sh" > ~/shrink_and_
 
 # (published version 4 at this point - 495 MB, md5: d42a49b4c5770007d9eb910706dfd451)
 
-}}}
+```
 
-== Version 5 ==
+## Version 5
 
-{{{
+```
 # Made a release upgrade (up to Ubuntu 11 release).
 do-release-upgrade
 
@@ -263,7 +262,7 @@ make -f Makefile.fcgi
 sudo service apache2 restart
 
 # Fixed error in lib/settings.inc.php. It contained invalid key in OKAPI configuration.
-# OKAPI locale-specific pages displayed in English instead of Polish (see $OKAPI_SETTINGS['SITELANG']).
+# OKAPI locale-specific pages displayed in English instead of Polish (see $OKAPI_SETTINGS['SITELANG'](srv])).
 
 # Installed some locales. These are required (or will be required shortly) by OKAPI's
 # internationalization support. OKAPI uses native PHP's gettext implementation.
@@ -280,9 +279,9 @@ sudo dpkg-reconfigure locales
 
 sudo apt-get install secure-delete # for wiping swap partition
 
-# Changed all http://192.168.*.*/ occurances in the settings.inc.php file to http://local.opencaching.pl/.
+# Changed all http://192.168.**.**/ occurances in the settings.inc.php file to http://local.opencaching.pl/.
 
-# Got rid of a warning displayed on VM start (see [http://finster.co.uk/2010/11/16/virtualbox-piix4_smbus-error/ here]).
+# Got rid of a warning displayed on VM start (see [here](http://finster.co.uk/2010/11/16/virtualbox-piix4_smbus-error/)).
 # Added "blacklist i2c_piix4" to /etc/modprobe.d/blacklist.conf file. And then:
 sudo update-initramfs -u -k all
 
@@ -295,7 +294,7 @@ sudo vi mobile
 
 # I did put the following inside "mobile" file:
 
-<VirtualHost *:80>
+<VirtualHost **:80>
         ServerName m.ocpl-devel
         ServerAlias local.m.opencaching.pl
 
@@ -340,45 +339,45 @@ do-release-upgrade
 
 # (published version 5 at this point - 795 MB, md5: 887aa550ef2aea3873cfa76378866611)
 
-}}}
+```
 
-[vm_requests Requests for the next VM version]
+[Requests for the next VM version](vm_requests)
 
-== Publishing new VM version ==
+## Publishing new VM version
 
 These notes are just for myself (because I guess no one else would want to publish a new VM version). You should probably just skip this section.
 
 
-=== Over fast network connection ===
+### Over fast network connection
 
-  # ocpl-devel: Use `shrink_and_prepare.sh`.
-  # ocpl-devel: Shutdown (`sudo shutdown -P 0`).
-  # windows: shrink the virtual disk
-    * If you use VMware (much better shrinking): `vmware-vdiskmanager.exe -k ocpl-devel.vmdk`
-    * If you use VirtualBox: `vboxmanage.exe clonehd ocpl-devel.vmdk ocpl-devel-new.vmdk`, then replace the original one with the new one.
-  # windows: remove garbage from ocpl-devel directory, only `ocpl-devel.vm*` files should stay.
-  # windows: compress the ocpl-devel folder with 7-Zip, upload to ocpl
-  # windows: generate a short url (for the stats!) for http://opencaching.pl/download/ocpl-devel-r<N+1>.7z (http://goo.gl/)
-  # windows: publish the new version of the machine on the vm_installation_and_usage wiki page.
+  1. ocpl-devel: Use `shrink_and_prepare.sh`.
+  1. ocpl-devel: Shutdown (`sudo shutdown -P 0`).
+  1. windows: shrink the virtual disk
+    - If you use VMware (much better shrinking): `vmware-vdiskmanager.exe -k ocpl-devel.vmdk`
+    - If you use VirtualBox: `vboxmanage.exe clonehd ocpl-devel.vmdk ocpl-devel-new.vmdk`, then replace the original one with the new one.
+  1. windows: remove garbage from ocpl-devel directory, only `ocpl-devel.vm**` files should stay.
+  1. windows: compress the ocpl-devel folder with 7-Zip, upload to ocpl
+  1. windows: generate a short url (for the stats!) for http://opencaching.pl/download/ocpl-devel-r<N+1>.7z (http://goo.gl/)
+  1. windows: publish the new version of the machine on the vm_installation_and_usage wiki page.
 
-=== Over slow network connection ===
+### Over slow network connection
 
-  # ocpl-devel: Use `shrink-and-prepare.sh`.
-  # ocpl-devel: Shutdown (`sudo shutdown -P 0`).
-  # windows: shrink the virtual disk
-    * If you use VMware (much better shrinking): `vmware-vdiskmanager.exe -k ocpl-devel.vmdk`
-    * If you use VirtualBox: `vboxmanage.exe clonehd ocpl-devel.vmdk ocpl-devel-new.vmdk`, then replace the original one with the new one.
-  # windows: copy `ocpl-devel` directory to `ocpl-devel-r<N+1>`
-  # windows: `xdelta3.exe -e -s ocpl-devel-r<N>/ocpl-devel.vmdk ocpl-devel-r<N+1>/ocpl-devel.vmdk vmdk-delta-r<N>-r<N+1>`
-  # windows: compress `vmdk-delta...` with 7-Zip, upload to ocpl
-  # ocpl: cd ~/vm
-  # ocpl: check if ~/vm/ocpl-devel exists. If not, uncompress the last published machine from /var/www/ocpl-data/download there (`7zr x ocpl-devel-r<N+1>.7z`)
-  # ocpl: `7zr x vmdk-delta-r<N>-r<N+1>.7z`
-  # ocpl: `xdelta3 -d -s ocpl-devel/ocpl-devel.vmdk vmdk-delta-r<N>-r<N+1> ocpl-devel/ocpl-devel.vmdk.new`
-  # You may want to check if the checksum of vmdk on your windows matches the one on ocpl.
-  # ocpl: `mv ocpl-devel/ocpl-devel.vmdk.new ocpl-devel/ocpl-devel.vmdk`
-  # ocpl: `7zr a ocpl-devel-r<N+1>.7z ocpl-devel`
-  # ocpl: `sudo mv ocpl-devel-r<N+1>.7z /var/www/ocpl-data/download`
-  # windows: remove `ocpl-devel<N>` (no longer necessary).
-  # windows: generate a short url (for the stats!) for http://opencaching.pl/download/ocpl-devel-r<N+1>.7z (http://goo.gl/)
-  # windows: publish the new version of the machine on the vm_installation_and_usage wiki page.
+  1. ocpl-devel: Use `shrink-and-prepare.sh`.
+  1. ocpl-devel: Shutdown (`sudo shutdown -P 0`).
+  1. windows: shrink the virtual disk
+    - If you use VMware (much better shrinking): `vmware-vdiskmanager.exe -k ocpl-devel.vmdk`
+    - If you use VirtualBox: `vboxmanage.exe clonehd ocpl-devel.vmdk ocpl-devel-new.vmdk`, then replace the original one with the new one.
+  1. windows: copy `ocpl-devel` directory to `ocpl-devel-r<N+1>`
+  1. windows: `xdelta3.exe -e -s ocpl-devel-r<N>/ocpl-devel.vmdk ocpl-devel-r<N+1>/ocpl-devel.vmdk vmdk-delta-r<N>-r<N+1>`
+  1. windows: compress `vmdk-delta...` with 7-Zip, upload to ocpl
+  1. ocpl: cd ~/vm
+  1. ocpl: check if ~/vm/ocpl-devel exists. If not, uncompress the last published machine from /var/www/ocpl-data/download there (`7zr x ocpl-devel-r<N+1>.7z`)
+  1. ocpl: `7zr x vmdk-delta-r<N>-r<N+1>.7z`
+  1. ocpl: `xdelta3 -d -s ocpl-devel/ocpl-devel.vmdk vmdk-delta-r<N>-r<N+1> ocpl-devel/ocpl-devel.vmdk.new`
+  1. You may want to check if the checksum of vmdk on your windows matches the one on ocpl.
+  1. ocpl: `mv ocpl-devel/ocpl-devel.vmdk.new ocpl-devel/ocpl-devel.vmdk`
+  1. ocpl: `7zr a ocpl-devel-r<N+1>.7z ocpl-devel`
+  1. ocpl: `sudo mv ocpl-devel-r<N+1>.7z /var/www/ocpl-data/download`
+  1. windows: remove `ocpl-devel<N>` (no longer necessary).
+  1. windows: generate a short url (for the stats!) for http://opencaching.pl/download/ocpl-devel-r<N+1>.7z (http://goo.gl/)
+  1. windows: publish the new version of the machine on the vm_installation_and_usage wiki page.

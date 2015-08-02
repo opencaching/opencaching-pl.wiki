@@ -1,15 +1,15 @@
-*Rzeczy (pomysly), problemy do zrobienia / rozwazenia  w OC PL*:
+**Rzeczy (pomysly), problemy do zrobienia / rozwazenia  w OC PL**:
 
 
 
-*Pomysly, usprawnienia .....*
+**Pomysly, usprawnienia .....**
 
-* refaktoring printcache.php - przepisać od nowa: 
+** refaktoring printcache.php - przepisać od nowa: 
 - rodzielić kod od warstwy	
 - uprościć kod
 - usunąć belkę akcji dla userów 'admin'
 
-* quizy, taka funkcjonalność, która jest bardzo przydatna.
+** quizy, taka funkcjonalność, która jest bardzo przydatna.
 Przy multi, quizie itp można sobie 'poprawić' współrzędne i do GPXa ściągnąć nie te oryginalne, ale te obliczone. Jest szansa na implementację czegoś takiego?,  opcjonalnie integracja to z OpenSprawdzaczem?
 
 - dla skrzynek mobilnych:
@@ -36,16 +36,16 @@ przyznawanej raz na 100 znalezień. Skrzynki rekomendowane różnią się poziom
 - Z praktyki COG-owicza  pomysły:
 
 
-   * możliwość pokazania przewodnikowi opisu weryfikowanego kesza - np. za pomocą podesłania mu jakiegoś spreparowanego linka żeby ułatwić możliwość weryfikacji w terenie jak COG ma daleko...
+   - możliwość pokazania przewodnikowi opisu weryfikowanego kesza - np. za pomocą podesłania mu jakiegoś spreparowanego linka żeby ułatwić możliwość weryfikacji w terenie jak COG ma daleko...
 
 
-* Panel zarzdzanie OC PL *
+** Panel zarzdzanie OC PL **
 
-  *  dolozenie daty akceptacji skrzynki w bazie sql
-  *  dolozenie systemu notatek tak jak na "zglaszane problemy" 
+  - dolozenie daty akceptacji skrzynki w bazie sql
+  - dolozenie systemu notatek tak jak na "zglaszane problemy"
 
 - admin-users.php - moze dodanie mozliwosci super_admin edycji emial,username, zmiane hasla uzytkownika, ulatwi to praca zamiast uzywac phpMyadmin
 
 
 
-*Bledy, problemy  ....*
+**Bledy, problemy  ....**

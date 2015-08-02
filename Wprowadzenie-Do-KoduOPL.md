@@ -1,14 +1,15 @@
-#summary Wprowadzenie do kodu OC_PL
-*Spis treści*
+# Wprowadzenie do kodu OC_PL
+
+**Spis treści**
 <wiki:toc max_depth="3" />
 
-== Ogólne informacje ==
+## Ogólne informacje
 
-  * Kod używa PHP 5.3, HTML, JavaScript, MySQL 5.x,
-  * Staramy się trzymać standardu formatowania składni (niestety stary, istniejący kod średnio to "robi"): https://github.com/php-fig/fig-standards/blob/master/accepted/PSR-1-basic-coding-standard.md,
-  * Jeśli coś w tym pliku wydaje się nie być aktualne, to pewnie faktycznie nie jest. Nie bój się zmieniać tego opisu, poprawiać literówek, itp.
+  - Kod używa PHP 5.3, HTML, JavaScript, MySQL 5.x,
+  - Staramy się trzymać standardu formatowania składni (niestety stary, istniejący kod średnio to "robi"): https://github.com/php-fig/fig-standards/blob/master/accepted/PSR-1-basic-coding-standard.md,
+  - Jeśli coś w tym pliku wydaje się nie być aktualne, to pewnie faktycznie nie jest. Nie bój się zmieniać tego opisu, poprawiać literówek, itp.
 
-== Język angielski ==
+## Język angielski
 
 Nasze repozytorium robi się coraz bardziej międzynarodowe. Starajmy
 się więc używać angielskiego gdzie się da. Np. indentyfikatory dla
@@ -20,23 +21,23 @@ polski).
 Podobnie - wszelkie komentarze, zmienne itp. w kodzie starajmy się
 pisać po angielsku. Jeśli nie znamy angielskiego, to koniecznie piszemy po polsku (lepszy komentarz po polsku niż brak komentarza).
 
-== Struktura ==
+## Struktura
 
 Główny kod jest napisany w PHP i znajduje się w głównym katalogu. Pozostałe katalogi zawierają pliki z definicjami funkcji, różne biblioteki, obrazki.
 
-Katalog *lib/* zawiera ustawienia globalne serwisu, pliki z pomocniczymi funkcjami używanymi przez cały kod. Jednym z ważniejszych plików jest lib/common.inc.php - zawiera m.in. definicje parametrów połączenia z bazą.
+Katalog **lib/** zawiera ustawienia globalne serwisu, pliki z pomocniczymi funkcjami używanymi przez cały kod. Jednym z ważniejszych plików jest lib/common.inc.php - zawiera m.in. definicje parametrów połączenia z bazą.
 
-Pliki PHP w katalogu głównym często są powiązane z tak samo nazwanymi plkami w katalogu *tpl/stdstyle/...*:
+Pliki PHP w katalogu głównym często są powiązane z tak samo nazwanymi plkami w katalogu **tpl/stdstyle/...**:
 
-   * *tpl/stdstyle/* zawiera pliki nazwa_pliku.tpl.php (szablony). Są też pliki nazwa_pliku.inc.php, które zawierają dodatkowe zmienne używane w generowanym kodzie, czasami są to komunikaty o błędach, itp.
-   * *tpl/stdstyle/images/* zawiera zestaw różnych ikonek (większe obrazki sa umieszczone w głównym katalogu images)
-   * *tpl/stdstyle/email/* zawiera templaty do treści wysyłanych przez email,
-   * *tpl/stdstyle/articles* zawiera informacje, które są wywoływane kodem article.php?page=nazwa_pliku_z_tego_katalogu
-   * *tpl/stdstyle/lib/* ważnym plikiem w tym katalogu jest menu.php, który odpowiada za strukturę menu na stronie,
-   * *tpl/stdstyle/js/* tu znajdują się różne elementy w javascript związane tym template,
-   * *tpl/stdstyle/css/* zawiera style css używane w kodzie.
+   - **tpl/stdstyle/** zawiera pliki nazwa_pliku.tpl.php (szablony). Są też pliki nazwa_pliku.inc.php, które zawierają dodatkowe zmienne używane w generowanym kodzie, czasami są to komunikaty o błędach, itp.
+   - **tpl/stdstyle/images/** zawiera zestaw różnych ikonek (większe obrazki sa umieszczone w głównym katalogu images)
+   - **tpl/stdstyle/email/** zawiera templaty do treści wysyłanych przez email,
+   - **tpl/stdstyle/articles** zawiera informacje, które są wywoływane kodem article.php?page=nazwa_pliku_z_tego_katalogu
+   - **tpl/stdstyle/lib/** ważnym plikiem w tym katalogu jest menu.php, który odpowiada za strukturę menu na stronie,
+   - **tpl/stdstyle/js/** tu znajdują się różne elementy w javascript związane tym template,
+   - **tpl/stdstyle/css/** zawiera style css używane w kodzie.
 
-== Baza danych ==
+## Baza danych
 
 OC posiada dwa sposoby łączenia z bazą danych. starsza to funkcja sql('zapytanie'). 
 
@@ -108,24 +109,24 @@ przykład zwracanej tablicy $dbConWpt->dbResultFetch()
 <code>
 Array
    (
-     [costam] => 12
+     [=> 12
    )   
 </code>
 
 przykład zwracanej tablicy $dbConWpt->dbResultFetchAll:
 <code>
  Array (
-   [0] => Array (
-                 [something] => 12
+   [0](costam]) => Array (
+                 [=> 12
          )
-   [1] => Array (
-             	 [something] => 20
+   [1](something]) => Array (
+             	 [=> 20
          )   
-   [2] => Array (
-             	 [something] => 23
+   [2](something]) => Array (
+             	 [=> 23
          )   	
-   [3] => Array (
-             	 [something] => 3
+   [3](something]) => Array (
+             	 [=> 3
          )  		 
 )
 </code>
@@ -168,7 +169,7 @@ unset($dbConWpt)
 </code>
 
 
-== Przykłady ==
+## Przykłady
 
 Zbudujmy pierwszą prostą stronę w kodzie OC PL która nie będzie wymagała aby user był zalogowany i pobierze dane z bazy i wyświetli ją w html.
 
@@ -198,10 +199,8 @@ Przykład pliku *example.php*:
 
 		// przekaznie wynikow w postaci zmiennych do pliku z kodem html
 		tpl_set_var("wp_oc",$cache_wp);
-		tpl_set_var("owner",$record['username']);
-		tpl_set_var("cachename",$record['name']);	
-	       
-             mysql_free_result($rs);
+		tpl_set_var("owner",$record['username'](something]));
+		tpl_set_var("cachename",$record[mysql_free_result($rs);
 	}	
 	
 	// budujemy kod html ktory zostaje wsylany do przegladraki
@@ -271,7 +270,7 @@ wynik naszego kodu która jest dostępna dla niezalogowanego usera. Jeśli chcem
 
 		// przekaznie wynikow w postaci zmiennych do pliku z kodem html
 		tpl_set_var("wp_oc",$cache_wp);
-		tpl_set_var("owner",$record['username']);
+		tpl_set_var("owner",$record['username']('name']);));
 		tpl_set_var("cachename",$record['name']);
 	       
              mysql_free_result($rs);
@@ -284,9 +283,9 @@ wynik naszego kodu która jest dostępna dla niezalogowanego usera. Jeśli chcem
 ?>
 </code>
 
-Plik *tpl/stdstyle/example.tpl.php* nie zmienia się. Traz aby naszą przykładową stronę zobaczyć użytkownik musi być zalogowan w przeciwnym razie zostanie przekierowany na stronę do logowania.
+Plik **tpl/stdstyle/example.tpl.php** nie zmienia się. Traz aby naszą przykładową stronę zobaczyć użytkownik musi być zalogowan w przeciwnym razie zostanie przekierowany na stronę do logowania.
 
-Jeśli chcesz umieścić javascript w kodzie to umieszczamy go na początku pliku *example.tpl.php* :
+Jeśli chcesz umieścić javascript w kodzie to umieszczamy go na początku pliku **example.tpl.php** :
 
 <code><script type="text/javascript">
 
@@ -298,9 +297,9 @@ zawartość kod html ...
 
 </code>
 
-Kod OC PL nie używa np smarty systemu (choć pewnie byłoby to fajne wdrożyć - czesc kodu mobile korzysta z smarty) używamy prostej formy wielojęzykowych opisów. Pliki z tłumaczeniami znajdują się w katalogu */lib/languages/* Aby Twój kod był widziany dla kogoś kto wybierze interfejs w języku angielskim robisz wpisy w pliku */lib/languages/pl* i */lib/languages/en*. Składnia jest prosta:
+Kod OC PL nie używa np smarty systemu (choć pewnie byłoby to fajne wdrożyć - czesc kodu mobile korzysta z smarty) używamy prostej formy wielojęzykowych opisów. Pliki z tłumaczeniami znajdują się w katalogu **/lib/languages/** Aby Twój kod był widziany dla kogoś kto wybierze interfejs w języku angielskim robisz wpisy w pliku **/lib/languages/pl** i **/lib/languages/en**. Składnia jest prosta:
 
-*zdanie_użyte_w_kodzie Tłumaczenie*
+**zdanie_użyte_w_kodzie Tłumaczenie**
 
 w kodzie html zdania które są w różnych językach używamy w postaci: 
 
@@ -308,7 +307,7 @@ w kodzie html zdania które są w różnych językach używamy w postaci:
 
 proszę zwrócić uwagę że zmienne z kodu php są umieszczane w pojedynczych nawiasach {} w odróżnieniu do tłumaczeń {{}}
 
-np zawartość pliku *example.tpl.php* wygląda wtedy
+np zawartość pliku **example.tpl.php** wygląda wtedy
 
 <code><div class="content2-pagetitle">
 
@@ -332,11 +331,11 @@ Geocache
 </div>
 </code>
 
-gdzie zmienne "name_cache", "name_wp", "owner_cache" muszą znaleźć się w plikach językowych *pl* i *en*
+gdzie zmienne "name_cache", "name_wp", "owner_cache" muszą znaleźć się w plikach językowych **pl** i **en**
 
 Jeśli używamy tłumaczeń w kodzie php wtedy używamy składni 
 
-*tr('zdanie_do_tłumaczenie')*
+**tr('zdanie_do_tłumaczenie')**
 
 Przykład:
 

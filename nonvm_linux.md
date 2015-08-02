@@ -9,17 +9,17 @@ Z tego co nam wiadomo, żaden z deweloperów nie pracuje w takiej konfiguracji,
 więc ten dział nie jest uzupełniony. Jeśli Ty pracujesz, feel free uzupełnić
 co tylko chcesz.
 
-== Instalacja potrzebnych zależności ==
+## Instalacja potrzebnych zależności
 
-Najpierw, zalecamy skorzystać z [vm_making_of tego dokumentu]. To jest zapis
+Najpierw, zalecamy skorzystać z [tego dokumentu](vm_making_of). To jest zapis
 operacji, które wykonaliśmy podczas tworzenia naszej maszyny wirtualnej.
 
-Następnie warto zajrzeć [vm_requests tutaj]. To są operacje, które jeszcze nie
+Następnie warto zajrzeć [tutaj](vm_requests). To są operacje, które jeszcze nie
 zostały oficjalnie wykonane na naszej maszynie wirtualnej, ale prawdopodobnie
 znajdą się w kolejne jej wersji.
 
-== A potem? ==
+## A potem?
 
-Potem instrukcja będzie już podoba do [vm_installation_and_usage tej tutaj].
+Potem instrukcja będzie już podoba do [tej tutaj](vm_installation_and_usage).
 Oczywiście będą inne loginy i hasła, ale ogólne zasady aktualizacji i pracy
 z kodem są tam już pokryte.

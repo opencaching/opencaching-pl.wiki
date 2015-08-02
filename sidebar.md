@@ -1,0 +1,14 @@
+﻿  * [Strona startowa](http://code.google.com/p/opencaching-pl/)
+  - Maszyna wirtualna (OCPL-DEVEL)
+    - [Instalacja i używanie](vm_installation_and_usage)
+    - [Sposoby edycji zdalnej z Windowsa](vm_windows)
+    - [Co dodać w kolejnej wersji](vm_requests)
+    - [The "Making of" (ang.)](vm_making_of)
+  - Uruchomianie **bez** maszyny wirtualnej
+    - [Instrukcja dla Windows](nonvm_windows)
+    - [Wskazówki dla Linux](nonvm_linux)
+  - Wskazówki dla deweloperów
+    - [Code standards](oc_code_standards)
+    - [Jak wysyłać nam swoje zmiany](devel_sending_changes)
+    - [Wprowadzenie do kodu OCPL](WprowadzenieDoKoduOPL)
+    - [[To Do List|Lista rzeczy do zrobienia w kodzie OCPL]]
