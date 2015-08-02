@@ -1,4 +1,6 @@
-﻿#summary Detailed description of how our VM was made (from scratch).
+﻿**UWAGA:** Ten dokument został automatycznie przekonwertowany podczas migracji
+*Google Code -> GitHub* i może zawierać błędne formatowanie.
+
 
 # Our Virtual Machine - the "Making of"
 
@@ -157,7 +159,7 @@ sudo apt-get install php5-tidy
 # to compare the current database structure with yours. Currently there is one difference,
 # triggers at OC.PL are installed on root, on the devel machine as 'user'.
 
-# Added a script called "shrink-and-prepare.sh" to the user's home directory. In the 
+# Added a script called "shrink-and-prepare.sh" to the user's home directory. In the
 # next version it will be replaced with the one in repository (`trunk/docs/vm/shrink_and_prepare.sh`).
 
 # (published version 3 at this point - 428 MB, md5: 5d2dcf49826f11cf434ed40b53c0fbce)

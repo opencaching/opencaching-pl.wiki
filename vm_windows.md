@@ -1,11 +1,8 @@
-﻿#summary How to use VM with Windows.
-#labels eclipse
+﻿**UWAGA:** Ten dokument został automatycznie przekonwertowany podczas migracji
+*Google Code -> GitHub* i może zawierać błędne formatowanie.
+
 
 Autor: Wielu autorów...
-
-**Spis treści**
-
-<wiki:toc max_depth="3" />
 
 # Sposoby edycji zdalnej z Windowsa
 
@@ -64,12 +61,12 @@ Cześć!
 
 Żeby dolać trochę oliwy do ognia... ;-)
 
-U siebie stosuję jeszcze inne rozwiązanie. Kopię roboczą trzymam na 
-maszynie host i udostępniam ją do maszyny wirtualnej - jako 
-współdzielony katalog (taki mechanizm jest w VirtualBox, podejrzewam, że 
-VMWare ma coś analogicznego). W środku maszyny wirtualnej ustawiam sobie 
-ten współdzielony katalog na główny katalog serwowany przez Apache'a, 
-wtedy wszystkie zmiany (z lokalnego dysku hosta) są od razu widoczne w 
+U siebie stosuję jeszcze inne rozwiązanie. Kopię roboczą trzymam na
+maszynie host i udostępniam ją do maszyny wirtualnej - jako
+współdzielony katalog (taki mechanizm jest w VirtualBox, podejrzewam, że
+VMWare ma coś analogicznego). W środku maszyny wirtualnej ustawiam sobie
+ten współdzielony katalog na główny katalog serwowany przez Apache'a,
+wtedy wszystkie zmiany (z lokalnego dysku hosta) są od razu widoczne w
 maszynie wirtualnej.
 
 Pozdrawiam, Darek
@@ -91,8 +88,8 @@ udziału.
 Plusem tej metody jest to, że nie trzeba nic doinstalowywać - działa praktycznie na każdym serwerze.
 
 <pre>
-Ja mam w Windowsie własną kopię roboczą i w WinSCP wybieram opcję 
-synchonizacji. Każda zmiana pliku w Windowsie od razu jest zgrywana na 
+Ja mam w Windowsie własną kopię roboczą i w WinSCP wybieram opcję
+synchonizacji. Każda zmiana pliku w Windowsie od razu jest zgrywana na
 maszynę i do razu mogę ją testować.
 </pre>
 
@@ -107,17 +104,17 @@ podsumowując: Bardzo prosty i wydajny sposób.
 1. jeśli nie mamy pobieramy środowisko Eclipse dla PHP
 http://www.eclipse.org/pdt/downloads/ (Eclipse to darmowe i bardzo dobre środowisko dla programistów, warto się z nim zapoznać.)
 
-2. 
+2.
 
  a) otwieramy eclipse, a w nim wybieramy Menu -> New -> PHP Project
 
  b) wpisujemy nazwę projektu np: OpenCaching
 
  c) klikamy create project at existing location (from existing source)
-    i wpisujemy 
+    i wpisujemy
 
    \\XXX.XXX.XXX.XXX\srv\ocpl
- 
+
     (gdzie XXX.XXX.XXX.XXX to ip twojej maszyny wirtualnej (sprawdzić  można poleceniem ifconfig)
 
  d) klikamy "enable javaScript support for this project

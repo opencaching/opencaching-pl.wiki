@@ -1,7 +1,7 @@
-# Wprowadzenie do kodu OC_PL
+**UWAGA:** Ten dokument został automatycznie przekonwertowany podczas migracji
+*Google Code -> GitHub* i może zawierać błędne formatowanie.
 
-**Spis treści**
-<wiki:toc max_depth="3" />
+# Wprowadzenie do kodu OCPL
 
 ## Ogólne informacje
 
@@ -39,43 +39,44 @@ Pliki PHP w katalogu głównym często są powiązane z tak samo nazwanymi plkam
 
 ## Baza danych
 
-OC posiada dwa sposoby łączenia z bazą danych. starsza to funkcja sql('zapytanie'). 
+OC posiada dwa sposoby łączenia z bazą danych. starsza to funkcja sql('zapytanie').
 
 Drugi, nowszy sposób jest oparty na bibliotece PDO.
 Klasa znajduje się w pliku lib/db.php. Zawiera metody:
 
-<code>
+```php
 simpleQuery($query)
 paramQuery($query, $param_array)
-multiVariableQuery($query) 
+multiVariableQuery($query)
 debugOC($position, $array)
-</code>
+```
 
 Podstawową metodą jest paramQuery() oraz multiVariableQuery()
 Pierwsza wymaga tablicy ze zmiennymi, gdzie każda zmienna musi mieć klucz, wartość i typ danych. Druga przyjmuje dowolną ilość zwykłych zmiennych.
 
 * paramQuery()
-<code>
+
+```php
 paramQuery($query, $param_array)
-</code>
+```
 
 $query - zapytanie
 $param_array - parametry zapytania zawierające klucz, wartość i typ danych.
 
-przykład: 
-<code>
+przykład:
 
+```php
 // zapytanie
 $query = "SELECT `costam` FROM `tabelka` WHERE `userID` =:user_id and cache_name =:cache_name";
 
 // tablica z parametrami zapytania oraz typem danych
 $param_array = array (
 	user_id' => array(
-		'value' => 1456, 
+		'value' => 1456,
         'data_type' => 'integer',
     ),
 	cache_name' => array(
-		'value' => 'Skrzynka przykladowa', 
+		'value' => 'Skrzynka przykladowa',
         'data_type' => 'string',
     ),
 );
@@ -95,55 +96,54 @@ $result = $dbConWpt->dbResultFetch();
 
 // niszczymy obiekt (zwalniamy pamięć)
 unset($dbConWpt)
+```
 
-</code>
-
-w odpowiedzi ($result) otrzymamy tablicę (array). zawierającą pierwszy wiersz z wyników zapytania, w postaci tablicy. 
+w odpowiedzi ($result) otrzymamy tablicę (array). zawierającą pierwszy wiersz z wyników zapytania, w postaci tablicy.
 Jeśli chcemy otrzymać od razu tablicę z wszystkimi wierszami (pełną odpowiedź) zamiast $dbConWpt->dbResultFetch(); używamy $dbConWpt->dbResultFetchAll();
 
-<code>
+```php
 $result = $dbConWpt->dbResultFetchAll();
-</code>
+```
 
 przykład zwracanej tablicy $dbConWpt->dbResultFetch()
-<code>
+
+```
 Array
    (
      [=> 12
-   )   
-</code>
+   )
+```
 
 przykład zwracanej tablicy $dbConWpt->dbResultFetchAll:
-<code>
+
+```
  Array (
    [0](costam]) => Array (
                  [=> 12
          )
    [1](something]) => Array (
              	 [=> 20
-         )   
+         )
    [2](something]) => Array (
              	 [=> 23
-         )   	
+         )
    [3](something]) => Array (
              	 [=> 3
-         )  		 
+         )
 )
-</code>
-
-
+```
 
 * multiVariableQuery()
 
-<code>
+```
 multiVariableQuery($query, $param1, param2 ... param_n)
-</code>
+```
 
 Zapytanie musi posiadać reprezentację zmiennych w postaci kolejnych liczb naturalnych (integer).
 
 Przykład:
 
-<code>
+```
 // zapytanie
 $query: 'SELECT something FROM tabele WHERE field1=:1 AND field2:2'
 
@@ -165,25 +165,24 @@ while ($row = $dbConWpt->dbResultFetch()) {
 
 // niszczymy obiekt (zwalniamy pamięć)
 unset($dbConWpt)
-
-</code>
-
+```
 
 ## Przykłady
 
 Zbudujmy pierwszą prostą stronę w kodzie OC PL która nie będzie wymagała aby user był zalogowany i pobierze dane z bazy i wyświetli ją w html.
 
 Przykład pliku *example.php*:
-<code>
-<?php 
+
+```php
+<?php
 	//prepare the templates and include all neccessary
 	require_once('./lib/common.inc.php');
-	
+
 	//Preprocessing
 	if ($error == false)
 	{
-	
-	// wskazanie pliku z kodem html ktory jest w tpl/stdstyle/ 
+
+	// wskazanie pliku z kodem html ktory jest w tpl/stdstyle/
 		$tplname = 'example';
 
 		// zmienna zdefniowana
@@ -191,7 +190,7 @@ Przykład pliku *example.php*:
 
                 // pobieramy dane z bazy
                 $rs = sql("SELECT `caches`.`name`,`user`.`username` FROM `caches`,`user`
- 
+
                             WHERE `caches`.`user_id` = `user`.`user_id` AND
                                   `caches`.`wp_oc`='&1'",$cache_wp);
 
@@ -201,23 +200,21 @@ Przykład pliku *example.php*:
 		tpl_set_var("wp_oc",$cache_wp);
 		tpl_set_var("owner",$record['username'](something]));
 		tpl_set_var("cachename",$record[mysql_free_result($rs);
-	}	
-	
+	}
+
 	// budujemy kod html ktory zostaje wsylany do przegladraki
 	tpl_BuildTemplate();
 ?>
-</code>
+```
 
 Następnie tworzymy plik *tpl/stdstyle/example.tpl.php* w którym znajduje kod html i wyświetlane wyniki kodu php  :
 
-<code>
+```html
 <div class="content2-pagetitle">
 
 <img src="tpl/stdstyle/images/blue/cache.png" class="icon32" alt="geocache" title="geocache" align="middle" />
 
 Geocache
-
-</div>
 
 <div class="searchdiv">
 
@@ -231,16 +228,16 @@ Geocache
 
 </br>
 </div>
-</code>
+```
 
 Wystarczy teraz napisać  w przeglądarce http://ocpl-devel/example.php i zobaczymy
 wynik naszego kodu która jest dostępna dla niezalogowanego usera. Jeśli chcemy aby kod był dostepny tylko dla zalogowanego usera nasz example.php wyglada:
 
-<code>
-<?php 
+```php
+<?php
 	//prepare the templates and include all neccessary
 	require_once('./lib/common.inc.php');
-	
+
 	//Preprocessing
 	if ($error == false)
 	{
@@ -253,8 +250,8 @@ wynik naszego kodu która jest dostępna dla niezalogowanego usera. Jeśli chcem
 		}
 		else
 		{
-         
-        	// wskazanie pliku z kodem html ktory jest w tpl/stdstyle/ 
+
+        	// wskazanie pliku z kodem html ktory jest w tpl/stdstyle/
 		$tplname = 'example';
 
 		// zmienna zdefniowana
@@ -262,7 +259,7 @@ wynik naszego kodu która jest dostępna dla niezalogowanego usera. Jeśli chcem
 
                 // pobieramy dane z bazy
                 $rs = sql("SELECT `caches`.`name`,`user`.`username` FROM `caches`,`user`
- 
+
                             WHERE `caches`.`user_id` = `user`.`user_id` AND
                                   `caches`.`wp_oc`='&1'",$cache_wp);
 
@@ -272,22 +269,23 @@ wynik naszego kodu która jest dostępna dla niezalogowanego usera. Jeśli chcem
 		tpl_set_var("wp_oc",$cache_wp);
 		tpl_set_var("owner",$record['username']('name']);));
 		tpl_set_var("cachename",$record['name']);
-	       
+
              mysql_free_result($rs);
 	 }
 
-       }	
-	
+       }
+
 	// budujemy kod html ktory zostaje wsylany do przegladraki
 	tpl_BuildTemplate();
 ?>
-</code>
+```
 
 Plik **tpl/stdstyle/example.tpl.php** nie zmienia się. Traz aby naszą przykładową stronę zobaczyć użytkownik musi być zalogowan w przeciwnym razie zostanie przekierowany na stronę do logowania.
 
 Jeśli chcesz umieścić javascript w kodzie to umieszczamy go na początku pliku **example.tpl.php** :
 
-<code><script type="text/javascript">
+```
+<script type="text/javascript">
 
 zawartość javascript ....
 
@@ -295,21 +293,22 @@ zawartość javascript ....
 
 zawartość kod html ...
 
-</code>
+```
 
 Kod OC PL nie używa np smarty systemu (choć pewnie byłoby to fajne wdrożyć - czesc kodu mobile korzysta z smarty) używamy prostej formy wielojęzykowych opisów. Pliki z tłumaczeniami znajdują się w katalogu **/lib/languages/** Aby Twój kod był widziany dla kogoś kto wybierze interfejs w języku angielskim robisz wpisy w pliku **/lib/languages/pl** i **/lib/languages/en**. Składnia jest prosta:
 
 **zdanie_użyte_w_kodzie Tłumaczenie**
 
-w kodzie html zdania które są w różnych językach używamy w postaci: 
+w kodzie html zdania które są w różnych językach używamy w postaci:
 
-{{zdanie_uzyte_w_kodzie}} 
+{{zdanie_uzyte_w_kodzie}}
 
 proszę zwrócić uwagę że zmienne z kodu php są umieszczane w pojedynczych nawiasach {} w odróżnieniu do tłumaczeń {{}}
 
 np zawartość pliku **example.tpl.php** wygląda wtedy
 
-<code><div class="content2-pagetitle">
+```
+<div class="content2-pagetitle">
 
 <img src="tpl/stdstyle/images/blue/cache.png" class="icon32" alt="geocache" title="geocache" align="middle" />
 
@@ -329,11 +328,11 @@ Geocache
 
 </br>
 </div>
-</code>
+```
 
 gdzie zmienne "name_cache", "name_wp", "owner_cache" muszą znaleźć się w plikach językowych **pl** i **en**
 
-Jeśli używamy tłumaczeń w kodzie php wtedy używamy składni 
+Jeśli używamy tłumaczeń w kodzie php wtedy używamy składni
 
 **tr('zdanie_do_tłumaczenie')**
 

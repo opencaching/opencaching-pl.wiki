@@ -1,10 +1,6 @@
-﻿#summary How to install and use our VM.
+﻿**UWAGA:** Ten dokument został automatycznie przekonwertowany podczas migracji
+*Google Code -> GitHub* i może zawierać błędne formatowanie.
 
-Autor: rygielski@mimuw.edu.pl
-
-**Spis treści**
-
-<wiki:toc max_depth="3" />
 
 # Jak uruchomić serwer OC na własnym komputerze
 
@@ -45,7 +41,7 @@ Przygotuj wymagane rzeczy:
   - Jeśli nie chcesz naszej wirtualnej maszyny i wolisz postawić serwer OC na własnej maszynie, to [ten dokument](vm_making_of) może być przydatny.
   - Jeśli masz problem z rozpakowaniem formatu 7z, pobierz program [7-Zip](http://www.7-zip.org/).
   - Jeśli korzystasz z VirtualBoxa (zamiast VMware), przed uruchmieniem ustaw w System/Processor "Enable PAE/NX", jeśli masz problem z siecią, to możesz też spróbować w Network zmienić tryb NAT na Bridged.
-  
+
 ### Krok 2.
 
 Otwórz pobraną maszynę w VMware Playerze. Zaloguj się jako `user`, hasło `ubuntu`.

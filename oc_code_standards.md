@@ -1,3 +1,7 @@
+**UWAGA:** Ten dokument został automatycznie przekonwertowany podczas migracji
+*Google Code -> GitHub* i może zawierać błędne formatowanie.
+
+
 # coding rules (code format, commits)
 
 ## code formatting
@@ -7,8 +11,8 @@ note: always use 4 spaces instead tab.
 
 ## database structure changes - sql alters
 
-When you perform changes on database structure, please attach file witch sql code in directory sqlAlters (https://code.google.com/p/opencaching-pl/source/browse/#svn%2Ftrunk%2FsqlAlters). 
-File have to be named witch date and description, example: 2014-05-24_NewCacheLog.sql. 
+When you perform changes on database structure, please attach file witch sql code in directory sqlAlters (https://code.google.com/p/opencaching-pl/source/browse/#svn%2Ftrunk%2FsqlAlters).
+File have to be named witch date and description, example: 2014-05-24_NewCacheLog.sql.
 For now, changes in db on production server have to be done manually by their admins. (In future we will implement automatic db update, based on .sql files in this directory).
 
 Follow example in 1970-01-01_ExampleSqlAlter.sql

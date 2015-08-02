@@ -1,10 +1,13 @@
- = Jak uruchomić kod OC na własnym środowisku deweloperskim pod Windows =
+**UWAGA:** Ten dokument został automatycznie przekonwertowany podczas migracji
+*Google Code -> GitHub* i może zawierać błędne formatowanie.
+
+# Jak uruchomić kod OC na własnym środowisku deweloperskim pod Windows
 
 Autor: Łza (wloczynutka)
 
 Uruchomienie kodu Bez użycia maszyny wirtualnej (kod leży na windowsowym serwerze, np xampp, zendCE)
 
-Dla tych którzy mają alergię na "czarnego" podaję testowaną właśnie przezemnie metodę uruchomienia kodu 
+Dla tych którzy mają alergię na "czarnego" podaję testowaną właśnie przezemnie metodę uruchomienia kodu
 OC bez użycia VM. Zalety:
   - Do wszystkiego jest dostęp "z myszki" i nie trzeba godzinami wklepywać komend w shellu.
   - Nie zajmujemy pamięci i procesora olbrzymim obrazem VM. (wszystko działa szybciej)
@@ -33,7 +36,7 @@ Tworzymy nowy folder w xampowym httdocs, klikamy na nim prawym myszy, wybieramy 
 
 ### krok 2
 
-Pobieramy i instalujemy rozszerzenie apc 
+Pobieramy i instalujemy rozszerzenie apc
 wystarczy pobrać bibliotkę odpowiednią dla Twojej wersji php. np stąd: http://dev.freshsite.pl/php-accelerators/apc.html
 (dla xampp 1-8-1 jest to http://mazicr.wordpress.com/2012/12/28/installing-apc-for-xampp-1-8-1-windows/).
 
@@ -45,25 +48,25 @@ extension=php_apc.dll
 ### krok 3
 
 W php.ini włączamy (przez odkomentowanie odpowiednich linijek) rozszerzenie tidy
-extension=php_tidy.dll 
+extension=php_tidy.dll
 (upewniamy się czy php w katalogu xampp\php\ext jest tidy.dll, jeśli nie to ssamy z internetu)
 
 
 ### krok 4
 
-W php.ini włączamy (przez odkomentowanie odpowiednich linijek) xdebuga - przyda się. 
+W php.ini włączamy (przez odkomentowanie odpowiednich linijek) xdebuga - przyda się.
 W xampp xdebug jest dołączony standardowo, wystarczy go włączyć:
 ```
 zend_extension = "C:\xampp\php\ext\php_xdebug.dll"
 xdebug.remote_enable = 1
 xdebug.remote_handler = "dbgp"
 xdebug.remote_host = "127.0.0.1"
-xdebug.remote_port=9000 
+xdebug.remote_port=9000
 ```
 
 ### krok 5
 
-W php.ini ustawiamy 
+W php.ini ustawiamy
 short_open_tag=on
 
 
@@ -76,11 +79,11 @@ tu jest fajnie wytłumaczone jak to zrobić krok po kroku: http://sawmac.com/xam
 ### krok 7
 
 Przenosimy z VM kopię katalogu ocpl-dynamic-files gdzieś w dostępne miejsce, najlepiej do katalogu z kodem. Od razu ustawiamy katalog ten w tortoiseSVN jako ignorowany, żeby się nie commitował i nie śmiecił na produkcji
-Jeśli nie masz VM, napisz do rt[- prześlemy. 
+Jeśli nie masz VM, napisz do rt[- prześlemy.
 
 ### krok 8
 
-Trzeba bardzo starannie przekonfigurować settings.inc.php (to jest plik, który nie podlega commitowaniu) szczególnie zwróć uwagę, żeby: 
+Trzeba bardzo starannie przekonfigurować settings.inc.php (to jest plik, który nie podlega commitowaniu) szczególnie zwróć uwagę, żeby:
   - adresy wskazywały na Twojego vhosta,
   - wpisać poprawne dane Twojego serwera MySQL (serwer, login, haslo, nazwa bazy). dla środowiska windows zalecane jest wpisanie ip zamiast nazwy domeny ('127.0.0.1' zamiast 'localhost') (przy kofiguracji adresu serwera bazy danych) znacznie przyśpieszy działanie bazy. (związane z wyszukiwaniem w DNS)
   - $dynbasepath wskazywało na katalog ocpl-dynamic-files. Jeśli przeniosłeś go do katalogu z kodem linijka powinna wyglądać tak: $dynbasepat = __DIR__.'/../ocpl-dynamic-files/';
@@ -89,7 +92,7 @@ Trzeba bardzo starannie przekonfigurować settings.inc.php (to jest plik, który
 ### krok 9
 
 Wyeksportować z VM i zaimportować kopię bazy (np przez phpmyadmina). Jeśli nie masz VM - patrz krok 7.
-Uwaga na rozmiar pliku i limity czasu wykonywania / przesyłanego pliku ustwione w php.ini. Może być konieczna ich zmiana, phpmyadmin wyświetla odpowienide sugestie. 
+Uwaga na rozmiar pliku i limity czasu wykonywania / przesyłanego pliku ustwione w php.ini. Może być konieczna ich zmiana, phpmyadmin wyświetla odpowienide sugestie.
 
 Być może najszybszym, choć nie za bardzo wygodnym sposobem importu plików jest import zrzutu bazy z konsoli windowsowej:
 ```
@@ -97,11 +100,11 @@ c:\>cd c:\xampp\mysql\bin
 c:\>mysql.exe -u root --password
 mysql> CREATE DATABASE ocpl
 mysql> USE ocpl
-mysql>source filename.sql;   
+mysql>source filename.sql;
  }}}
 ### krok 10
 
-C:\xampp\mysql\bin\my.ini na samym końcu sekcji [mysqld](małpka]opencaching.pl) dodajemy: 
+C:\xampp\mysql\bin\my.ini na samym końcu sekcji [mysqld](małpka]opencaching.pl) dodajemy:
 lower_case_table_names=2
 
 

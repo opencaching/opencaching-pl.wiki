@@ -1,4 +1,4 @@
-﻿  * [Strona startowa](http://code.google.com/p/opencaching-pl/)
+﻿  * [Strona startowa](https://github.com/opencaching/opencaching-pl/wiki/Main)
   - Maszyna wirtualna (OCPL-DEVEL)
     - [Instalacja i używanie](vm_installation_and_usage)
     - [Sposoby edycji zdalnej z Windowsa](vm_windows)
@@ -11,4 +11,4 @@
     - [Code standards](oc_code_standards)
     - [Jak wysyłać nam swoje zmiany](devel_sending_changes)
     - [Wprowadzenie do kodu OCPL](WprowadzenieDoKoduOPL)
-    - [[To Do List|Lista rzeczy do zrobienia w kodzie OCPL]]
+    - [Lista rzeczy do zrobienia w kodzie OCPL](To Do List)
