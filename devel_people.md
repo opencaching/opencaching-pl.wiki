@@ -26,6 +26,12 @@ TODO
 
 ### [wrygiel](https://github.com/wrygiel/)
 
+My duties:
+
 * Component owner: OKAPI.
 * Set up and maintain repository automation scripts.
-* In case of emergency: Find bottlenecks to optimize.
+* In case of emergency, find bottlenecks to optimize.
+* Share some basic Linux knowledge.
+
+In general, I *do not* take part in the development of the rest of the OCPL
+code. I am primarilly responsible for OKAPI and some build automation scripts.
