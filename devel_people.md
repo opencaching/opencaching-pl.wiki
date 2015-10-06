@@ -24,7 +24,7 @@ TODO
 
 ## Committers and their duties
 
-### [wrygiel](https://github.com/wrygiel/)
+### [wrygiel](https://github.com/wrygiel/) (last updated: 2015)
 
 My duties:
 
