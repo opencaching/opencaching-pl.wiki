@@ -35,3 +35,11 @@ My duties:
 
 In general, I *do not* take part in the development of the rest of the OCPL
 code. I am primarilly responsible for OKAPI and some build automation scripts.
+
+### [wloczynutka](https://github.com/wloczynutka) (last updated: 2015)
+
+My duties:
+
+Develop and maintenace core opencaching code, especially:
+* powerTrail module
+* medals module
