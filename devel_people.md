@@ -43,3 +43,8 @@ My duties:
 Develop and maintenace core opencaching code, especially:
 * powerTrail module
 * medals module
+
+### [kojoty] (last updated: 2015)
+
+My duties:
+* Develop and maintenance OCPL code
