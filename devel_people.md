@@ -36,7 +36,7 @@ My duties:
 In general, I *do not* take part in the development of the rest of the OCPL
 code. I am primarilly responsible for OKAPI and some build automation scripts.
 
-### [wloczynutka](https://github.com/wloczynutka) (last updated: 2015)
+### [wloczynutka (Łza)](https://github.com/wloczynutka) (last updated: 2015)
 
 My duties:
 
