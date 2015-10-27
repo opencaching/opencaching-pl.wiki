@@ -77,7 +77,7 @@ vi /srv/ocpl/lib/settings.inc.php
 sudo vi /etc/apache2/sites-available/default
 
 # I put something like this inside:
-<VirtualHost **:80>
+<VirtualHost *:80>
         DocumentRoot /srv/ocpl
         Options -Indexes
 
@@ -104,7 +104,7 @@ sudo a2enmod rewrite              # this mod is required, it wasn't enabled by d
 sudo service apache2 restart
 mysql -uroot -ptoor
 create database ocpl default character set utf8 collate utf8_general_ci;
-grant all on ocpl.** to user@localhost identified by 'ubuntu';
+grant all on ocpl.* to user@localhost identified by 'ubuntu';
 
 # Loaded a sample database. It is based on the original production DB, but
 # with all private data removed. Also, the number of logs was reduced.
@@ -141,7 +141,7 @@ sudo apt-get install alpine
 
 crontab -e    # as user 'user'
 # I added the following line:
-**/5  **  **   **   **   wget -O - -q -t 1 http://localhost/okapi/cron5
+*/5  *  *   *   *   wget -O - -q -t 1 http://localhost/okapi/cron5
 
 # Some developers said they need this. I set the password to 'phpmyadmin'
 # database to 'toor'. You should login via your usual credentials
@@ -170,11 +170,11 @@ sudo apt-get install php5-tidy
 ```
 # Installed more entries in the `user`'s crontab. Currently crontab looks like this:
 
-**/30 **  **   **   **   wget -O - -q http://localhost/tpl/stdstyle/etc/write_newcaches.inc.php
-**/55 **  **   **   **   wget -O - -q http://localhost/tpl/stdstyle/etc/write_newblogs.inc.php
-**/14 **  **   **   **   wget -O - -q http://localhost/tpl/stdstyle/etc/write_onlusers.inc.php
-**/5  **  **   **   **   wget -O - -q http://localhost/tpl/stdstyle/etc/write_totalstats.inc.php
-**/5  **  **   **   **   wget -O - -q -t 1 http://localhost/okapi/cron5
+*/30 *  *   *   *   wget -O - -q http://localhost/tpl/stdstyle/etc/write_newcaches.inc.php
+*/55 *  *   *   *   wget -O - -q http://localhost/tpl/stdstyle/etc/write_newblogs.inc.php
+*/14 *  *   *   *   wget -O - -q http://localhost/tpl/stdstyle/etc/write_onlusers.inc.php
+*/5  *  *   *   *   wget -O - -q http://localhost/tpl/stdstyle/etc/write_totalstats.inc.php
+*/5  *  *   *   *   wget -O - -q -t 1 http://localhost/okapi/cron5
 
 # I want to make maps v3 work. I will have to compile the mapper.fcgi file in order to
 # achieve that. (EDIT 2014: mapper.fcgi is no longer used in maps v3,
@@ -281,7 +281,7 @@ sudo dpkg-reconfigure locales
 
 sudo apt-get install secure-delete # for wiping swap partition
 
-# Changed all http://192.168.**.**/ occurances in the settings.inc.php file to http://local.opencaching.pl/.
+# Changed all http://192.168.*.*/ occurances in the settings.inc.php file to http://local.opencaching.pl/.
 
 # Got rid of a warning displayed on VM start (see [here](http://finster.co.uk/2010/11/16/virtualbox-piix4_smbus-error/)).
 # Added "blacklist i2c_piix4" to /etc/modprobe.d/blacklist.conf file. And then:
@@ -296,7 +296,7 @@ sudo vi mobile
 
 # I did put the following inside "mobile" file:
 
-<VirtualHost **:80>
+<VirtualHost *:80>
         ServerName m.ocpl-devel
         ServerAlias local.m.opencaching.pl
 
@@ -357,7 +357,7 @@ These notes are just for myself (because I guess no one else would want to publi
   1. windows: shrink the virtual disk
     - If you use VMware (much better shrinking): `vmware-vdiskmanager.exe -k ocpl-devel.vmdk`
     - If you use VirtualBox: `vboxmanage.exe clonehd ocpl-devel.vmdk ocpl-devel-new.vmdk`, then replace the original one with the new one.
-  1. windows: remove garbage from ocpl-devel directory, only `ocpl-devel.vm**` files should stay.
+  1. windows: remove garbage from ocpl-devel directory, only `ocpl-devel.vm*` files should stay.
   1. windows: compress the ocpl-devel folder with 7-Zip, upload to ocpl
   1. windows: generate a short url (for the stats!) for http://opencaching.pl/download/ocpl-devel-r<N+1>.7z (http://goo.gl/)
   1. windows: publish the new version of the machine on the vm_installation_and_usage wiki page.
