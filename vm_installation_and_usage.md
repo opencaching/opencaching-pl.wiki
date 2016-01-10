@@ -16,7 +16,8 @@ If you're reading this in English then we assume you know what to do (we will be
   - Update the [hosts file](http://en.wikipedia.org/wiki/Hosts_(file)#Location_in_the_file_system) on your **host** (!) machine - bind your guest's IP address (the one from `ifconfig`) to `local.opencaching.pl` and `local.m.opencaching.pl` domains.
   - Once you have the web running, you can login as any user by using password `haslo`.
   - Update the code to the latest version using:
-    - `svn up` (in `/srv/ocpl` directory)
+    -  Install git `sudo apt-get install git`
+    -  Run `git clone https://github.com/opencaching/opencaching-pl.git` (in `/srv/ocpl` directory)
     - `http://local.opencaching.pl/okapi/update` (just visit it in your host's browser)
     - `http://local.opencaching.pl/okapi/devel/dbstruct?compare_to=http://opencaching.pl/okapi/devel/dbstruct` (apply this diff to your VM's MySQL database).
     - You **may** be required to do some additional steps from time to time (e.g. install a missing dependency). Some of these dependencies might be present on our "VM TODO" list [here](vm_requests) (in Polish).
