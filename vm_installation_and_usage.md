@@ -17,7 +17,8 @@ If you're reading this in English then we assume you know what to do (we will be
   - Once you have the web running, you can login as any user by using password `haslo`.
   - Update the code to the latest version using:
     -  Install git `sudo apt-get install git`
-    -  Run `git clone https://github.com/opencaching/opencaching-pl.git` (in `/srv/ocpl` directory)
+    -  Run one time `git clone https://github.com/opencaching/opencaching-pl.git` (in `/srv/ocpl` directory)
+    -  For periodically updates run `git pull` also in `/srv/ocpl` directory 
     - `http://local.opencaching.pl/okapi/update` (just visit it in your host's browser)
     - `http://local.opencaching.pl/okapi/devel/dbstruct?compare_to=http://opencaching.pl/okapi/devel/dbstruct` (apply this diff to your VM's MySQL database).
     - You **may** be required to do some additional steps from time to time (e.g. install a missing dependency). Some of these dependencies might be present on our "VM TODO" list [here](vm_requests) (in Polish).
