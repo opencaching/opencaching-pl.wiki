@@ -3,6 +3,8 @@
 
 # Jak uruchomić kod OC na własnym środowisku deweloperskim pod Windows
 
+**UWAGA. Ta instrukcja może być nieaktualna.**
+
 Autor: Łza (wloczynutka)
 
 Uruchomienie kodu Bez użycia maszyny wirtualnej (kod leży na windowsowym serwerze, np xampp, zendCE)
@@ -26,12 +28,12 @@ Opis dotyczy uruchomienia kodu w środowisku xampp dla windows, ale podobne krok
 
 ### krok 0
 
-Instalujemy xampp i TortoiseSVN
+Instalujemy xampp i TortoiseGit
 
 
 ### krok 1
 
-Tworzymy nowy folder w xampowym httdocs, klikamy na nim prawym myszy, wybieramy 'SVN checkout' i wklejamy adres repozytorium OC (https://opencaching-pl.googlecode.com/svn/trunk/) pobierze się cały aktualny kod.
+Tworzymy nowy folder w xampowym httdocs, klikamy na nim prawym myszy, wybieramy 'Git clone' i wklejamy adres repozytorium OC pobierze się cały aktualny kod.
 
 
 ### krok 2
@@ -78,7 +80,7 @@ tu jest fajnie wytłumaczone jak to zrobić krok po kroku: http://sawmac.com/xam
 
 ### krok 7
 
-Przenosimy z VM kopię katalogu ocpl-dynamic-files gdzieś w dostępne miejsce, najlepiej do katalogu z kodem. Od razu ustawiamy katalog ten w tortoiseSVN jako ignorowany, żeby się nie commitował i nie śmiecił na produkcji
+Przenosimy z VM kopię katalogu ocpl-dynamic-files gdzieś w dostępne miejsce, najlepiej do katalogu z kodem. Od razu ustawiamy katalog ten w tortoiseGit jako ignorowany, żeby się nie commitował i nie śmiecił na produkcji
 Jeśli nie masz VM, napisz do rt[- prześlemy.
 
 ### krok 8

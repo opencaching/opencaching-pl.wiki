@@ -230,7 +230,7 @@ Geocache
 </div>
 ```
 
-Wystarczy teraz napisać  w przeglądarce http://ocpl-devel/example.php i zobaczymy
+Wystarczy teraz napisać  w przeglądarce http://local.opencaching.pl/example.php i zobaczymy
 wynik naszego kodu która jest dostępna dla niezalogowanego usera. Jeśli chcemy aby kod był dostepny tylko dla zalogowanego usera nasz example.php wyglada:
 
 ```php
