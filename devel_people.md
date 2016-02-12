@@ -29,7 +29,6 @@ Users with administrative rights (root) on an OC node
 
 **OCRO** (http://www.opencaching.ro)
 * [andrixnet](https://github.com/andrixnet)
-TODO
 
 
 ## Committers and their duties
