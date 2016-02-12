@@ -19,6 +19,16 @@ Users with permissions to add new users and change their permissions:
 
 ## Server admins
 
+Users with administrative rights (root) on an OC node
+
+OCPL (http://opencaching.pl)
+* TODO
+
+OCNL (http://www.opencaching.nl)
+* [harrieklomp](https://github.com/harrieklomp)
+
+OCRO (http://www.opencaching.ro)
+* [andrixnet](https://github.com/andrixnet)
 TODO
 
 
