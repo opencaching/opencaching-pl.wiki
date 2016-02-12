@@ -1,26 +1,23 @@
-**UWAGA:** Ten dokument został automatycznie przekonwertowany podczas migracji
-*Google Code -> GitHub* i może zawierać błędne formatowanie.
+# The list of things to be added in future versions of the VM
 
-
-# Lista rzeczy do dodania w następnej wersji VM
-
-**Drobna uwaga :) Wypuszczenie nowej wersji maszyny wirtualnej to trochę pracy
-i generalnie nikomu się tego robić nie chce. Dlatego ta lista może tu leżeć
-naprawdę długo, aż do momentu kiedy NAPRAWDĘ trzeba to zrobić.**
+** A small note :) The release of a new version of the virtual machine is a little work
+and generally anyone to do this did not want. Therefore, this list may lie here
+really long time, until you REALLY need to do. **
 
 ----
 
-Listę rzeczy dodanych w poprzednich wersjach znajdziesz w [tutaj](vm_making_of).
+The list of things added in previous versions can be found [here] (vm_making_of).
 
-## Do zrobienia w wersji 7
+## TODO (version 7)
+   - Compare cronjobs with production nodes?.
+   - Enable the display of errors in the php.ini?
+   - MySQL database: add full data from the table nuts_layer?
+   - You might want to refresh your general entire database, because the data are quite old.
+     * remove private data
+     * update database structure to latest
 
-  - Porównać cronjoby z produkcją.
-
-  - włączyć wyświetlanie błędów w php.ini?
-
-  - Baza MySQL: dodac pełne dane z tabelki nuts_layer?
-
-  - Być może warto odświeżyć ogólnie całą bazę, bo dane są dość stare. Tzn.
-    zgrać ją na nowo i usunąć z niej wszelkie prywatne dane. Uwaga, jest bardzo
-    dużo prywatnych danych, w najróżniejszych tabelach bazy! Baza w OCPL-DEVEL
-    jest wprawdzie mocno stara, ale bezpieczna.
+## TODO (version unspecified)
+   - up to date solutions for the following in both development and production environments : 
+   - documenting and executing mechanism to convert and import/update NATURA 2000 data directly from official source
+   - documenting and executing mechanism to convert and import/update NUTS_LAYER data directly from official source
+   - documenting and executing mechanism to convert and deploy resource files (ie attribute icons from SVG to PNG)
