@@ -439,5 +439,5 @@ These notes are just for myself (because I guess no one else would want to publi
   1. ocpl: `7zr a ocpl-devel-r<N+1>.7z ocpl-devel`
   1. ocpl: `sudo mv ocpl-devel-r<N+1>.7z /var/www/ocpl-data/download`
   1. windows: remove `ocpl-devel<N>` (no longer necessary).
-  1. windows: generate a short url (for the stats!) for http://opencaching.pl/download/ocpl-devel-r<N+1>.7z (http://goo.gl/)
+  1. windows: generate a short url (for the stats!) for `http://opencaching.pl/download/ocpl-devel-r<N+1>.7z` (http://goo.gl/)
   1. windows: publish the new version of the machine on the vm_installation_and_usage wiki page.
