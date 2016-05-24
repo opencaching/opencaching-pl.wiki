@@ -12,7 +12,7 @@ be brief).
 - **Get the VM image**: The link can be found below ("Krok 1" chapter, in
   Polish). This VM will never be exactly up-to-date, but it should allow you to
   work on most of the OC modules.
-  
+
 - **Passwords**:
 
   - **Shell:** username: `user`, password: `ubuntu`.
@@ -28,9 +28,9 @@ be brief).
   - Update the [hosts file](http://en.wikipedia.org/wiki/Hosts_(file)#Location_in_the_file_system)
     on your **host** (!) machine - bind your guest's IP address (the one from
     `ifconfig`) to `local.opencaching.pl` and `local.m.opencaching.pl` domains.
-    
+
   - Update the code and database to their latest versions:
-  
+
     - `git pull` in `/srv/ocpl` directory,
     - `http://local.opencaching.pl/okapi/update` (just visit it in your host's
       browser),
@@ -40,9 +40,9 @@ be brief).
       (e.g. install a missing dependency). Some of these dependencies might be
       list on our "VM TODO" list [here](vm_requests) (in Polish). Contact RT
       in case of problems.
-      
+
   - If you intend to push your changes to the server:
-  
+
     - Remember to update the code periodically (see above).
     - You may want to switch tracked repo url to your fork, or to SSH protocol.
     - Be aware that all the stuff you push to **master** branch goes online on
@@ -65,8 +65,8 @@ Przygotuj wymagane rzeczy:
  * Ściągnij i zainstaluj [VMware Player](http://www.vmware.com/products/player/)
    (lub inny podobny program, np. [VirtualBox](https://www.virtualbox.org/)),
  * Pobierz najnowszą wersję przygotowanego przez nas obrazu serwera:
-   - [OCPL-DEVEL Virtual Machine, version 7](http://opencaching.pl/download/ocpl-devel-r7.7z) (VMware, 7z,
-     1,3 GB),
+   - [OCPL-DEVEL Virtual Machine, version 7](http://goo.gl/gsBpyj) (VMware, 7z,
+     1.22 GB),
  * Jeśli nie chcesz naszej wirtualnej maszyny i wolisz postawić serwer OC na
    własnej maszynie, to [ten dokument](vm_making_of) może być przydatny.
  * Jeśli masz problem z rozpakowaniem formatu 7z, pobierz program [7-Zip]
@@ -134,14 +134,14 @@ W razie problemów, napisz do nas (rt@opencaching.pl).
   - W wielu przypadkach praca z konsolą nie jest potrzebna. Jeśli nie
     przepadasz za Linuksem, to praktycznie każdą czynność możesz wykonać
     [zdalnie z Windowsa](vm_windows), a ten dział możesz pominąć.
-    
+
   - Jeśli łączysz się z Windowsa, użyj [PuTTy]
     (http://www.chiark.greenend.org.uk/~sgtatham/putty/download.html). W polu
     "Host Name" wpisz adres IP maszyny. Skocz do zakładki "Translation", w polu
     "Remote character set" wybierz "UTF-8". Wróć do zakładki "Session", w polu
     pod "Saved Sessions" wpisz "ocpl-devel" i kliknij "Save". Potem możesz już
     szybko łączyć się klikając dwukrotnie "ocpl-devel".
-    
+
   - W PuTTy użyj środkowego klawisza myszy do kopiowania zaznaczonego tekstu,
     prawego do wklejania.
 
@@ -151,20 +151,20 @@ W razie problemów, napisz do nas (rt@opencaching.pl).
   - Z bazy zostały usunięte wszystkie prywatne dane użytkowników. Możesz się
     zalogować jako dowolny użytkownik, ale masz dostęp tylko do jego
     publicznych danych.
-    
+
   - Baza była wzorowana na starym dumpie danych, więc nazwy użytkowników (oraz
     wszelkie inne pozostałe dane) nie będą aktualne. Nie dziw się więc, że w
     bazie nie ma któregoś Twojego kesza itp. To są dane tylko i wyłącznie
     testowe.
-    
+
   - Z bazy zostało usuniętych wiele danych, m.in. w celu ograniczenia jej
     wielkości. Pierwszą rzeczą, którą zauważysz to braki w znalezionych
     skrzynkach (lub, inaczej mówiąc, wpisach do logów). Jedynie co trzydziesty
     wpis do logu znajduje się w bazie.
-    
+
   - Możesz uzyskać bardziej aktualną (i mniej okrojoną) wersję bazy kontaktując
     się z RT.
-    
+
   - Maszyna posiada zainstalowanego **phpmyadmin**-a
     (`http://local.opencaching.pl/phpmyadmin/`). Logowanie, jak wyżej
     (`user`/`ubuntu`).
@@ -174,11 +174,11 @@ W razie problemów, napisz do nas (rt@opencaching.pl).
 
   - Kod OC leży w `/srv/ocpl`. Możesz go edytować przez konsolę lub zdalnie, z
     poziomu hosta). Zobacz też [Sposoby edycji zdalnej z Windowsa](vm_windows).
-    
+
   - Sprawdzaj co jakiś czas maile wysyłane do użytkownika `user`. Pojawiają się
     w nich komunikaty i informacje o błędach. Wpisz `alpine` aby uruchomić
     klienta poczty.
-    
+
   - Jeśli dostajesz "Error 500", to zajrzyj do logów Apache (np. komendą
     `tail /var/log/apache2/error.log`). Ostatnia linia w tym logu powie Ci co
     źle robisz.
