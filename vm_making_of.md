@@ -19,6 +19,7 @@ So, this might be considered as an unofficial **installation guide**.
 
 ## Steps
 
+
 ### Version 1 (2012)
 
     # First, I downloaded VMware Ubuntu image from:
@@ -118,9 +119,11 @@ So, this might be considered as an unofficial **installation guide**.
 
 **Important:** You will probably need to go though all the steps up to the **highest** version before you will be able to run **current** version of OCPL code from SVN. For example, since ~August 2012 OCPL requires PHP's APC module which was added to our VM in version 5.
 
+
 ### Version 2 (2012)
 
 Version 2 (349 MB, md5: 89d432fffb584df02705ac6027e3771f) was **reverted**. Version 3 is **based on version 1** instead.
+
 
 ### Version 3 (2012)
 
@@ -156,6 +159,7 @@ Version 2 (349 MB, md5: 89d432fffb584df02705ac6027e3771f) was **reverted**. Vers
     # next version it will be replaced with the one in repository (`trunk/docs/vm/shrink_and_prepare.sh`).
     
     # (published version 3 at this point - 428 MB, md5: 5d2dcf49826f11cf434ed40b53c0fbce)
+
 
 ### Version 4 (2012)
 
@@ -240,6 +244,7 @@ Version 2 (349 MB, md5: 89d432fffb584df02705ac6027e3771f) was **reverted**. Vers
     echo "svn up /srv/ocpl; /srv/ocpl/docs/vm/shrink_and_prepare.sh" > ~/shrink_and_prepare.sh
     
     # (published version 4 at this point - 495 MB, md5: d42a49b4c5770007d9eb910706dfd451)
+
 
 ### Version 5 (2012)
 
@@ -330,6 +335,7 @@ Version 2 (349 MB, md5: 89d432fffb584df02705ac6027e3771f) was **reverted**. Vers
     
     # (published version 5 at this point - 795 MB, md5: 887aa550ef2aea3873cfa76378866611)
 
+
 ### Version 6 (2016)
 
 January 2016. Fetched a "fresh" (and terribly old!) version 5 from the server.
@@ -401,6 +407,123 @@ Didn't have any more time for more fixes and upgrades...
 `30f69c68358f14e648140d78e2c6ebb2`.
 
 
+### Version 7 (2016)
+
+May 2016. Since opencaching.pl is switching servers, lots of upgrades will be
+performed. The new server will be using **Ubuntu 16.04 LTS**, so we need our VM
+to use it too.
+
+This version is based on version 6. (Verified the md5 checksum before
+continuing and it matched.)
+
+    sudo su -
+    apt-get update
+    apt-get upgrade
+
+This last command took *so* much time that I decided to bump the VM RAM at this
+point. It was set to 256MB, I have increased it to 1GB (prior shutdown was
+required).
+
+    sudo su -
+    do-release-upgrade -d
+
+There were some questions during this update:
+
+ * I set MySQL server hostname for phpmyadmin to "localhost".
+ * Replaced configuration files with package maintainers' versions.
+ * Phpmyadmin threw "Empty value for 'port' specified" warning during the
+   upgrade. At first I thought this was an error, so I retried and changed
+   connection method to tcp/ip (default port), but it didn't help. Then I
+   noticed that this was during a "backup phase", and that it was a *warning*
+   (and can be ignored).
+
+Then I got this...
+
+```
+Errors were encountered while processing:
+ mysql-server-5.7
+ mysql-server
+Error in function:
+
+
+*** Send problem report to the developers?
+
+After the problem report has been sent, please fill out the form in the
+automatically opened web browser.
+
+What would you like to do? Your options are:
+  S: Send report (533.3 KB)
+  V: View report
+  K: Keep report file for sending later or copying to somewhere else
+  I: Cancel and ignore future crashes of this program version
+  C: Cancel
+Please choose (S/V/K/I/C):
+```
+
+This error is described [here](https://launchpad.net/bugs/1574168), but I have
+ignored it for now.
+
+    reboot
+    
+I lost network connectivity ([screenshot](https://i.imgur.com/P4d3JCG.png),
+[screenshot](https://i.imgur.com/6naMFUJ.png)! Upgraded by VMware Player first,
+didn't help. `ifconfig -a` showed that the primary network interface name has been
+changed from `eth0` to `ens33`. Tried numerous approaches with grub, but I couldn't bring `eth0`
+back. So, eventually I did this:
+
+    vi /etc/network/interfaces
+
+Replaced all occurances of `eth0` with `ens33`.
+
+    reboot
+    ifconfig -a
+
+We're back! IP address changed, so I had to update my host's `hosts` file.
+
+    sudo su -
+    apt-get autoremove
+    apt-get autoclean
+
+Tried to run OC, but got `Call to undefined function mb_internal_encoding()`
+in error logs.
+
+    apt-get install php7.0-mbstring
+    service apache2 restart
+    cd /srv/ocpl
+    git pull --rebase
+
+Removed ONLY_FULL_GROUP_BY from the current `@@sql_mode`:
+
+    /etc/mysql/mysql.conf.d/mysqld_set_modes.cnf
+
+Pasted this:
+
+```
+[mysqld]
+sql-mode="STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_AUTO_CREATE_USER,NO_ENGINE_SUBSTITUTION"
+```
+
+    service mysql restart
+
+Updated `/home/user/shrink_and_prepare.sh`:
+
+```
+cd /srv/ocpl
+sudo git pull
+/srv/ocpl/docs/vm/shrink_and_prepare.sh
+```
+
+**Published version 7 at this point** - 0.99 GB, md5:
+`30f69c68358f14e648140d78e2c6ebb2`.
+
+**Important:** VM is now running PHP 7.0.4 and MySQL 5.7.12. At the time of
+writing this, parts of OCPL code are still not compatible with this setup. This
+VM version is supposed to be used interchangeably with version 6, for upgrading
+OCPL code to PHP 7.
+
+
+
+
 [Requests for the next VM version](vm_requests)
 
 ## Publishing new VM version
@@ -413,7 +536,11 @@ These notes are just for myself (because I guess no one else would want to publi
   1. ocpl-devel: Use `shrink_and_prepare.sh`.
   1. ocpl-devel: Shutdown (`sudo shutdown -P 0`).
   1. windows: shrink the virtual disk
-    - If you use VMware (much better shrinking): `vmware-vdiskmanager.exe -k ocpl-devel.vmdk`
+    - If you use VMware (much better shrinking):
+      * I used to use `vmware-vdiskmanager.exe -k ocpl-devel.vmdk`, but there
+        is no such tool in recent versions of VMware Player.
+      * Recently, I used the "Defragment" and "Compact" buttons in *Virtual
+        Machine Settings -> Hardware -> Hard Disk* section of VMware Player.
     - If you use VirtualBox: `vboxmanage.exe clonehd ocpl-devel.vmdk ocpl-devel-new.vmdk`, then replace the original one with the new one.
   1. windows: remove garbage from ocpl-devel directory, only `ocpl-devel.vm*` files should stay.
   1. windows: compress the ocpl-devel folder with 7-Zip, upload to ocpl
