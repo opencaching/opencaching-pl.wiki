@@ -65,8 +65,8 @@ Przygotuj wymagane rzeczy:
  * Ściągnij i zainstaluj [VMware Player](http://www.vmware.com/products/player/)
    (lub inny podobny program, np. [VirtualBox](https://www.virtualbox.org/)),
  * Pobierz najnowszą wersję przygotowanego przez nas obrazu serwera:
-   - [OCPL-DEVEL Virtual Machine, version 6](http://goo.gl/ARYPXH) (VMware, 7z,
-     0.99 GB),
+   - [OCPL-DEVEL Virtual Machine, version 7](http://opencaching.pl/download/ocpl-devel-r7.7z) (VMware, 7z,
+     1,3 GB),
  * Jeśli nie chcesz naszej wirtualnej maszyny i wolisz postawić serwer OC na
    własnej maszynie, to [ten dokument](vm_making_of) może być przydatny.
  * Jeśli masz problem z rozpakowaniem formatu 7z, pobierz program [7-Zip]
