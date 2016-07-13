@@ -520,6 +520,7 @@ sudo git pull
 writing this, parts of OCPL code are still not compatible with this setup. This
 VM version is supposed to be used interchangeably with version 6, for upgrading
 OCPL code to PHP 7.
+**Important note by Harrie Klomp** Because statistics are not working in PHP 7.0.4 it is best to downgrade the PHP version to PHP 5.6. See description on http://askubuntu.com/questions/761713/how-can-i-downgrade-from-php-7-to-php-5-6-on-ubuntu-16-04.
 
 
 
