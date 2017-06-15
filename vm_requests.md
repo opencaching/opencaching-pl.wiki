@@ -6,7 +6,7 @@ really long time, until you REALLY need to do. **
 
 ----
 
-The list of things added in previous versions can be found [here] (vm_making_of).
+The list of things added in previous versions can be found [here](vm_making_of).
 
 ## TODO (version 8)
    - Compare cronjobs with production nodes?.
