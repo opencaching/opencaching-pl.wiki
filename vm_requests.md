@@ -12,6 +12,7 @@ The list of things added in previous versions can be found [here] (vm_making_of)
    - Compare cronjobs with production nodes?.
    - Enable the display of errors in the php.ini?
    - MySQL database: add full data from the table nuts_layer?
+   - Proper MySQL configuration to prevent errors like [this one](https://github.com/opencaching/opencaching-pl/issues/823)
 
 ## TODO (version unspecified)
    - up to date solutions for the following in both development and production environments :
