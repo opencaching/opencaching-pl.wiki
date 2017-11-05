@@ -1,6 +1,8 @@
 **UWAGA:** Ten dokument został automatycznie przekonwertowany podczas migracji
 *Google Code -> GitHub* i może zawierać błędne formatowanie.
 
+**UWAGA2:** Ten dokument w wielu miejscach może być już nieaktualny, więc do czasu jego aktualizacji można traktować go jako materiał wspomagający.
+
 # Wprowadzenie do kodu OCPL
 
 ## Ogólne informacje
