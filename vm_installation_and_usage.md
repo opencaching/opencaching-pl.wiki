@@ -196,7 +196,8 @@ W razie problemów, napisz do nas (rt@opencaching.pl).
     * spakowany dump przegrywamy na maszynę wirtualną (np. przez sftp - na windowsie użyj WinSCP na linuxie np. polecenia scp)
     * na maszynie wirt. wchodzimy do katalogu, w którym się znajduje się przegrany obraz
     * używamy polecenia: `zcat <spakowany-obraz-bazy-danych.sql.gz> | mysql -u root --password=toor ocpl -vvv`
-    * powyższe polecenie prawdopodobnie będzie działać dłuuuugo (np. kilkadziesiąt minut), ale przynajmniej widać co aktualnie jest wpuszczane do bazy
+    * powyższe polecenie prawdopodobnie będzie działać dłuuuugo (np. kilkadziesiąt minut?), ale przynajmniej widać co aktualnie jest wpuszczane do bazy
+    * i to by już był koniec, gdyby nie fakt, że taki update powoduje konieczność wygenerowania kafelków mapy (tzw. v3) przez OKAPI - i tu mamy jakiegoś cieżkiego do namierzenia bug-a, który zabija nam na tej operacji serwer mysql - ale jest na to obejście:
 
 
 ## Praca z kodem PHP
