@@ -126,7 +126,7 @@ maszyna, którą pobrałeś. Żeby ją zaktualizować do najnowszej wersji:
   - Przejrzyj stronę `http://local.opencaching.pl/okapi/devel/dbstruct?compare_to=https://opencaching.pl/okapi/devel/dbstruct`
     i zaaplikuj odpowiednie ALTERy na swojej bazie. Zwróć uwagę, że ten skrypt
     jest generowany automatycznie, może być nie do końca poprawny i być może
-    należy go poprawić. W razie wątpliwości, napisz do nas. Jeśĺi wersja maszyny wirtualnej jest dość starta, a pewnie jest ta operacja może być trudna - różnic w strukturze bazy danych będzie bardzo wiele - wtedy poproś kogoś z RT o wystawienie ci świeżego, kompletnego obrazy bazy danych.
+    należy go poprawić. W razie wątpliwości, napisz do nas. Jeśĺi wersja maszyny wirtualnej jest dość starta, a pewnie jest ta operacja może być trudna - różnic w strukturze bazy danych będzie bardzo wiele - wtedy poproś kogoś z RT o wystawienie ci świeżego, kompletnego obrazy bazy danych (wskazówki jak to zrobić w rozdziale _Praca z bazą danych_.
   - Jeśli chcesz mieć zawsze aktualną wersję, to powinieneś co jakiś czas te
     operacje powtarzać.
 
