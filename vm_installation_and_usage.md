@@ -184,11 +184,12 @@ W razie problemów, napisz do nas (rt@opencaching.pl).
     (`http://local.opencaching.pl/phpmyadmin/`). Logowanie, jak wyżej
     (`user`/`ubuntu`).
 
-  - **Jak zaaplikować pełny dump bazy danych:**
-    * taki dump zwykle jest dosyć duży (aktualnie spakowany obraz to ~280MB)
+  - **Jak zaaplikować pełny obraz bazy danych OCPL:**
+    * aktualnie pełny obraz bazy danych RT udostępnia na życzenie
+    * taki obraz zwykle jest dosyć duży (aktualnie spakowany ma ~280MB)
     * spakowany dump przegrywamy na maszynę wirtualną (np. przez sftp - na windowsie użyj WinSCP na linuxie np. polecenia scp)
-    * jeśli już masz spakowany obraz bazy na maszynie wirt. wchodzimy do katalogu w którym się on znajduje
-    * używamy polecenia: `zcat <spakowany-obraz-bazy-danych.sql.gz> | mysql -u root --password=toor ocpl`
+    * na maszynie wirt. wchodzimy do katalogu, w którym się znajduje się przegrany obraz
+    * używamy polecenia: `zcat <spakowany-obraz-bazy-danych.sql.gz> | pv -p | mysql -u root --password=toor ocpl`
     * powyższe polecenie prawdopodobnie będzie działać dłuuuugo (np. kilkadziesiąt minut)
 
 
