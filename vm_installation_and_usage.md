@@ -79,7 +79,23 @@ Przygotuj wymagane rzeczy:
 ### Krok 2.
 
 Otwórz pobraną maszynę w VMware Playerze. Zaloguj się jako `user`, hasło
-`ubuntu`. Odpal komendę `ifconfig` i zwróć uwagę na adres przy `inet addr`. U
+`ubuntu`. W tym momencie prawdopodobnie będzie konieczne skonfigurowanie interfejsów sieciowych w twoje maszynie wirtualnej - jeśli nie masz doświadczenia z linkusem możesz spróbować poszukać tutoriala w internecie (można zacząć np. od: https://help.ubuntu.com/lts/serverguide/network-configuration.html). 
+
+Jeśli twoja maszyna wirtualna potrafi już pingować host w internecie znaczy, że "jest dobrze" - możesz to sprawdzić w ten sposób:
+
+```
+user@ocpl-devel:~$ ping wp.pl
+PING wp.pl (212.77.98.9) 56(84) bytes of data.
+64 bytes from www.wp.pl (212.77.98.9): icmp_seq=1 ttl=59 time=6.44 ms
+64 bytes from www.wp.pl (212.77.98.9): icmp_seq=2 ttl=59 time=6.84 ms
+64 bytes from www.wp.pl (212.77.98.9): icmp_seq=3 ttl=59 time=7.07 ms
+64 bytes from www.wp.pl (212.77.98.9): icmp_seq=4 ttl=59 time=8.72 ms
+64 bytes from www.wp.pl (212.77.98.9): icmp_seq=5 ttl=59 time=7.13 ms
+--- wp.pl ping statistics ---
+5 packets transmitted, 5 received, 0% packet loss, time 4007ms
+rtt min/avg/max/mdev = 6.445/7.245/8.728/0.783 ms
+```
+Odpal komendę `ifconfig` i zwróć uwagę na adres przy `inet addr`. U
 każdego pojawia się inny adres (najczęściej ma formę 192.168.x.x). Musisz ten
 adres dodać do
 [pliku `hosts`](http://pl.wikipedia.org/wiki/Hosts#Po.C5.82o.C5.BCenie_w_r.C3.B3.C5.BCnych_systemach_operacyjnych)
