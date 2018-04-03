@@ -120,7 +120,7 @@ Wersja OC, którą widzisz, może być stara - mniej więcej tak stara jak wirtu
 maszyna, którą pobrałeś. Żeby ją zaktualizować do najnowszej wersji:
 
   - Wejdź z konsoli do katalogu `/srv/ocpl`.
-  - Zaktualizuj kod źródłowy: uruchom komendę `git pull`. Jeśli pojawi się błąd dot. uprawnień ("permission denied"), zrób kolejno: `git clean HEAD --hard`, `git clean -df`, `sudo chown -R user:user /srv/ocpl` (przy ostatniej komendzie będzie trzeba podać hasło, które już znasz z kroku 2.). Jeśli wszystko poszło dobrze spróbuj znów uruchomić: `git pull`. No i masz aktualny kod źródłowy OCPL :)
+  - Zaktualizuj kod źródłowy: uruchom komendę `git pull`. Jeśli pojawi się błąd dot. uprawnień ("permission denied"), zrób kolejno: `git clean HEAD --hard`, `git clean -df`, `sudo chown -R user:user /srv/ocpl`. Jeśli wszystko poszło dobrze spróbuj znów uruchomić: `git pull`. No i masz aktualny kod źródłowy OCPL :)
   - W aktualnej wersji maszyny VM trzeba także włączyc moduł APCu - robi się to komendą: `sudo phpenmod apcu` oraz przeładować server apache: `sudo service apache2 reload`
   - Wejdź w przeglądarce na stronę `http://local.opencaching.pl/okapi/update`.
   - Przejrzyj stronę `http://local.opencaching.pl/okapi/devel/dbstruct?compare_to=https://opencaching.pl/okapi/devel/dbstruct`
