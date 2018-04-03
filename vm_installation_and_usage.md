@@ -127,7 +127,7 @@ maszyna, którą pobrałeś. Żeby ją zaktualizować do najnowszej wersji:
 [mysqld]
 sql-mode=""
 ``` 
-  - Po wyedytowaniu pliku konf. modów następnie konieczny będzie restart mysql: `service mysql restart`
+  - Po wyedytowaniu pliku konf. modów następnie konieczny będzie restart mysql: `sudo service mysql restart`
   - Aktualizacja OKAPI: wejdź w przeglądarce na stronę `http://local.opencaching.pl/okapi/update`.
   - Przejrzyj stronę `http://local.opencaching.pl/okapi/devel/dbstruct?compare_to=https://opencaching.pl/okapi/devel/dbstruct`
     i zaaplikuj odpowiednie ALTERy na swojej bazie. Zwróć uwagę, że ten skrypt
