@@ -79,9 +79,9 @@ Przygotuj wymagane rzeczy:
 ### Krok 2.
 
 Otwórz pobraną maszynę w VMware Playerze. Zaloguj się jako `user`, hasło
-`ubuntu`. W tym momencie prawdopodobnie będzie konieczne skonfigurowanie interfejsów sieciowych w twoje maszynie wirtualnej - jeśli nie masz doświadczenia z linkusem możesz spróbować poszukać tutoriala w internecie (można zacząć np. od: https://help.ubuntu.com/lts/serverguide/network-configuration.html). 
+`ubuntu`. W tym momencie prawdopodobnie będzie konieczne skonfigurowanie interfejsów sieciowych w twojej maszynie wirtualnej - jeśli nie masz doświadczenia z linkusem możesz spróbować poszukać tutoriala w internecie (można zacząć np. od: https://help.ubuntu.com/lts/serverguide/network-configuration.html). 
 
-Jeśli twoja maszyna wirtualna potrafi już pingować host w internecie znaczy, że "jest dobrze" - możesz to sprawdzić w ten sposób:
+Jeśli twoja maszyna wirtualna potrafi już pingować host w internecie znaczy, że "jest dobrze" - możesz to sprawdzić np. komendą `ping wp.pl` - wynik powinien być podobny do tego:
 
 ```
 user@ocpl-devel:~$ ping wp.pl
