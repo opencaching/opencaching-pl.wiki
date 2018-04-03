@@ -189,8 +189,8 @@ W razie problemów, napisz do nas (rt@opencaching.pl).
     * taki obraz zwykle jest dosyć duży (aktualnie spakowany ma ~280MB)
     * spakowany dump przegrywamy na maszynę wirtualną (np. przez sftp - na windowsie użyj WinSCP na linuxie np. polecenia scp)
     * na maszynie wirt. wchodzimy do katalogu, w którym się znajduje się przegrany obraz
-    * używamy polecenia: `zcat <spakowany-obraz-bazy-danych.sql.gz> | pv -p | mysql -u root --password=toor ocpl`
-    * powyższe polecenie prawdopodobnie będzie działać dłuuuugo (np. kilkadziesiąt minut)
+    * używamy polecenia: `zcat <spakowany-obraz-bazy-danych.sql.gz> | mysql -u root --password=toor ocpl -vvv`
+    * powyższe polecenie prawdopodobnie będzie działać dłuuuugo (np. kilkadziesiąt minut), ale przynajmniej widać co aktualnie jest wpuszczane do bazy
 
 
 ## Praca z kodem PHP
