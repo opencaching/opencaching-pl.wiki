@@ -198,7 +198,7 @@ W razie problemów, napisz do nas (rt@opencaching.pl).
     * używamy polecenia: `zcat <spakowany-obraz-bazy-danych.sql.gz> | mysql -u root --password=toor ocpl -vvv`
     * powyższe polecenie prawdopodobnie będzie działać dłuuuugo (np. kilkadziesiąt minut?), ale przynajmniej widać co aktualnie jest wpuszczane do bazy
     * ostatnim niezbędnym krokiem jest regeneracja kafelków mapy - z konsoli wydać należy polecenie:
-`wget http://localhost/lib/mapper_okapi.php?userid=1&z=0&x=0&y=0` i poczekać na wynik (regeneracja kafelków jest procesem dość długotrwałym - w zależności od wydajności maszyny kilka-kilkanaście min.)
+`wget "http://localhost/lib/mapper_okapi.php?userid=1&z=0&x=0&y=0"` i poczekać na wynik (regeneracja kafelków jest procesem dość długotrwałym - w zależności od wydajności maszyny kilka-kilkanaście min.)
 
 
 ## Praca z kodem PHP
