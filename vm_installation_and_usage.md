@@ -188,7 +188,7 @@ W razie problemów, napisz do nas (rt@opencaching.pl).
 
   - Maszyna posiada zainstalowanego **phpmyadmin**-a
     (`http://local.opencaching.pl/phpmyadmin/`). Logowanie, jak wyżej
-    (`user`/`ubuntu`).
+    (`root`/`toor`).
 
   - **Jak zaaplikować pełny obraz bazy danych OCPL:**
     * aktualnie pełny obraz bazy danych RT udostępnia na życzenie
