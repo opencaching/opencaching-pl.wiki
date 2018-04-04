@@ -34,7 +34,7 @@ be brief).
     - `git pull` in `/srv/ocpl` directory,
     - `http://local.opencaching.pl/okapi/update` (just visit it in your host's
       browser),
-    - `http://local.opencaching.pl/okapi/devel/dbstruct?compare_to=http://opencaching.pl/okapi/devel/dbstruct`
+    - `http://local.opencaching.pl/okapi/devel/dbstruct?compare_to=https://opencaching.pl/okapi/devel/dbstruct`
       (apply this diff to your VM's MySQL database),
     - You **may** be required to do some additional steps from time to time
       (e.g. install a missing dependency). Some of these dependencies might be
