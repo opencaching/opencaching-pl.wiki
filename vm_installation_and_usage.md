@@ -120,7 +120,7 @@ Wersja OC, którą widzisz, może być stara - mniej więcej tak stara jak wirtu
 maszyna, którą pobrałeś. Żeby ją zaktualizować do najnowszej wersji:
 
   - Wejdź z konsoli do katalogu `/srv/ocpl`.
-  - Zaktualizuj kod źródłowy: uruchom komendę `git pull`. Jeśli pojawi się błąd dot. uprawnień ("permission denied"), zrób kolejno: `git clean HEAD --hard`, `git clean -df`, `sudo chown -R user:user /srv/ocpl`. Jeśli wszystko poszło dobrze spróbuj znów uruchomić: `git pull`. No i masz aktualny kod źródłowy OCPL :)
+  - Zaktualizuj kod źródłowy: uruchom komendę `git pull`. Jeśli pojawi się błąd dot. uprawnień ("permission denied"), zrób kolejno: `git reset HEAD --hard`, `git clean -df`, `sudo chown -R user:user /srv/ocpl`. Jeśli wszystko poszło dobrze spróbuj znów uruchomić: `git pull`. No i masz aktualny kod źródłowy OCPL :)
   - W aktualnej wersji maszyny VM trzeba także włączyc moduł APCu - robi się to komendą: `sudo phpenmod apcu` oraz przeładować server apache: `sudo service apache2 reload`
   - Wydaje się, że obecna struktura bazy danych OCPL ma problemy ze standardowym ustawieniem modów mysql - dla pewności warto będzie "na razie" wyłączyć mody: wyedytuj plik `/etc/mysql/mysql.conf.d/mysqld_set_modes.cnf`, gdzie powinno znaleźć się coś podobnego do:
 ```
