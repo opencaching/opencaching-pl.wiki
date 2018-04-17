@@ -30,6 +30,8 @@ Users with administrative rights (root) on an OC node
 **OCRO** (http://www.opencaching.ro)
 * [andrixnet](https://github.com/andrixnet)
 
+**OCUK** (http://www.opencaching.uk)
+* [deg](https://github.com/deg-pl)
 
 ## Committers and their duties
 
