@@ -1,4 +1,4 @@
-(Brief instruction in English can be found here: [here](https://github.com/opencaching/opencaching-pl/wiki/vm_installation_and_usage)
+(Brief instruction in English can be found here: [here](https://github.com/opencaching/opencaching-pl/wiki/vm_installation_and_usage))
  
 # Jak uruchomić serwer OC na własnym komputerze
 
@@ -51,13 +51,16 @@ na Twoim komputerze **hoście** następująco:
 192.168.x.x local.opencaching.pl
 192.168.x.x local.m.opencaching.pl
 ```
-
+Jeśli wszystko poszło dobrze powinno udać się także zalogować do maszyny wirt. także przez SSH.
 
 ### Krok 3.
 
-Otwórz w swojej przeglądarce (na komputerze hoście) stronę
-`http://local.opencaching.pl/`. Powinieneś zobaczyć "jako tako działający"
-serwer OC.
+**UWAGA: w świeżej maszynie wirtualnej nie działa mapa keszy - zanim ją pierwszy raz otworzysz przeprowadź regenerację kafelków mapy serwowanej przez OKAPI. **
+
+Aby to zrobić wykonaj w konsoli polecenie:
+`wget "http://localhost/lib/mapper_okapi.php?userid=1&z=0&x=0&y=0"` i poczekać na wynik (regeneracja kafelków jest procesem dość długotrwałym - w zależności od wydajności maszyny kilka-kilkanaście min. i może dość mocno obciążać maszynę wirt. i sam proces mysql - musi zostać wygenerowanych pół miliona rekordów w jakim OKAPI trzyma cache danych do generacji kafelków - w tablicy okapi_tile_cache).
+
+Jeśli kafelki się wygenerowały (wget zwrocił poprawny wynik) otwórz w swojej przeglądarce (na komputerze hoście) stronę `http://local.opencaching.pl/`. Powinieneś zobaczyć "jako tako działający" serwer OC.
 
 
 ### Krok 4.
@@ -66,23 +69,15 @@ Wersja OC, którą widzisz, może być stara - mniej więcej tak stara jak wirtu
 maszyna, którą pobrałeś. Żeby ją zaktualizować do najnowszej wersji:
 
   - Wejdź z konsoli do katalogu `/srv/ocpl`.
-  - Zaktualizuj kod źródłowy: uruchom komendę `git pull`. Jeśli pojawi się błąd dot. uprawnień ("permission denied"), zrób kolejno: `git reset HEAD --hard`, `git clean -df`, `sudo chown -R user:user /srv/ocpl`. Jeśli wszystko poszło dobrze spróbuj znów uruchomić: `git pull`. No i masz aktualny kod źródłowy OCPL :)
-  - W aktualnej wersji maszyny VM trzeba także włączyc moduł APCu - robi się to komendą: `sudo phpenmod apcu` oraz przeładować server apache: `sudo service apache2 reload`
-  - Wydaje się, że obecna struktura bazy danych OCPL ma problemy ze standardowym ustawieniem modów mysql - dla pewności warto będzie "na razie" wyłączyć mody: wyedytuj plik `/etc/mysql/mysql.conf.d/mysqld_set_modes.cnf`, gdzie powinno znaleźć się coś podobnego do:
-```
-[mysqld]
-sql-mode=""
-``` 
-  - Po wyedytowaniu pliku konf. modów następnie konieczny będzie restart mysql: `sudo service mysql restart`
+  - Zaktualizuj kod źródłowy: uruchom komendę `git pull`.
   - Aktualizacja OKAPI: wejdź w przeglądarce na stronę `http://local.opencaching.pl/okapi/update`.
   - Przejrzyj stronę `http://local.opencaching.pl/okapi/devel/dbstruct?compare_to=https://opencaching.pl/okapi/devel/dbstruct`
     i zaaplikuj odpowiednie ALTERy na swojej bazie. Zwróć uwagę, że ten skrypt
     jest generowany automatycznie, może być nie do końca poprawny i być może
-    należy go poprawić. W razie wątpliwości, napisz do nas. Jeśĺi wersja maszyny wirtualnej jest dość starta, a pewnie jest ta operacja może być trudna - różnic w strukturze bazy danych będzie bardzo wiele - wtedy poproś kogoś z RT o wystawienie ci świeżego, kompletnego obrazy bazy danych (wskazówki jak to zrobić w rozdziale _Praca z bazą danych_).
-  - Jeśli chcesz mieć zawsze aktualną wersję, to powinieneś co jakiś czas te
-    operacje powtarzać.
+    należy go poprawić. W razie wątpliwości, napisz do nas. Jeśĺi wersja maszyny wirtualnej jest dość stara, a pewnie jest, ta operacja może być trudna - różnic w strukturze bazy danych będzie bardzo wiele - wtedy poproś kogoś z RT o wystawienie Ci świeżego, kompletnego obrazu bazy danych (wskazówki jak to zrobić w rozdziale _Praca z bazą danych_).
+  - Powyższe kroki warto powtarzać w przyszłości co jakiś czas by zawsze mieć aktualną wersję kodu i struktury bazy danych.
 
-W razie problemów, napisz do nas (rt@opencaching.pl).
+W razie problemów, napisz do nas (rt at opencaching.pl).
 
 
 ## Nazwy i hasła
@@ -119,17 +114,13 @@ W razie problemów, napisz do nas (rt@opencaching.pl).
     zalogować jako dowolny użytkownik, ale masz dostęp tylko do jego
     publicznych danych.
 
-  - Baza była wzorowana na starym dumpie danych, więc nazwy użytkowników (oraz
-    wszelkie inne pozostałe dane) nie będą aktualne. Nie dziw się więc, że w
+  - Baza bazuje na dumpie danych z pewnego momentu, więc nazwy użytkowników (oraz
+    wszelkie inne pozostałe dane) mogą być nieaktualne. Nie dziw się więc, że w
     bazie nie ma któregoś Twojego kesza itp. To są dane tylko i wyłącznie
-    testowe.
+    testowe. Większość treści wpisów do logów skrzynek zostało skróconych do 'TFTC' 
+    dla zaoszczędzenie miejsca a dysku.
 
-  - Z bazy zostało usuniętych wiele danych, m.in. w celu ograniczenia jej
-    wielkości. Pierwszą rzeczą, którą zauważysz to braki w znalezionych
-    skrzynkach (lub, inaczej mówiąc, wpisach do logów). Jedynie co trzydziesty
-    wpis do logu znajduje się w bazie.
-
-  - Możesz uzyskać bardziej aktualną (i mniej okrojoną) wersję bazy kontaktując
+  - Możesz uzyskać bardziej aktualną wersję bazy kontaktując
     się z RT.
 
   - Maszyna posiada zainstalowanego **phpmyadmin**-a
