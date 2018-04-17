@@ -1,82 +1,30 @@
-
+(Brief instruction in English can be found here: [here](https://github.com/opencaching/opencaching-pl/wiki/vm_installation_and_usage)
+ 
 # Jak uruchomić serwer OC na własnym komputerze
-
-## Brief instructions in English (po polsku jest niżej)
-
-If you're reading this in English then we assume you know what to do (we will
-be brief).
-
-- **Get the VM image**: The link can be found below ("Krok 1" chapter, in
-  Polish). This VM will never be exactly up-to-date, but it should allow you to
-  work on most of the OC modules.
-
-- **Passwords**:
-
-  - **Shell:** username: `user`, password: `ubuntu`.
-  - **Shell root:** Use `sudo` to execute commands as `root`.
-  - **MySQL:** username: `user`, password: `ubuntu`.
-  - **MySQL root:** username: `root`, password: `toor`.
-  - **Samba:** user `user`, password `ubuntu`.
-  - **GUI:** Once you have the web running, you can login as **any** user by
-    using password `haslo`.
-
-- **Setup**:
-
-  - Update the [hosts file](http://en.wikipedia.org/wiki/Hosts_(file)#Location_in_the_file_system)
-    on your **host** (!) machine - bind your guest's IP address (the one from
-    `ifconfig`) to `local.opencaching.pl` and `local.m.opencaching.pl` domains.
-
-  - Update the code and database to their latest versions:
-
-    - `git pull` in `/srv/ocpl` directory,
-    - `http://local.opencaching.pl/okapi/update` (just visit it in your host's
-      browser),
-    - `http://local.opencaching.pl/okapi/devel/dbstruct?compare_to=https://opencaching.pl/okapi/devel/dbstruct`
-      (apply this diff to your VM's MySQL database),
-    - You **may** be required to do some additional steps from time to time
-      (e.g. install a missing dependency). Some of these dependencies might be
-      list on our "VM TODO" list [here](vm_requests) (in Polish). Contact RT
-      in case of problems.
-
-  - If you intend to push your changes to the server:
-
-    - Remember to update the code periodically (see above).
-    - You may want to switch tracked repo url to your fork, or to SSH protocol.
-    - Be aware that all the stuff you push to **master** branch goes online on
-      our production servers immediately!
-    - You need write access to our repo in order to push changes (contact us).
-
-Also note, that some of our developers (esp. those who don't "like" Linux)
-chose to NOT use VM and they set up their environments themselves.
 
 ## Instalacja
 
 **Ten dokument jest przeznaczony dla programistów.** Zakładamy, że znasz
 *podstawy Linuksa, Apache i PHP.
 
-
 ### Krok 1.
 
 Przygotuj wymagane rzeczy:
 
- * Ściągnij i zainstaluj [VMware Player](http://www.vmware.com/products/player/)
-   (lub inny podobny program, np. [VirtualBox](https://www.virtualbox.org/)),
- * Pobierz najnowszą wersję przygotowanego przez nas obrazu serwera:
-   - [OCPL-DEVEL Virtual Machine, version 7](http://goo.gl/gsBpyj) (VMware, 7z,
-     1.22 GB),
+ * Ściągnij i zainstaluj [VirtualBox](https://www.virtualbox.org/)
+   (lub inny podobny program, np. [VMware Player](http://www.vmware.com/products/player/)),
+ * Pobierz najnowszą wersję przygotowanego przez nas obrazu dysku serwera:
+   - [OCPL-DEVEL Virtual Machine, version 8](link-TODO) (bzip2, ~2GB),
  * Jeśli nie chcesz naszej wirtualnej maszyny i wolisz postawić serwer OC na
    własnej maszynie, to [ten dokument](vm_making_of) może być przydatny.
- * Jeśli masz problem z rozpakowaniem formatu 7z, pobierz program [7-Zip]
-   (http://www.7-zip.org/).
- * Jeśli korzystasz z VirtualBoxa (zamiast VMware), przed uruchmieniem ustaw w
-   System/Processor "Enable PAE/NX", jeśli masz problem z siecią, to możesz też
-   spróbować w Network zmienić tryb NAT na Bridged.
-
+ * W VirtualBox-ie utwórz maszynę wirt. (Linux/Ubuntu/32-bit/1GB RAM) i jako dysk wskaż pobrany i rozpakowany plik ocpl-devel.vmdk. Moim zdaniem najlepiej stworzyć 2 interfejsy sieciowe:
+    * Host-only - stabilne, niezależne lokalne połączenie do maszyny VM 
+    * Bridget-adapter - na interfejsie, na którym masz dostęp do internetu - dostęp zewn.
 
 ### Krok 2.
 
-Otwórz pobraną maszynę w VMware Playerze. Zaloguj się jako `user`, hasło
-`ubuntu`. W tym momencie prawdopodobnie będzie konieczne skonfigurowanie interfejsów sieciowych w twojej maszynie wirtualnej - jeśli nie masz doświadczenia z linkusem możesz spróbować poszukać tutoriala w internecie (można zacząć np. od: https://help.ubuntu.com/lts/serverguide/network-configuration.html). 
+Otwórz pobraną maszynę w VirtualBoxie. Zaloguj się jako `user`, hasło
+`ubuntu`. W tym momencie prawdopodobnie będzie konieczne skonfigurowanie interfejsów sieciowych w twojej maszynie wirtualnej - jeśli nie masz doświadczenia z linkusem możesz spróbować poszukać wskazówek w internecie (można zacząć np. od: https://help.ubuntu.com/lts/serverguide/network-configuration.html). 
 
 Jeśli twoja maszyna wirtualna potrafi już pingować host w internecie znaczy, że "jest dobrze" - możesz to sprawdzić np. komendą `ping wp.pl` - wynik powinien być podobny do tego:
 
@@ -92,6 +40,7 @@ PING wp.pl (212.77.98.9) 56(84) bytes of data.
 5 packets transmitted, 5 received, 0% packet loss, time 4007ms
 rtt min/avg/max/mdev = 6.445/7.245/8.728/0.783 ms
 ```
+
 Odpal komendę `ifconfig` i zwróć uwagę na adres przy `inet addr`. U
 każdego pojawia się inny adres (najczęściej ma formę 192.168.x.x). Musisz ten
 adres dodać do
