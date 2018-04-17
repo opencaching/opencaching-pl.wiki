@@ -6,15 +6,12 @@ Feel free to assign and reassign your duties by yourself (we have no bosses
 here), and keep your duties up-to-date. Also, please be responsible - don't
 introduce new functionalities if you don't plan on supporting them.
 
-## Repository admins (last updated: 2015)
+## Github repository admins (last updated: 2015)
 
 Users with permissions to add new users and change their permissions:
 
-* [f-ranek](https://github.com/f-ranek)
-* [starypatyk](https://github.com/starypatyk)
-* [tripper1971](https://github.com/tripper1971)
-* [wloczynutka](https://github.com/wloczynutka)
-* [wrygiel](https://github.com/wrygiel)
+* [deg](https://github.com/deg-pl)
+* [kojoty](https://github.com/kojoty)
 
 
 ## Server admins
@@ -22,7 +19,10 @@ Users with permissions to add new users and change their permissions:
 Users with administrative rights (root) on an OC node
 
 **OCPL** (http://opencaching.pl)
-* TODO
+* [deg](https://github.com/deg-pl)
+* [kojoty](https://github.com/kojoty)
+* [tripper1971](https://github.com/tripper1971)
+* ...
 
 **OCNL** (http://www.opencaching.nl)
 * [harrieklomp](https://github.com/harrieklomp)
