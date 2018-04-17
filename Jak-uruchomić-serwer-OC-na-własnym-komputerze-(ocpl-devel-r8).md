@@ -1,6 +1,3 @@
-﻿**UWAGA:** Ten dokument został automatycznie przekonwertowany podczas migracji
-*Google Code -> GitHub* i może zawierać błędne formatowanie.
-
 
 # Jak uruchomić serwer OC na własnym komputerze
 
