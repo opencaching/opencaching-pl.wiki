@@ -19,7 +19,7 @@ Przygotuj wymagane rzeczy:
  * Rozpakuj pobrany plik np. przy pomocy [7-zip](https://www.7-zip.org/download.html)
  * W VirtualBox-ie utwórz maszynę wirt. (Linux/Ubuntu/32-bit/1GB RAM) i jako dysk twardy wskaż rozpakowany plik ocpl-devel(...).vmdk. Moim zdaniem najlepiej stworzyć także 2 interfejsy sieciowe:
     * _Host-only_ - stabilne, niezależne lokalne połączenie do maszyny VM 
-    * _Bridged-adapter_ - na interfejsie, na którym masz dostęp do internetu - dostęp zewn.
+    * _Bridged-adapter_ - na interfejsie, na którym masz dostęp do internetu - dostęp z VM do Internetu.
 
 ### Krok 2.
 
