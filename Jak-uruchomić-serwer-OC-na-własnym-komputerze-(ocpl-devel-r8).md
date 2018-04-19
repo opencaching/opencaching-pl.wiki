@@ -76,19 +76,17 @@ Jeśli kafelki się wygenerowały (wget zwrocił poprawny wynik) otwórz w swoje
 
 ### Krok 4.
 
-Wersja OC, którą widzisz, może być stara - mniej więcej tak stara jak wirtualna
-maszyna, którą pobrałeś. Żeby ją zaktualizować do najnowszej wersji:
+Wersja OC, którą widzisz, może być stara ( mniej więcej tak stara jak wirtualna
+maszyna, którą pobrałeś). Żeby ją zaktualizować do najnowszej wersji:
 
   - Wejdź z konsoli do katalogu `/srv/ocpl`.
   - Zaktualizuj kod źródłowy komendą: `git pull`.
   - Aktualizacja OKAPI: wejdź w przeglądarce na stronę `http://local.opencaching.pl/okapi/update`.
   - Przejrzyj także stronę `[http://local.opencaching.pl/okapi/devel/dbstruct?compare_to=https://opencaching.pl/okapi/devel/dbstruct](http://local.opencaching.pl/okapi/devel/dbstruct?compare_to=https://opencaching.pl/okapi/devel/dbstruct)`
-    i zaaplikuj odpowiednie ALTERy na swojej bazie (możesz zrobić to z poziomu phpmyadmina). Zwróć uwagę, że ten 
-    skrypt jest generowany automatycznie, może być nie do końca poprawny i być może należy coś poprawić. W razie 
-    wątpliwości, napisz do nas. 
+    i zaaplikuj odpowiednie ALTERy na swojej bazie (możesz zrobić to z poziomu phpmyadmina). Warto mieć na uwadze, że automatycznie wygenerowane poprawki mogą czasem nie zadziałać od razu i być może należy coś poprawić. W razie wątpliwości, napisz do RT. 
     Jeśli wersja maszyny wirtualnej jest dość stara, a pewnie jest, ta operacja może być trudna - różnic w 
     strukturze bazy danych będzie bardzo wiele - wtedy poproś kogoś z RT o wystawienie Ci świeżego, kompletnego 
-    obrazu bazy danych (wskazówki jak to zrobić w rozdziale _Praca z bazą danych_).
+    obrazu bazy danych (wskazówki co dalej robić z takim obrazem w rozdziale _Praca z bazą danych_).
   - Powyższe kroki warto powtarzać w przyszłości co jakiś czas by zawsze mieć aktualną wersję kodu i struktury 
     bazy danych.
 
@@ -101,8 +99,8 @@ W razie problemów, napisz do nas (rt at opencaching.pl).
     komendę jako `root`.
   - Hasło użytkownika `root` na MySQL to `toor` (do użycia np. w phpmyadmin).
   - Hasło użytkownika `user` na MySQL to `ubuntu` (do użycia np. w phpmyadmin).
-  - Aby zalogować się na stronie jako dowolny użytkownik (np. jako Ty), wpisz
-    jego login i hasło `haslo` (bez Ł). Listę użytkowników możesz przeglądać w
+  - Aby zalogować się na stronie lokalnej wersji OC jako dowolny użytkownik (np. jako Ty), wpisz
+    login i hasło: `haslo` (bez Ł). Listę użytkowników możesz przeglądać w
     tabeli `user` przez phpmyadmin.
 
 
@@ -125,9 +123,7 @@ W razie problemów, napisz do nas (rt at opencaching.pl).
 
 ## Praca z bazą danych
 
-  - Z bazy zostały usunięte wszystkie prywatne dane użytkowników. Możesz się
-    zalogować jako dowolny użytkownik, ale masz dostęp tylko do jego
-    publicznych danych.
+  - Z bazy zostało usuniętych sporo danych m.in. prywatne dane użytkowników, ale nie powinno to przeszkadzać w pracy z kodem OCPL. 
 
   - Baza bazuje na dumpie danych z pewnego momentu, więc nazwy użytkowników (oraz
     wszelkie inne pozostałe dane) mogą być nieaktualne. Nie dziw się więc, że w
