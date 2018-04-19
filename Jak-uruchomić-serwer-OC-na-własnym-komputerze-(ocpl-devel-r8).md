@@ -60,12 +60,16 @@ na Twoim komputerze **hoście** następująco:
 ```
 Oczywiście edycja pliku hosts będzie wymagała uprawnień administratora etc. 
 
+Na koniec warto sprawdzić czy wszystko gra i czy Twój komputer "host" ma kontakt z maszyną wirtualną. można to zrobić wydając polecenie `ping local.opencaching.pl` (na windowsie także jest polecenie ping w linii poleceń).
+
+Jeśli pingi działają można także sprawdzić połączenie SSH - przez ssh jest o wiele łatwiej działać na maszynie wirt. niż w małym okienku VirtualBox-a.
+
 ### Krok 3.
 
-**UWAGA: w świeżej maszynie wirtualnej nie działa mapa keszy - zanim ją pierwszy raz otworzysz przeprowadź regenerację kafelków mapy serwowanej przez OKAPI. **
+**UWAGA: w świeżej maszynie wirtualnej nie działa mapa keszy - przed pierwszym użyciem konieczna jest regeneracja kafelków mapy serwowanych przez OKAPI. **
 
 Aby to zrobić wykonaj w konsoli polecenie:
-`wget "http://localhost/lib/mapper_okapi.php?userid=1&z=0&x=0&y=0"` i poczekać na wynik (regeneracja kafelków jest procesem dość długotrwałym - w zależności od wydajności maszyny kilka-kilkanaście min. i może dość mocno obciążać maszynę wirt. i sam proces mysql - musi zostać wygenerowanych pół miliona rekordów w jakim OKAPI trzyma cache danych do generacji kafelków - w tablicy okapi_tile_cache).
+`wget "http://localhost/lib/mapper_okapi.php?userid=1&z=0&x=0&y=0"` i poczekać na wynik ostateczny. Początkowo w `wget` wyświetli jedynie `HTTP request sent, awaiting response...` i będzie czekał - regeneracja kafelków jest procesem dość długotrwałym - w zależności od wydajności maszyny zajmie kilka-kilkanaście min. i może dość mocno obciążać maszynę wirt. i sam proces mysql (musi zostać wygenerowanych około pół miliona rekordów w jakim OKAPI trzyma cache danych do generacji kafelków w tablicy okapi_tile_cache).
 
 Jeśli kafelki się wygenerowały (wget zwrocił poprawny wynik) otwórz w swojej przeglądarce (na komputerze hoście) stronę `http://local.opencaching.pl/`. Powinieneś zobaczyć "jako tako działający" serwer OC.
 
@@ -76,13 +80,17 @@ Wersja OC, którą widzisz, może być stara - mniej więcej tak stara jak wirtu
 maszyna, którą pobrałeś. Żeby ją zaktualizować do najnowszej wersji:
 
   - Wejdź z konsoli do katalogu `/srv/ocpl`.
-  - Zaktualizuj kod źródłowy: uruchom komendę `git pull`.
+  - Zaktualizuj kod źródłowy komendą: `git pull`.
   - Aktualizacja OKAPI: wejdź w przeglądarce na stronę `http://local.opencaching.pl/okapi/update`.
-  - Przejrzyj stronę `http://local.opencaching.pl/okapi/devel/dbstruct?compare_to=https://opencaching.pl/okapi/devel/dbstruct`
-    i zaaplikuj odpowiednie ALTERy na swojej bazie. Zwróć uwagę, że ten skrypt
-    jest generowany automatycznie, może być nie do końca poprawny i być może
-    należy go poprawić. W razie wątpliwości, napisz do nas. Jeśĺi wersja maszyny wirtualnej jest dość stara, a pewnie jest, ta operacja może być trudna - różnic w strukturze bazy danych będzie bardzo wiele - wtedy poproś kogoś z RT o wystawienie Ci świeżego, kompletnego obrazu bazy danych (wskazówki jak to zrobić w rozdziale _Praca z bazą danych_).
-  - Powyższe kroki warto powtarzać w przyszłości co jakiś czas by zawsze mieć aktualną wersję kodu i struktury bazy danych.
+  - Przejrzyj także stronę `[http://local.opencaching.pl/okapi/devel/dbstruct?compare_to=https://opencaching.pl/okapi/devel/dbstruct](http://local.opencaching.pl/okapi/devel/dbstruct?compare_to=https://opencaching.pl/okapi/devel/dbstruct)`
+    i zaaplikuj odpowiednie ALTERy na swojej bazie (możesz zrobić to z poziomu phpmyadmina). Zwróć uwagę, że ten 
+    skrypt jest generowany automatycznie, może być nie do końca poprawny i być może należy coś poprawić. W razie 
+    wątpliwości, napisz do nas. 
+    Jeśli wersja maszyny wirtualnej jest dość stara, a pewnie jest, ta operacja może być trudna - różnic w 
+    strukturze bazy danych będzie bardzo wiele - wtedy poproś kogoś z RT o wystawienie Ci świeżego, kompletnego 
+    obrazu bazy danych (wskazówki jak to zrobić w rozdziale _Praca z bazą danych_).
+  - Powyższe kroki warto powtarzać w przyszłości co jakiś czas by zawsze mieć aktualną wersję kodu i struktury 
+    bazy danych.
 
 W razie problemów, napisz do nas (rt at opencaching.pl).
 
