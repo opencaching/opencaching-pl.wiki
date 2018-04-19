@@ -1,6 +1,6 @@
 (Brief instruction in English can be found here: [here](https://github.com/opencaching/opencaching-pl/wiki/vm_installation_and_usage))
  
-# Jak uruchomić serwer OC na własnym komputerze
+***
 
 ## Instalacja
 
