@@ -25,7 +25,7 @@ Przygotuj wymagane rzeczy:
 
 #### Pierwszy login
 
-Otwórz pobraną maszynę w VirtualBoxie. Zaloguj się jako `user`, hasło: `ubuntu`. 
+Otwórz utworzoną maszynę wirtualną w VirtualBoxie. Zaloguj się jako `user`, hasło: `ubuntu`. 
 
 #### Konfiguracja połaczenia sieciowego
 
