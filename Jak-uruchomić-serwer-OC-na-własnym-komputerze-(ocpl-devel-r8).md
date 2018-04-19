@@ -5,7 +5,7 @@
 ## Instalacja
 
 **Ten dokument jest przeznaczony dla programistów.** Zakładamy, że znasz
-*podstawy Linuksa, Apache i PHP.
+podstawy Linuksa, Apache i PHP.
 
 ### Krok 1.
 
