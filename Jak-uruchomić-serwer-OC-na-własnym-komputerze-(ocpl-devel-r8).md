@@ -11,23 +11,26 @@
 
 Przygotuj wymagane rzeczy:
 
+ * Jeśli nie chcesz naszej wirtualnej maszyny i wolisz postawić serwer OCPL na
+   własnej maszynie, to [ten dokument](vm_making_of) może być przydatny.
  * Ściągnij i zainstaluj [VirtualBox](https://www.virtualbox.org/)
    (lub inny podobny program, np. [VMware Player](http://www.vmware.com/products/player/)),
  * Pobierz najnowszą wersję przygotowanego przez nas obrazu dysku serwera:
-   - [OCPL-DEVEL Virtual Machine, version 8](link-TODO) (bzip2, ~2GB),
- * Jeśli nie chcesz naszej wirtualnej maszyny i wolisz postawić serwer OC na
-   własnej maszynie, to [ten dokument](vm_making_of) może być przydatny.
- * W VirtualBox-ie utwórz maszynę wirt. (Linux/Ubuntu/32-bit/1GB RAM) i jako dysk wskaż pobrany i rozpakowany plik ocpl-devel.vmdk. Moim zdaniem najlepiej stworzyć 2 interfejsy sieciowe:
-    * Host-only - stabilne, niezależne lokalne połączenie do maszyny VM 
-    * Bridget-adapter - na interfejsie, na którym masz dostęp do internetu - dostęp zewn.
+   - [OCPL-DEVEL Virtual Machine, version 8](https://drive.google.com/drive/folders/17qf6-xNgIEoU26qoDzmKEWxMtFYWT135?usp=sharing) (7zip, ~1,1GB, md5: b4437982e0dfbb3267e5aa25c9385dcb),
+ * Rozpakuj pobrany plik np. przy pomocy [7-zip](https://www.7-zip.org/download.html)
+ * W VirtualBox-ie utwórz maszynę wirt. (Linux/Ubuntu/32-bit/1GB RAM) i jako dysk twardy wskaż rozpakowany plik ocpl-devel(...).vmdk. Moim zdaniem najlepiej stworzyć także 2 interfejsy sieciowe:
+    * _Host-only_ - stabilne, niezależne lokalne połączenie do maszyny VM 
+    * _Bridged-adapter_ - na interfejsie, na którym masz dostęp do internetu - dostęp zewn.
 
 ### Krok 2.
 
-Otwórz pobraną maszynę w VirtualBoxie. Zaloguj się jako `user`, hasło
-`ubuntu`. W tym momencie prawdopodobnie będzie konieczne skonfigurowanie interfejsów sieciowych w twojej maszynie wirtualnej - jeśli nie masz doświadczenia z linkusem możesz spróbować poszukać wskazówek w internecie (można zacząć np. od: https://help.ubuntu.com/lts/serverguide/network-configuration.html). 
+#### Pierwszy login
 
-Jeśli twoja maszyna wirtualna potrafi już pingować host w internecie znaczy, że "jest dobrze" - możesz to sprawdzić np. komendą `ping wp.pl` - wynik powinien być podobny do tego:
+Otwórz pobraną maszynę w VirtualBoxie. Zaloguj się jako `user`, hasło: `ubuntu`. 
 
+#### Konfiguracja połaczenia sieciowego
+
+Na początek sprawdź czy masz połączenie z Internetem - możesz zrobić to np. przy użyciu komendy `ping` np. poprzez: wydanie komendy `ping wp.pl`, ktorej rezultat powinien wyglądać podobnie do:
 ```
 user@ocpl-devel:~$ ping wp.pl
 PING wp.pl (212.77.98.9) 56(84) bytes of data.
@@ -40,7 +43,9 @@ PING wp.pl (212.77.98.9) 56(84) bytes of data.
 5 packets transmitted, 5 received, 0% packet loss, time 4007ms
 rtt min/avg/max/mdev = 6.445/7.245/8.728/0.783 ms
 ```
+Jeśli "ping" nie działa prawdopodobnie będzie konieczne skonfigurowanie interfejsów sieciowych w twojej maszynie wirtualnej - jeśli nie masz doświadczenia z Linkusem możesz spróbować poszukać wskazówek w internecie (można zacząć np. od: https://help.ubuntu.com/lts/serverguide/network-configuration.html). 
 
+#### Plik hosts
 Odpal komendę `ifconfig` i zwróć uwagę na adres przy `inet addr`. U
 każdego pojawia się inny adres (najczęściej ma formę 192.168.x.x). Musisz ten
 adres dodać do
