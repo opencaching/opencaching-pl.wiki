@@ -13,7 +13,7 @@ podstawy Linuksa, Apache i PHP. Zawiera kroki i wskazówki które pozwolą Ci sk
 Przygotuj wymagane rzeczy:
 
  * Ściągnij i zainstaluj [VirtualBox](https://www.virtualbox.org/)
-   (lub inny podobny program, np. [VMware Player](http://www.vmware.com/products/player/)),
+   (lub inny podobny np. [VMware Player](http://www.vmware.com/products/player/)),
  * Pobierz najnowszą wersję przygotowanego przez nas obrazu dysku serwera:
    - [OCPL-DEVEL Virtual Machine, version 8](https://drive.google.com/drive/folders/17qf6-xNgIEoU26qoDzmKEWxMtFYWT135?usp=sharing) (7zip, ~1,1GB, md5: b4437982e0dfbb3267e5aa25c9385dcb),
  * Rozpakuj pobrany plik np. przy pomocy [7-zip](https://www.7-zip.org/download.html)
