@@ -45,10 +45,10 @@ rtt min/avg/max/mdev = 6.445/7.245/8.728/0.783 ms
 Jeśli "ping" nie działa prawdopodobnie będzie konieczne skonfigurowanie interfejsów sieciowych w twojej maszynie wirtualnej - jeśli nie masz doświadczenia z Linkusem możesz spróbować poszukać wskazówek w internecie (można zacząć np. od: https://help.ubuntu.com/lts/serverguide/network-configuration.html).
 
 #### Plik hosts
-Najpierw trzeba ustalić pod jakim adresem IP dostępna jest dla Ciebie Twoja maszyna wirt.
+Jeśli z twojej maszyny wirt. można już pingować świat możesz działać dalej: trzeba ustalić pod jakim adresem IP dostępna jest dla Ciebie Twoja maszyna wirt.
 
-Jesli nei wiesz jak to zrobić odpal komendę `ifconfig` i zwróć uwagę na adres przy `inet addr`.  
-U każdego pojawia się inny adres (najczęściej ma formę np. 192.168.56.x).
+Jeśli nie wiesz jak to zrobić odpal komendę `ifconfig` i zwróć uwagę na adres przy `inet addr`.  
+U każdego pojawia się inny adres (najczęściej ma formę np. 192.168.56.x - wtedy to ten interfejs "host-only").
 
 Ten adres trzeba dodać do [pliku `hosts`](http://pl.wikipedia.org/wiki/Hosts#Po.C5.82o.C5.BCenie_w_r.C3.B3.C5.BCnych_systemach_operacyjnych)
 na Twoim komputerze **hoście** następująco:
@@ -68,20 +68,23 @@ Jeśli pingi działają można także sprawdzić połączenie SSH - przez ssh je
 **UWAGA: w świeżej maszynie wirtualnej nie działa mapa keszy - przed pierwszym użyciem konieczna jest regeneracja kafelków mapy serwowanych przez OKAPI. **
 
 Aby to zrobić wykonaj w konsoli polecenie:
-`wget "http://localhost/lib/mapper_okapi.php?userid=1&z=0&x=0&y=0"` i poczekać na wynik ostateczny. Początkowo w `wget` wyświetli jedynie `HTTP request sent, awaiting response...` i będzie czekał - regeneracja kafelków jest procesem dość długotrwałym - w zależności od wydajności maszyny zajmie kilka-kilkanaście min. i może dość mocno obciążać maszynę wirt. i sam proces mysql (musi zostać wygenerowanych około pół miliona rekordów w jakim OKAPI trzyma cache danych do generacji kafelków w tablicy okapi_tile_cache).
 
-Jeśli kafelki się wygenerowały (wget zwrocił poprawny wynik) otwórz w swojej przeglądarce (na komputerze hoście) stronę `http://local.opencaching.pl/`. Powinieneś zobaczyć "jako tako działający" serwer OC.
+`wget "http://localhost/lib/mapper_okapi.php?userid=1&z=0&x=0&y=0"` 
+
+i poczekaj na ostateczny wynik. Początkowo w `wget` wyświetli jedynie `HTTP request sent, awaiting response...` i będzie czekał - regeneracja kafelków jest procesem długotrwałym - w zależności od wydajności maszyny zajmie kilka-kilkanaście min. i może dość mocno obciążać maszynę wirt. i sam proces mysql (musi zostać wygenerowanych około pół miliona rekordów w jakim OKAPI trzyma cache danych do generacji kafelków w tablicy okapi_tile_cache).
+
+Jeśli kafelki się wygenerowały (wget zwrocił poprawny wynik) otwórz w swojej przeglądarce (na komputerze hoście) stronę [http://local.opencaching.pl/](http://local.opencaching.pl/). Powinieneś zobaczyć "jako-tako-działający" serwis OCPL.
 
 
 ### Krok 4.
 
-Wersja OC, którą widzisz, może być stara ( mniej więcej tak stara jak wirtualna
+Wersja OC, którą widzisz, może być stara (tak stara jak wirtualna
 maszyna, którą pobrałeś). Żeby ją zaktualizować do najnowszej wersji:
 
   - Wejdź z konsoli do katalogu `/srv/ocpl`.
   - Zaktualizuj kod źródłowy komendą: `git pull`.
-  - Aktualizacja OKAPI: wejdź w przeglądarce na stronę `http://local.opencaching.pl/okapi/update`.
-  - Przejrzyj także stronę `[http://local.opencaching.pl/okapi/devel/dbstruct?compare_to=https://opencaching.pl/okapi/devel/dbstruct](http://local.opencaching.pl/okapi/devel/dbstruct?compare_to=https://opencaching.pl/okapi/devel/dbstruct)`
+  - Aktualizacja OKAPI: wejdź w przeglądarce na stronę [http://local.opencaching.pl/okapi/update](http://local.opencaching.pl/okapi/update).
+  - Przejrzyj także stronę [http://local.opencaching.pl/okapi/devel/dbstruct?compare_to=https://opencaching.pl/okapi/devel/dbstruct](http://local.opencaching.pl/okapi/devel/dbstruct?compare_to=https://opencaching.pl/okapi/devel/dbstruct)
     i zaaplikuj odpowiednie ALTERy na swojej bazie (możesz zrobić to z poziomu phpmyadmina). Warto mieć na uwadze, że automatycznie wygenerowane poprawki mogą czasem nie zadziałać od razu i być może należy coś poprawić. W razie wątpliwości, napisz do RT. 
     Jeśli wersja maszyny wirtualnej jest dość stara, a pewnie jest, ta operacja może być trudna - różnic w 
     strukturze bazy danych będzie bardzo wiele - wtedy poproś kogoś z RT o wystawienie Ci świeżego, kompletnego 
