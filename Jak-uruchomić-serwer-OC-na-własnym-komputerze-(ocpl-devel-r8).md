@@ -30,7 +30,7 @@ Otwórz pobraną maszynę w VirtualBoxie. Zaloguj się jako `user`, hasło: `ubu
 
 #### Konfiguracja połaczenia sieciowego
 
-Na początek sprawdź czy masz połączenie z Internetem - możesz zrobić to np. przy użyciu komendy `ping` np. poprzez: wydanie komendy `ping wp.pl`, ktorej rezultat powinien wyglądać podobnie do:
+Na początek sprawdź czy masz połączenie z Internetem - możesz zrobić to np. przy użyciu komendy `ping` wydaj komendę `ping wp.pl`, której rezultat powinien wyglądać podobnie do tego:
 ```
 user@ocpl-devel:~$ ping wp.pl
 PING wp.pl (212.77.98.9) 56(84) bytes of data.
@@ -43,20 +43,22 @@ PING wp.pl (212.77.98.9) 56(84) bytes of data.
 5 packets transmitted, 5 received, 0% packet loss, time 4007ms
 rtt min/avg/max/mdev = 6.445/7.245/8.728/0.783 ms
 ```
-Jeśli "ping" nie działa prawdopodobnie będzie konieczne skonfigurowanie interfejsów sieciowych w twojej maszynie wirtualnej - jeśli nie masz doświadczenia z Linkusem możesz spróbować poszukać wskazówek w internecie (można zacząć np. od: https://help.ubuntu.com/lts/serverguide/network-configuration.html). 
+Jeśli "ping" nie działa prawdopodobnie będzie konieczne skonfigurowanie interfejsów sieciowych w twojej maszynie wirtualnej - jeśli nie masz doświadczenia z Linkusem możesz spróbować poszukać wskazówek w internecie (można zacząć np. od: https://help.ubuntu.com/lts/serverguide/network-configuration.html).
 
 #### Plik hosts
-Odpal komendę `ifconfig` i zwróć uwagę na adres przy `inet addr`. U
-każdego pojawia się inny adres (najczęściej ma formę 192.168.x.x). Musisz ten
-adres dodać do
-[pliku `hosts`](http://pl.wikipedia.org/wiki/Hosts#Po.C5.82o.C5.BCenie_w_r.C3.B3.C5.BCnych_systemach_operacyjnych)
+Najpierw trzeba ustalić pod jakim adresem IP dostępna jest dla Ciebie Twoja maszyna wirt.
+
+Jesli nei wiesz jak to zrobić odpal komendę `ifconfig` i zwróć uwagę na adres przy `inet addr`.  
+U każdego pojawia się inny adres (najczęściej ma formę np. 192.168.56.x).
+
+Ten adres trzeba dodać do [pliku `hosts`](http://pl.wikipedia.org/wiki/Hosts#Po.C5.82o.C5.BCenie_w_r.C3.B3.C5.BCnych_systemach_operacyjnych)
 na Twoim komputerze **hoście** następująco:
 
 ```
 192.168.x.x local.opencaching.pl
 192.168.x.x local.m.opencaching.pl
 ```
-Jeśli wszystko poszło dobrze powinno udać się także zalogować do maszyny wirt. także przez SSH.
+Oczywiście edycja pliku hosts będzie wymagała uprawnień administratora etc. 
 
 ### Krok 3.
 
