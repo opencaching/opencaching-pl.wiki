@@ -93,7 +93,7 @@ synchonizacji. Każda zmiana pliku w Windowsie od razu jest zgrywana na
 maszynę i do razu mogę ją testować.
 </pre>
 
-## Metoda 4: Windows + maszyna wirtualna  + Elcipse
+## Metoda 4: Windows + maszyna wirtualna  + Eclipse
 
 Bardzo dużo czasu zajęło mi znalezienie dla siebie wygodnego sposobu edycji plików na VM. Żaden z przedstawionych wyżej mi nie odpowiadał, z różnych względów. Koniec końców znalazłem takowy, w zasadzie jednym kliknięciem mamy dostęp do edycji dowolnego skryptu. umieszczonego na maszynie - bez kopiowania, kombinowania, synchronizowania..
 
