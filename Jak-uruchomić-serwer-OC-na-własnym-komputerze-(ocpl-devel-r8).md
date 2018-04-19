@@ -5,14 +5,13 @@
 ## Instalacja
 
 **Ten dokument jest przeznaczony dla programistów.** Zakładamy, że znasz
-podstawy Linuksa, Apache i PHP.
+podstawy Linuksa, Apache i PHP. Zawiera kroki i wskazówki które pozwolą Ci skonfigurować sobie lokalne środowisko developerskie do pracy z kodem OCPL bazujące na udostępnionej przez nas maszynie wirt. Taki sposób działania polecamy, ale oczywiście możesz sam skonfigurować sobie własny serwer z kodem OCPL - wtedy [ten dokument](vm_making_of) może być przydatny
+
 
 ### Krok 1.
 
 Przygotuj wymagane rzeczy:
 
- * Jeśli nie chcesz naszej wirtualnej maszyny i wolisz postawić serwer OCPL na
-   własnej maszynie, to [ten dokument](vm_making_of) może być przydatny.
  * Ściągnij i zainstaluj [VirtualBox](https://www.virtualbox.org/)
    (lub inny podobny program, np. [VMware Player](http://www.vmware.com/products/player/)),
  * Pobierz najnowszą wersję przygotowanego przez nas obrazu dysku serwera:
