@@ -4,7 +4,7 @@
 <br>
 (EN) [Installation and usage - brief description](vm_installation_and_usage_en_brief)
 <br>
-(PL) [Przygotowanie środowiska dev. (VM: ver. 8)](vm_installation_and_usage_pl_v8)
+(PL) [Przygotowanie środowiska dev.](vm_installation_and_usage_pl_v8)
 <br>
 (EN) [The "Making of"](vm_making_of)
 <br>
