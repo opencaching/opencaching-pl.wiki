@@ -6,7 +6,7 @@ Feel free to assign and reassign your duties by yourself (we have no bosses
 here), and keep your duties up-to-date. Also, please be responsible - don't
 introduce new functionalities if you don't plan on supporting them.
 
-## Github repository admins (last updated: 2015)
+## Github repository admins (last updated: 2018)
 
 Users with permissions to add new users and change their permissions:
 
