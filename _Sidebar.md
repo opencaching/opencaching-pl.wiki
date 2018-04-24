@@ -1,8 +1,8 @@
 ﻿[Start page](https://github.com/opencaching/opencaching-pl/wiki/Main)
 
 **Virtual Machine (VM):**
-
-(EN+PL) [Installation and usage](vm_installation_and_usage)
+(EN) [Installation and usage - brief description](VM-installation-and-usage-(EN,-brief))
+(PL) [Przygotowanie-środowiska-dev-w-oparciu-o-masz.-wirt.-(VM:-ver-8)](Przygotowanie-środowiska-dev-w-oparciu-o-masz.-wirt.-(VM:-ver-8))
 <br>
 (EN) [The "Making of"](vm_making_of)
 <br>
