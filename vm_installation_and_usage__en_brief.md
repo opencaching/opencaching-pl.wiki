@@ -5,8 +5,7 @@ _(extended version in Polish: [here](https://github.com/opencaching/opencaching-
 If you're reading this in English then we assume you know what to do (we will
 be brief).
 
-- **Get the VM image**: The link can be found below ("Krok 1" chapter, in
-  Polish). This VM will never be exactly up-to-date, but it should allow you to
+- **Get the VM image**: ([OCPL-DEVEL Virtual Machine, version 8](https://drive.google.com/drive/folders/17qf6-xNgIEoU26qoDzmKEWxMtFYWT135?usp=sharing) (7zip, ~1,1GB, md5: b4437982e0dfbb3267e5aa25c9385dcb)). This VM will never be exactly up-to-date, but it should allow you to
   work on most of the OC modules.
 
 - **Passwords**:
