@@ -14,7 +14,7 @@ Skocz do:
     kopia kodu, który działa w tym momencie na http://opencaching.pl/ (i paru
     innych domenach),
   - Zapoznaj się z [wprowadzeniem do kodu OCPL](devel_intro)
-    (dokument może być średnio świeży).
+    (dokument niestety jest średnio świeży!).
   - [Jak przesłać swoje poprawki?](devel_sending_changes)
 
 
