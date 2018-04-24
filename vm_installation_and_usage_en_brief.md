@@ -1,6 +1,6 @@
 ## Brief instructions in English 
 
-_(extended version in Polish: [here](Przygotowanie-środowiska-dev-w-oparciu-o-masz.-wirt.-ver8)))_
+_(extended version in Polish: [here](vm_installation_and_usage_pl))_
 
 If you're reading this in English then we assume you know what to do (we will
 be brief).
