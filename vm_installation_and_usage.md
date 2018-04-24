@@ -1,4 +1,6 @@
-VM7 
+Ten dokument jest przestarzały i dotyczy środowiska opartego o obraz w wersji 7. Nowszy dokument jest [tutaj](Przygotowanie-środowiska-dev-w-oparciu-o-masz.-wirt.-(VM:-ver-8))
+
+ 
 # Jak uruchomić serwer OC na własnym komputerze
 
 ## Instalacja
