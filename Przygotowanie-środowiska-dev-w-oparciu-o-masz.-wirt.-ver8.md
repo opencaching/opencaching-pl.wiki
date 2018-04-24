@@ -1,4 +1,4 @@
-(Brief instruction in English can be found here: [here](VM installation and usage (EN, brief))
+(Brief instruction in English can be found here: [here](vm_installation_and_usage_en_brief)
  
 ***
 
