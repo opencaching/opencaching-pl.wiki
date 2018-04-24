@@ -1,4 +1,4 @@
-﻿[Start page](https://github.com/opencaching/opencaching-pl/wiki/Main)
+﻿[Start page](Home)
 
 **Virtual Machine (VM):**
 
