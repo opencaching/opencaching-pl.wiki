@@ -56,12 +56,12 @@ National Sites" project. There are two main "branches" of this project:
 Both of these primary branches are using the same public API (called OKAPI,
 see http://opencaching.pl/okapi/).
 
-There's [a virtual machine](vm_installation_and_usage) with the running
+There's [a virtual machine](vm_installation_and_usage_en_brief) with the running
 instance of OCPL code. It can used by the developers to verify their changes
 before commit.
 
 Some of our developers are not fluid in English, therefore most of this
 document will also remain in Polish, to encourage our local development. We
 encourage our developers to use English wherever they can (Git log messages
-and the code itself). Contact us (rt@opencaching.pl) if you need any
+and the code itself). Contact us (rt at opencaching.pl) if you need any
 information.
