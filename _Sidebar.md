@@ -2,7 +2,7 @@
 
 **Virtual Machine (VM):**
 <br>
-(EN) [Installation and usage - brief description](VM-installation-and-usage-(EN,-brief))
+(EN) [Installation and usage - brief description](vm_installation_and_usage_en_brief)
 <br>
 (PL) [Przygotowanie środowiska dev. (VM: ver. 8)](Przygotowanie-środowiska-dev-w-oparciu-o-masz.-wirt.-ver8)
 <br>
