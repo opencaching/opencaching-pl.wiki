@@ -1,5 +1,8 @@
 
-**UWAGA2:** Ten dokument w wielu miejscach jest już nieaktualny, więc do czasu jego aktualizacji można traktować go jako materiał wspomagający. Jeśli potrzebujesz wprowadzenia w kod OCPL śmiało odezwij się: rt at opencaching.pl
+**UWAGA:** Ten dokument w wielu miejscach jest już nieaktualny, więc do czasu jego aktualizacji można traktować go jako materiał wspomagający. Jeśli potrzebujesz wprowadzenia w kod OCPL śmiało odezwij się: rt at opencaching.pl
+
+
+***
 
 # Wprowadzenie do kodu OCPL
 
