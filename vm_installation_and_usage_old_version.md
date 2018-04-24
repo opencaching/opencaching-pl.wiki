@@ -1,4 +1,4 @@
-Ten dokument jest przestarzały i dotyczy środowiska opartego o obraz w wersji 7. Nowszy dokument jest [tutaj](Przygotowanie-środowiska-dev-w-oparciu-o-masz.-wirt.-ver-8)
+Ten dokument jest przestarzały i dotyczy środowiska opartego o obraz w wersji 7. Nowszy dokument jest [tutaj](vm_installation_and_usage_pl)
 
  
 # Jak uruchomić serwer OC na własnym komputerze
