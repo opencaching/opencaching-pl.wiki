@@ -523,6 +523,14 @@ OCPL code to PHP 7.
 
 **Important note by Harrie Klomp** Because statistics are not working in PHP 7.0.4 it is best to downgrade the PHP version to PHP 5.6. See description on http://askubuntu.com/questions/761713/how-can-i-downgrade-from-php-7-to-php-5-6-on-ubuntu-16-04.
 
+### Version 8 (2018)
+
+Changes and fixes from version 7 (at least):
+* new version of DB (data and struct)
+* apcu packages installation
+* mysql modes reset
+* permissions in git
+* uninstalling of unneeded packages
 
 
 
