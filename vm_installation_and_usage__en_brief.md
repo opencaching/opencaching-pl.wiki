@@ -1,4 +1,6 @@
-## Brief instructions in English (extended version in Polish: [here](https://github.com/opencaching/opencaching-pl/wiki/Jak-uruchomi%C4%87-serwer-OC-na-w%C5%82asnym-komputerze-(ocpl-devel-r8)))
+## Brief instructions in English 
+
+_(extended version in Polish: [here](https://github.com/opencaching/opencaching-pl/wiki/Jak-uruchomi%C4%87-serwer-OC-na-w%C5%82asnym-komputerze-(ocpl-devel-r8)))_
 
 If you're reading this in English then we assume you know what to do (we will
 be brief).
