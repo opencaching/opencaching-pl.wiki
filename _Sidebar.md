@@ -8,7 +8,7 @@
 <br>
 (EN) [The "Making of"](vm_making_of)
 <br>
-(PL) [Co dodać w kolejnej wersji?](vm_requests)
+(EN) [Requests for new VM version?](vm_requests)
 <br>
 (PL) [Wskazówki dla Windowsowców](vm_windows)
 
