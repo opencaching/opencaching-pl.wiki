@@ -1,4 +1,4 @@
-(Brief instruction in English can be found here: [here](https://github.com/opencaching/opencaching-pl/wiki/vm_installation_and_usage))
+(Brief instruction in English can be found here: [here](VM installation and usage (EN, brief))
  
 ***
 
