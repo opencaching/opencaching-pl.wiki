@@ -8,7 +8,7 @@ ale nie bardzo wiedziałeś jak, to dobrze trafiłeś.
 
 Skocz do:
 
-  - [Instrukcja instalacji serwera deweloperskiego](vm_installation_and_usage),
+  - [Instrukcja instalacji serwera deweloperskiego](vm_installation_and_usage_pl),
     czyli jak uruchomić własny serwer OC w 10 minut,
   - [Kod źródłowy](https://github.com/opencaching/opencaching-pl) - dokładna
     kopia kodu, który działa w tym momencie na http://opencaching.pl/ (i paru
