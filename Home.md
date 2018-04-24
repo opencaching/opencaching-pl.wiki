@@ -13,7 +13,7 @@ Skocz do:
   - [Kod źródłowy](https://github.com/opencaching/opencaching-pl) - dokładna
     kopia kodu, który działa w tym momencie na http://opencaching.pl/ (i paru
     innych domenach),
-  - Zapoznaj się z [wprowadzeniem do kodu OCPL](WprowadzenieDoKoduOPL)
+  - Zapoznaj się z [wprowadzeniem do kodu OCPL](devel_intro)
     (dokument może być średnio świeży).
   - [Jak przesłać swoje poprawki?](devel_sending_changes)
 
