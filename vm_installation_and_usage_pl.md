@@ -164,6 +164,23 @@ W razie problemów, napisz do nas (rt at opencaching.pl).
     `tail /var/log/apache2/error.log`). Ostatnia linia w tym logu powie Ci co
     źle robisz.
 
+## Znane problemy (do załatania w następnej edycji VM-ki)
+
+### Samba nie jest skonfigurowana - jeśli chcesz używać samby trzeba zrobić wpis w pliku `/etc/samba/smb.conf`:
+```
+[ocpl]
+path=/srv/
+valid users = user
+read only = no
+write list = user`
+```
+później oczywiście restart samby: `sudo service samba restart` i pod sharem:
+[\\local.opencaching.pl\](\\local.opencaching.pl\) powinien być widoczny katalog z kodem OC
+
+
+### Cookie nie jest zapisywane przez przeglądarkę (nie mozna się zalogować do lokalnego OC)
+
+
 
 ## Czegoś brakuje?
 
