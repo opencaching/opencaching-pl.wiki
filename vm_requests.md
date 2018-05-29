@@ -7,6 +7,8 @@
 The list of things added in previous versions can be found [here](vm_making_of).
 
 ## TODO (version unspecified)
+   - enable ssl in VM
+   - default samba config
    - Compare cronjobs with production nodes?.
    - Enable the display of errors in the php.ini?
    - MySQL database: add full data from the table nuts_layer?
