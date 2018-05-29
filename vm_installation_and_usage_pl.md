@@ -166,7 +166,9 @@ W razie problemów, napisz do nas (rt at opencaching.pl).
 
 ## Znane problemy (do załatania w następnej edycji VM-ki)
 
-### Samba nie jest skonfigurowana - jeśli chcesz używać samby trzeba zrobić wpis w pliku `/etc/samba/smb.conf`:
+### Samba nie jest skonfigurowana 
+
+jeśli chcesz używać samby trzeba zrobić wpis w pliku `/etc/samba/smb.conf`:
 ```
 [ocpl]
 path=/srv/
@@ -180,7 +182,12 @@ później oczywiście restart samby: `sudo service samba restart` i pod sharem:
 
 ### Cookie nie jest zapisywane przez przeglądarkę (nie mozna się zalogować do lokalnego OC)
 
+problem wynika z faktu, że chrome (i może nie tylko) banuje strony bez ssl-a (nie po https)
+włączenie ssl-a lokalnie jest nieco skomplikowane, ale możliwe (co przećwiczyłem) - w skrócie trzeba wygeenerować lokalny certyfikat, skonfigurować apache-a i dodać certyfikat w chrome i śmiga
 
+przydatne linki: 
+[https://www.akadia.com/services/ssh_test_certificate.html](https://www.akadia.com/services/ssh_test_certificate.html)
+[https://certificatetools.com/newui/](https://certificatetools.com/newui/)
 
 ## Czegoś brakuje?
 
