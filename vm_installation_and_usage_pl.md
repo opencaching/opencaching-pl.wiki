@@ -63,20 +63,8 @@ Na koniec warto sprawdzić czy wszystko gra i czy Twój komputer "host" ma konta
 
 Jeśli pingi działają można także sprawdzić połączenie SSH - przez ssh jest o wiele łatwiej działać na maszynie wirt. niż w małym okienku VirtualBox-a.
 
+
 ### Krok 3.
-
-**UWAGA: w świeżej maszynie wirtualnej nie działa mapa keszy - przed pierwszym użyciem konieczna jest regeneracja kafelków mapy serwowanych przez OKAPI. **
-
-Aby to zrobić wykonaj w konsoli polecenie:
-
-`wget "http://localhost/lib/mapper_okapi.php?userid=1&z=0&x=0&y=0"` 
-
-i poczekaj na ostateczny wynik. Początkowo w `wget` wyświetli jedynie `HTTP request sent, awaiting response...` i będzie czekał - regeneracja kafelków jest procesem długotrwałym - w zależności od wydajności maszyny zajmie kilka-kilkanaście min. i może dość mocno obciążać maszynę wirt. i sam proces mysql (musi zostać wygenerowanych około pół miliona rekordów w jakim OKAPI trzyma cache danych do generacji kafelków w tablicy okapi_tile_cache).
-
-Jeśli kafelki się wygenerowały (wget zwrocił poprawny wynik) otwórz w swojej przeglądarce (na komputerze hoście) stronę [http://local.opencaching.pl/](http://local.opencaching.pl/). Powinieneś zobaczyć "jako-tako-działający" serwis OCPL.
-
-
-### Krok 4.
 
 Wersja OC, którą widzisz, może być stara (tak stara jak wirtualna
 maszyna, którą pobrałeś). Żeby ją zaktualizować do najnowszej wersji:
