@@ -38,12 +38,13 @@ Tworzymy nowy folder w xampowym httdocs, klikamy na nim prawym myszy, wybieramy 
 
 ### krok 2
 
-Pobieramy i instalujemy rozszerzenie apc
-wystarczy pobrać bibliotkę odpowiednią dla Twojej wersji php. np stąd: http://dev.freshsite.pl/php-accelerators/apc.html
+Pobieramy i instalujemy rozszerzenie apcu (dla wersji php 5.5+)
+wystarczy pobrać bibliotkę odpowiednią dla Twojej wersji php. np stąd: http://pecl.php.net/package/APCu
 (dla xampp 1-8-1 jest to http://mazicr.wordpress.com/2012/12/28/installing-apc-for-xampp-1-8-1-windows/).
 
 biblioteki rozpakowujemy do xampp\php\ext i dodajemy/odkomentowujemy linijkę w php.ini
-extension=php_apc.dll
+extension=php_apcu.dll
+(extension=apcu dla php 7+)
 
 
 
@@ -87,9 +88,33 @@ Jeśli nie masz VM, napisz do rt[- prześlemy.
 
 Trzeba bardzo starannie przekonfigurować settings.inc.php (to jest plik, który nie podlega commitowaniu) szczególnie zwróć uwagę, żeby:
   - adresy wskazywały na Twojego vhosta,
+
   - wpisać poprawne dane Twojego serwera MySQL (serwer, login, haslo, nazwa bazy). dla środowiska windows zalecane jest wpisanie ip zamiast nazwy domeny ('127.0.0.1' zamiast 'localhost') (przy kofiguracji adresu serwera bazy danych) znacznie przyśpieszy działanie bazy. (związane z wyszukiwaniem w DNS)
   - $dynbasepath wskazywało na katalog ocpl-dynamic-files. Jeśli przeniosłeś go do katalogu z kodem linijka powinna wyglądać tak: $dynbasepat = __DIR__.'/../ocpl-dynamic-files/';
   - wygenerować klucz do map google i wkleić go do zmiennej $googlemap_key
+
+```
+Przykład zmian:
+$config['cookie']['name'] = 'oc';
+$config['cookie']['path'] = '/';
+$config['cookie']['domain'] = '.localhost.oc.pl';
+
+$absolute_server_URI = 'http://localhost.oc.pl/';
+
+$dynbasepath = 'C:/xampp/htdocs/ocpl-dynamic-files/';
+
+$dbserver = '127.0.0.1';
+$dbname = 'ocpldb';
+$dbusername = 'root';
+$dbpasswd = '';
+
+$googlemap_key = "(own key)";
+
+$opt['db']['admin_username'] = 'root';        //username for automatic DB updates
+$opt['db']['admin_password'] = '';
+
+$short_sitename = 'OC PL';
+```
 
 ### krok 9
 
