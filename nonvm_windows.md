@@ -76,8 +76,14 @@ short_open_tag=on
 ### krok 6
 
 na katalogu z kodem tworzymy vhosta np. xampp.opencaching.pl. Ważne żeby miał domenę .pl albo .nl bo inaczej language.inc.php będzie źle interpretował niektóre frazy do tłumaczenia.
-tu jest fajnie wytłumaczone jak to zrobić krok po kroku: http://sawmac.com/xampp/virtualhosts/
 
+Do pliku: %xampp%\apache\conf\extra\httpd-vhosts.conf dodać (przy założeniu że źródła są w C:/xampp/htdocs/opencaching-pl
+```
+<VirtualHost *:80>
+  DocumentRoot "C:/xampp/htdocs/opencaching-pl"
+  ServerName localhost.oc.pl
+</VirtualHost>
+```
 
 ### krok 7
 
