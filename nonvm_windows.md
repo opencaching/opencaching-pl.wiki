@@ -85,7 +85,7 @@ Do pliku: %xampp%\apache\conf\extra\httpd-vhosts.conf dodać (przy założeniu �
 </VirtualHost>
 ```
 
-Do %Windows%\System32\drivers\etc\hosts
+Do %Windows%\System32\drivers\etc\hosts dodać
 
 ```
 127.0.0.1       localhost.oc.pl
