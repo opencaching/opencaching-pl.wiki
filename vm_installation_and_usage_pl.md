@@ -71,6 +71,11 @@ maszyna, którą pobrałeś). Żeby ją zaktualizować do najnowszej wersji:
 
   - Wejdź z konsoli do katalogu `/srv/ocpl`.
   - Zaktualizuj kod źródłowy komendą: `git pull`.
+  - (TYMCZASOWO KOINIECZNE) Zaktualizuje plik ustawień /srv/ocpl/lib/settings.inc.php dodając komentarz do linii 406:
+```
+    // disable moving caches as decided by RR on 03.10.2014, 14:54:20
+    //$config['forbidenCacheTypes'][] = cache::TYPE_MOVING;
+``` 
   - Aktualizacja OKAPI: wejdź w przeglądarce na stronę [http://local.opencaching.pl/okapi/update](http://local.opencaching.pl/okapi/update).
   - Przejrzyj także stronę [http://local.opencaching.pl/okapi/devel/dbstruct?compare_to=https://opencaching.pl/okapi/devel/dbstruct](http://local.opencaching.pl/okapi/devel/dbstruct?compare_to=https://opencaching.pl/okapi/devel/dbstruct)
     i zaaplikuj odpowiednie ALTERy na swojej bazie (możesz zrobić to z poziomu phpmyadmina). Warto mieć na uwadze, że automatycznie wygenerowane poprawki mogą czasem nie zadziałać od razu i być może należy coś poprawić. W razie wątpliwości, napisz do RT. 
