@@ -77,7 +77,9 @@ maszyna, którą pobrałeś). Żeby ją zaktualizować do najnowszej wersji:
     // disable moving caches as decided by RR on 03.10.2014, 14:54:20
     //$config['forbidenCacheTypes'][] = cache::TYPE_MOVING;
 ``` 
+
       - Zaktualizuj wersję php do 7.2 => wymaga dosintalowania repo: https://launchpad.net/~ondrej/+archive/ubuntu/php/
+
   - 
   - Aktualizacja OKAPI: wejdź w przeglądarce na stronę [http://local.opencaching.pl/okapi/update](http://local.opencaching.pl/okapi/update).
   - Przejrzyj także stronę [http://local.opencaching.pl/okapi/devel/dbstruct?compare_to=https://opencaching.pl/okapi/devel/dbstruct](http://local.opencaching.pl/okapi/devel/dbstruct?compare_to=https://opencaching.pl/okapi/devel/dbstruct)
