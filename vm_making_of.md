@@ -532,7 +532,9 @@ Changes and fixes from version 7 (at least):
 * permissions in git
 * uninstalling of unneeded packages
 
+### Version 9 (2022)
 
+TBD.
 
 [Requests for the next VM version](vm_requests)
 
