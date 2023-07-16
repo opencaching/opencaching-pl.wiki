@@ -1,4 +1,11 @@
-# The list of things to be added in future versions of the VM
+# This document is deprecated!
+Since July 2023 stuff related with preparing OC devel VM is moved to https://github.com/opencaching/deployment repository.
+
+All request from below are already moved to opencaching/deployment repo and labeled with [Legacy VM request](https://github.com/opencaching/deployment/issues?q=is%3Aissue+is%3Aopen+label%3A%22Legacy+VM+request%22).
+
+If you want to request for anything for a next release of a VM please create an issue in opencaching/deployment repo.
+
+## The list of things to be added in future versions of the VM
 
 ** _A small note :)_ The release of a new version of the virtual machine is a little work. Therefore, this list may lie here really long time, until you REALLY need to do. **
 
