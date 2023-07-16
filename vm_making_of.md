@@ -532,11 +532,10 @@ Changes and fixes from version 7 (at least):
 * permissions in git
 * uninstalling of unneeded packages
 
-### Version 9 (2022)
-
-TBD.
-
-[Requests for the next VM version](vm_requests)
+### Version 9 (2023)
+In 2023 due to https://github.com/opencaching/opencaching-pl/issues/2392 we decided to build DEVEL VM from scratch.
+Newest available release can be downloaded from https://github.com/opencaching/deployment/releases.
+All issues and requests for new VM should be added to deployment repository via ([https://github.com/opencaching/deployment/issues](issues)). 
 
 ## Publishing new VM version
 
