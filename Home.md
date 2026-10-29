@@ -49,9 +49,6 @@ National Sites" project. There are two main "branches" of this project:
     (and one codebase and database),
   * There are also some other domains which have branched from OCDE, but they
     haven't been updated for some time - opencachind.se/no (one site).
-  * Well, there is also the OpenCaching.CZ site, which uses the VERY old code.
-    It has branched from OCDE even **before** OCPL did. As far as we know, it
-    has not been much developed since.
 
 Both of these primary branches are using the same public API (called OKAPI,
 see http://opencaching.pl/okapi/).
